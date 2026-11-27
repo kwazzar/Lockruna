@@ -14,13 +14,15 @@ struct RegisterView: View {
     @State private var recoveryWords: [String] = []
     @State private var confirmation: String = ""
     @State private var task: Task<Void, Error>?
+    var previewRecoveryWords: [String] = []
 
     private var store: PresentationRegisterStore { model.registerStore }
+    private var words: [String] { recoveryWords.isEmpty ? previewRecoveryWords : recoveryWords }
 
     var body: some View {
         DarkZenAuthShell(title: "Create account") {
             VStack(spacing: 12) {
-                if recoveryWords.isEmpty {
+                if words.isEmpty {
                     form
                 } else {
                     recovery
@@ -80,7 +82,7 @@ struct RegisterView: View {
                 Text("Write these 12 words down. Without them a forgotten password cannot be restored.")
                     .font(.caption)
                     .foregroundColor(DarkZen.textSecondary)
-                ForEach(Array(recoveryWords.enumerated()), id: \.offset) { index, word in
+                ForEach(Array(words.enumerated()), id: \.offset) { index, word in
                     HStack {
                         Text("\(index + 1).")
                             .font(.subheadline)
@@ -99,7 +101,7 @@ struct RegisterView: View {
             )
             .frame(maxWidth: .infinity, alignment: .center)
 
-            if !recoveryWords.isEmpty {
+            if !words.isEmpty {
                 TextField("Type the 12 words back", text: $confirmation)
                     .textFieldStyle(DarkZenTextFieldStyle())
                 if store.state.value.error != nil {
@@ -235,8 +237,10 @@ struct RecoveryView: View {
 struct DevicesView: View {
     @ObservedObject var model: AppModel
     @State private var revoking: String?
+    var previewDevices: [DomainDeviceInfo]? = nil
 
     private var store: PresentationDevicesStore { model.devicesStore }
+    private var devices: [DomainDeviceInfo] { previewDevices ?? store.state.value.devices }
 
     var body: some View {
         ScrollView {
@@ -257,7 +261,7 @@ struct DevicesView: View {
                     .padding(20)
                 }
 
-                ForEach(store.state.value.devices, id: \.id) { device in
+                ForEach(devices, id: \.id) { device in
                     VStack(alignment: .leading, spacing: 4) {
                         Text(device.name)
                             .font(.subheadline)
@@ -310,6 +314,7 @@ struct DevicesView: View {
             Text("Its tokens stop working right away.")
         }
         .onAppear {
+            guard previewDevices == nil else { return }
             Task {
                 do {
                     try await store.dispatch(intent: PresentationDevicesIntentLoad())
@@ -327,9 +332,15 @@ struct SettingsView: View {
     @State private var deletionPassword: String = ""
     @State private var showDeleteForm = false
     @State private var task: Task<Void, Error>?
+    var previewPolicy: DomainAutoLockPolicy? = nil
+    var previewBiometricsEnabled: Bool? = nil
+    var previewBiometricsAvailable: Bool? = nil
 
     private var store: PresentationSettingsStore { model.settingsStore }
     private var state: PresentationSettingsState { store.state.value }
+    private var policy: DomainAutoLockPolicy { previewPolicy ?? state.policy }
+    private var biometricsEnabled: Bool { previewBiometricsEnabled ?? state.biometricsEnabled }
+    private var biometricsAvailable: Bool { previewBiometricsAvailable ?? state.biometricsAvailable }
 
     var body: some View {
         ScrollView {
@@ -339,14 +350,14 @@ struct SettingsView: View {
                     Text("Auto-lock")
                         .font(.headline)
                         .foregroundColor(DarkZen.textPrimary)
-                    ForEach(Array(DomainAutoLockPolicy.companion.ALL.enumerated()), id: \.offset) { _, policy in
+                    ForEach(Array(DomainAutoLockPolicy.companion.ALL.enumerated()), id: \.offset) { _, option in
                         Button {
-                            Task { try await store.dispatch(intent: PresentationSettingsIntentPolicyChanged(policy: policy)) }
+                            Task { try await store.dispatch(intent: PresentationSettingsIntentPolicyChanged(policy: option)) }
                         } label: {
                             HStack {
-                                Text(label(for: policy))
+                                Text(label(for: option))
                                 Spacer()
-                                if state.policy == policy {
+                                if policy == option {
                                     Image(systemName: "checkmark")
                                         .foregroundColor(DarkZen.accent)
                                 }
@@ -364,14 +375,14 @@ struct SettingsView: View {
                         .font(.headline)
                         .foregroundColor(DarkZen.textPrimary)
                     Toggle("Unlock with biometrics", isOn: Binding(
-                        get: { state.biometricsEnabled },
+                        get: { biometricsEnabled },
                         set: { enabled in
                             Task { try await store.dispatch(intent: PresentationSettingsIntentBiometricsToggled(enabled: enabled)) }
                         },
                     ))
                     .toggleStyle(SwitchToggleStyle(tint: DarkZen.accent))
-                    .disabled(!state.biometricsAvailable)
-                    if !state.biometricsAvailable {
+                    .disabled(!biometricsAvailable)
+                    if !biometricsAvailable {
                         Text("Not available on this device").font(.caption).foregroundColor(DarkZen.textSecondary)
                     }
                 }
@@ -456,4 +467,41 @@ struct SettingsView: View {
 /// A Kotlin error as text the user can read: the SDK prints `AppErrorInvalidCredentials`.
 private func describe(_ error: Any) -> String {
     String(describing: error).replacingOccurrences(of: "AppError", with: "")
+}
+
+// MARK: - Previews
+
+#Preview("Register") {
+    previewShell(ContentView(model: AppModel(startScreen: "register")))
+}
+
+#Preview("Register · recovery key") {
+    previewShell(RegisterView(
+        model: AppModel(startScreen: "register"),
+        previewRecoveryWords: ["orbit", "lunar", "cedar", "violet", "anchor", "quartz",
+                               "meadow", "silent", "harbor", "copper", "willow", "ember"]
+    ))
+}
+
+#Preview("Recovery") {
+    previewShell(ContentView(model: AppModel(startScreen: "recovery")))
+}
+
+#Preview("Devices") {
+    previewShell(DevicesView(
+        model: AppModel(startScreen: "devices"),
+        previewDevices: [
+            DomainDeviceInfo(id: "1", name: "iPhone 15 Pro", platform: "iOS 18.0", lastSeen: "2026-11-16T10:00:00Z", current: true),
+            DomainDeviceInfo(id: "2", name: "Pixel 8", platform: "Android 15", lastSeen: "2026-11-14T08:30:00Z", current: false),
+        ]
+    ))
+}
+
+#Preview("Settings") {
+    previewShell(SettingsView(
+        model: AppModel(startScreen: "settings"),
+        previewPolicy: DomainAutoLockPolicy.companion.FIVE_MINUTES,
+        previewBiometricsEnabled: true,
+        previewBiometricsAvailable: true
+    ))
 }

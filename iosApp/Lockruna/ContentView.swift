@@ -185,6 +185,9 @@ struct VaultListView: View {
     @ObservedObject var model: AppModel
     @Binding var route: String
     @Binding var selectedId: String?
+    var previewItems: [PresentationItemUi]? = nil
+
+    private var items: [PresentationItemUi] { previewItems ?? model.vaultListStore.state.value.items }
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -192,7 +195,7 @@ struct VaultListView: View {
                 Text("Vault").font(.title).bold()
                 ScrollView {
                     LazyVStack(spacing: 12) {
-                        ForEach(model.vaultListStore.state.value.items, id: \.id) { item in
+                        ForEach(items, id: \.id) { item in
                             Button(action: {
                                 selectedId = item.id
                                 Task {
@@ -268,15 +271,18 @@ struct VaultListView: View {
 struct ItemDetailView: View {
     @ObservedObject var model: AppModel
     @Binding var route: String
+    var previewItem: PresentationItemUi? = nil
+
+    private var item: PresentationItemUi? { previewItem ?? model.itemDetailStore.state.value.item }
 
     var body: some View {
         VStack(spacing: 20) {
             VStack(alignment: .leading, spacing: 8) {
-                Text(model.itemDetailStore.state.value.item?.title ?? "")
+                Text(item?.title ?? "")
                     .font(.title)
                     .bold()
                     .foregroundColor(DarkZen.textPrimary)
-                Text(model.itemDetailStore.state.value.item?.username ?? "")
+                Text(item?.username ?? "")
                     .font(.subheadline)
                     .foregroundColor(DarkZen.textSecondary)
             }
@@ -334,11 +340,12 @@ struct ItemEditView: View {
     @Binding var route: String
     @State private var title: String = ""
     @State private var typeIndex: Int = 0
+    var previewFolders: [PresentationItemUi]? = nil
 
     private let types: [(String, DomainVaultItemType)] = [("Login", .login), ("Card", .card), ("Note", .note), ("Folder", .folder)]
 
     private var folders: [(String, String)] {
-        model.vaultListStore.state.value.items
+        (previewFolders ?? model.vaultListStore.state.value.items)
             .filter { $0.type == .folder }
             .map { ($0.id, $0.title) }
     }
@@ -438,4 +445,69 @@ struct ItemEditView: View {
                 .accessibilityLabel("Back")
         }.padding(20)
     }
+}
+
+// MARK: - Previews
+
+/// App chrome around a screen, so previews look like the running app.
+func previewShell<Content: View>(_ content: Content) -> some View {
+    ZStack {
+        DarkZenBackground()
+        content
+    }
+    .preferredColorScheme(.dark)
+}
+
+/// Fake rows for SwiftUI previews. Never reaches the app: previews only.
+enum PreviewStubs {
+    static func login(_ id: String, _ title: String, username: String?, folderId: String? = nil) -> PresentationItemUi {
+        PresentationItemUi(id: id, type: .login, title: title, username: username, folderId: folderId, updatedAtMillis: 0, hasSecret: true)
+    }
+
+    static func folder(_ id: String, _ title: String) -> PresentationItemUi {
+        PresentationItemUi(id: id, type: .folder, title: title, username: nil, folderId: nil, updatedAtMillis: 0, hasSecret: false)
+    }
+
+    static let vaultItems = [
+        login("1", "GitHub", username: "nazar"),
+        folder("2", "Work"),
+        login("3", "Revolut", username: "nazar@example.com", folderId: "2"),
+    ]
+}
+
+#Preview("App · loading") {
+    previewShell(ContentView(model: AppModel(startScreen: "")))
+}
+
+#Preview("Unlock") {
+    previewShell(ContentView(model: AppModel(startScreen: "unlock")))
+}
+
+#Preview("Login") {
+    previewShell(ContentView(model: AppModel(startScreen: "login")))
+}
+
+#Preview("Vault list") {
+    previewShell(VaultListView(
+        model: AppModel(startScreen: "vault"),
+        route: .constant("list"),
+        selectedId: .constant(nil),
+        previewItems: PreviewStubs.vaultItems
+    ))
+}
+
+#Preview("Item detail") {
+    previewShell(ItemDetailView(
+        model: AppModel(startScreen: "vault"),
+        route: .constant("detail"),
+        previewItem: PreviewStubs.vaultItems[0]
+    ))
+}
+
+#Preview("Item edit") {
+    previewShell(ItemEditView(
+        model: AppModel(startScreen: "vault"),
+        route: .constant("edit"),
+        previewFolders: PreviewStubs.vaultItems
+    ))
 }

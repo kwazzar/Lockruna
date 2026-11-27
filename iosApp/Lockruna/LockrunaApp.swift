@@ -29,7 +29,8 @@ final class AppModel: ObservableObject {
     private let monitor = NWPathMonitor()
     private let monitorQueue = DispatchQueue(label: "lockruna.network")
 
-    init() {
+    /// `startScreen` pins the first screen (SwiftUI previews); `nil` keeps the stored-session route.
+    init(startScreen: String? = nil) {
         LockrunaIos.shared.start(baseUrl: "http://localhost:8080")
         sessionStore = LockrunaIos.shared.sessionStore()
         loginStore = LockrunaIos.shared.loginStore()
@@ -51,9 +52,13 @@ final class AppModel: ObservableObject {
         }
         // A session is stored → unlock; none → sign in, which is where a new user creates
         // an account or restores access (US-01, US-03).
-        routeTask = Task { @MainActor in
-            let hasSession = (try? await LockrunaIos.shared.hasStoredSession()) ?? false
-            screen = hasSession.boolValue ? "unlock" : "login"
+        if let startScreen {
+            screen = startScreen
+        } else {
+            routeTask = Task { @MainActor in
+                let hasSession = (try? await LockrunaIos.shared.hasStoredSession()) ?? false
+                screen = hasSession.boolValue ? "unlock" : "login"
+            }
         }
         samplerTask = Task { @MainActor [weak self] in
             while !(Task.isCancelled) {
