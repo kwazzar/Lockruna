@@ -7,7 +7,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
-/** The biometric policy: the failure count survives a restart, the unlock does not (US-07). */
+/** The biometric policy: both the failure count and the last unlock survive a restart (US-07). */
 class SecureBiometricPolicyStoreTest {
 
     @Test
@@ -43,22 +43,23 @@ class SecureBiometricPolicyStoreTest {
     }
 
     @Test
-    fun `the last successful unlock does not survive a restart`() = runTest {
+    fun `the last successful unlock survives a restart`() = runTest {
         val storage = InMemorySecureStorage()
         val store = SecureBiometricPolicyStore(storage)
         store.setLastSuccessfulUnlock(1_700_000_000_000L)
 
         val restarted = SecureBiometricPolicyStore(storage)
 
-        // US-07: the master password is required after a restart, so a stored timestamp
-        // must not open the biometric path on its own.
-        assertNull(restarted.lastSuccessfulUnlock())
+        // US-07: a trusted device keeps the biometric path across restarts; the seven-day
+        // gate and the failure count are what bound it.
+        assertEquals(1_700_000_000_000L, restarted.lastSuccessfulUnlock())
     }
 
     @Test
     fun `a corrupted value reads as a clean slate`() = runTest {
         val storage = InMemorySecureStorage()
         storage.write("biometric_failures", ByteArray(4) { 9 })
+        storage.write("biometric_last_success", "not-a-number".encodeToByteArray())
 
         val store = SecureBiometricPolicyStore(storage)
 

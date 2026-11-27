@@ -116,8 +116,8 @@ class UnlockWithBiometricsTest {
 
     @Test
     fun failsWhenTheMasterPasswordWasNeverEntered() = runBlocking {
-        // US-07: after a restart the master password is required, so the biometric path
-        // stays closed until the password has been entered in this run.
+        // US-07: the biometric path stays closed until the vault has been unlocked with the
+        // master password at least once; a fresh install has no trusted unlock timestamp.
         biometricGate.authenticateResult = true
         secureKeyStore.storedKey = VaultKey.from(ByteArray(32))
 
@@ -151,6 +151,21 @@ class UnlockWithBiometricsTest {
             clock.wallMillis = 1_700_000_000_000L
             val eightDaysAgo = clock.nowMillis() - 8L * 24 * 60 * 60 * 1000
             policyStore.setLastSuccessfulUnlock(eightDaysAgo)
+
+            val unlock = UnlockWithBiometrics(biometricGate, secureKeyStore, policyStore, session, clock)
+            val result = unlock("reason")
+
+            assertTrue(result.isFailure)
+            assertEquals(AppError.InvalidCredentials, result.error)
+        }
+    }
+
+    @Test
+    fun failsWhenTheClockIsBehindTheStoredUnlock() {
+        runBlocking {
+            // A rolled-back clock must not stretch the seven-day window (threat model).
+            clock.wallMillis = 1_700_000_000_000L
+            policyStore.setLastSuccessfulUnlock(clock.nowMillis() + 1000)
 
             val unlock = UnlockWithBiometrics(biometricGate, secureKeyStore, policyStore, session, clock)
             val result = unlock("reason")

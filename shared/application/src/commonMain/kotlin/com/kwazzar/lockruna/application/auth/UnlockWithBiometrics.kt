@@ -25,7 +25,8 @@ class UnlockWithBiometrics(
         val failures = biometricPolicyStore.failures()
         val lastSuccess = biometricPolicyStore.lastSuccessfulUnlock()
         val now = clock.nowMillis()
-        if (failures >= MAX_BIOMETRIC_FAILURES || lastSuccess == null || now - lastSuccess > SEVEN_DAYS_MS) {
+        val expired = lastSuccess == null || now < lastSuccess || now - lastSuccess > SEVEN_DAYS_MS
+        if (failures >= MAX_BIOMETRIC_FAILURES || expired) {
             return Result.Failure(AppError.InvalidCredentials)
         }
 

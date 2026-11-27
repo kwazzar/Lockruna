@@ -6,13 +6,11 @@ import com.kwazzar.lockruna.domain.auth.BiometricPolicyStore
 /**
  * The biometric unlock policy.
  *
- * The failure count lives in the platform's protected storage, so five failed attempts
- * cannot be cleared by restarting the app. The last successful unlock stays in memory:
- * US-07 asks for the master password after every restart, and a persisted timestamp
- * would open the biometric path without it.
+ * Both values live in the platform's protected storage: five failed attempts cannot be
+ * cleared by restarting the app, and the last successful unlock survives a restart so a
+ * trusted device keeps unlocking with biometrics until the seven-day window (US-07).
  */
 class SecureBiometricPolicyStore(private val storage: SecureStorage) : BiometricPolicyStore {
-    private var lastSuccess: Long? = null
 
     override suspend fun failures(): Int = storage.read(FAILURES_KEY)?.decodeToString()?.toIntOrNull() ?: 0
 
@@ -25,13 +23,17 @@ class SecureBiometricPolicyStore(private val storage: SecureStorage) : Biometric
     }
 
     override suspend fun setLastSuccessfulUnlock(millis: Long) {
-        lastSuccess = millis
+        // Best effort: a protected-storage hiccup must not fail an already authenticated
+        // unlock. Without the timestamp the gate fails closed and asks for the password.
+        runCatching { storage.write(LAST_SUCCESS_KEY, millis.toString().encodeToByteArray()) }
     }
 
-    override suspend fun lastSuccessfulUnlock(): Long? = lastSuccess
+    override suspend fun lastSuccessfulUnlock(): Long? =
+        storage.read(LAST_SUCCESS_KEY)?.decodeToString()?.toLongOrNull()
 
     private companion object {
         const val FAILURES_KEY = "biometric_failures"
+        const val LAST_SUCCESS_KEY = "biometric_last_success"
     }
 }
 
