@@ -215,8 +215,20 @@
   "213": "MasterPassword.kt",
   "214": "Bip39Words.kt",
   "215": "ItemEditTypeTest",
+  "216": "testSettings",
   "217": ".aSavedSessionMeansAStoredSession",
   "218": "iosMain/kotlin/com/kwazzar/lockruna/data/platform/PlatformFactories.kt",
   "219": "jvmMain/kotlin/com/kwazzar/lockruna/data/platform/PlatformFactories.kt",
-  "220": "DevicePlatform"
+  "220": "DevicePlatform",
+  "221": "MongoAuditEventRepository",
+  "222": "ServerSettings.kt",
+  "223": "UserRepositoryTest",
+  "224": "AccessTokenProvider",
+  "225": ".logoutClearsSessionAndLocks",
+  "226": "androidMain/kotlin/com/kwazzar/lockruna/data/platform/PlatformFactories.kt",
+  "227": "AuthTypes.kt",
+  "228": "AuditEventTest",
+  "229": "MongoTest",
+  "230": ".createUser",
+  "231": "Argon2PerformanceTest"
 }
