@@ -56,13 +56,16 @@ struct PrivacyShieldModifier: ViewModifier {
     @State private var showScreenshotWarning = false
 
     func body(content: Content) -> some View {
-        ZStack(alignment: .top) {
+        ZStack {
             content
+                .safeAreaInset(edge: .top, spacing: 0) {
+                    if showScreenshotWarning && !isCaptured {
+                        ScreenshotWarningBanner { showScreenshotWarning = false }
+                            .padding(.top, 8)
+                    }
+                }
             if isCaptured {
                 PrivacyOverlay()
-            } else if showScreenshotWarning {
-                ScreenshotWarningBanner { showScreenshotWarning = false }
-                    .padding(.top, 8)
             }
         }
         .onChange(of: scenePhase) { _, phase in
