@@ -31,11 +31,9 @@ public struct DarkZenBackground: View {
                 .ignoresSafeArea()
 
             Canvas { context, size in
-                ForEach(stars, id: \.self) { point in
-                    Circle()
-                        .frame(width: 2, height: 2)
-                        .foregroundColor(.white.opacity(0.08))
-                        .position(CGPoint(x: point.x * size.width, y: point.y * size.height))
+                for point in stars {
+                    let rect = CGRect(x: point.x * size.width, y: point.y * size.height, width: 2, height: 2)
+                    context.fill(Path(ellipseIn: rect), with: .color(.white.opacity(0.08)))
                 }
             }
             .onAppear {
