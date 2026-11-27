@@ -21,9 +21,14 @@ public enum DarkZen {
 // MARK: - Dark Zen Background with Starfield
 
 public struct DarkZenBackground: View {
-    @State private var stars: [UnitPoint] = []
+    @State private var stars: [UnitPoint]
 
-    public init() {}
+    public init() {
+        // Generated once per view instance so navigation and redraws never move them.
+        _stars = State(initialValue: (0..<40).map { _ in
+            UnitPoint(x: CGFloat.random(in: 0...1), y: CGFloat.random(in: 0...1))
+        })
+    }
 
     public var body: some View {
         ZStack {
@@ -35,9 +40,6 @@ public struct DarkZenBackground: View {
                     let rect = CGRect(x: point.x * size.width, y: point.y * size.height, width: 2, height: 2)
                     context.fill(Path(ellipseIn: rect), with: .color(.white.opacity(0.08)))
                 }
-            }
-            .onAppear {
-                stars = (0..<40).map { _ in UnitPoint(x: CGFloat.random(in: 0...1), y: CGFloat.random(in: 0...1)) }
             }
             .accessibilityHidden(true)
             .allowsHitTesting(false)
