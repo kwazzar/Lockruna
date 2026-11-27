@@ -53,12 +53,16 @@ struct PrivacyOverlay: View {
 struct PrivacyShieldModifier: ViewModifier {
     @Environment(\.scenePhase) private var scenePhase
     @State private var isCaptured: Bool = UIScreen.main.isCaptured
+    @State private var showScreenshotWarning = false
 
     func body(content: Content) -> some View {
-        ZStack {
+        ZStack(alignment: .top) {
             content
             if isCaptured {
                 PrivacyOverlay()
+            } else if showScreenshotWarning {
+                ScreenshotWarningBanner { showScreenshotWarning = false }
+                    .padding(.top, 8)
             }
         }
         .onChange(of: scenePhase) { _, phase in
@@ -77,6 +81,37 @@ struct PrivacyShieldModifier: ViewModifier {
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
             PrivacyShield.unprotect()
         }
+        // iOS has no API to block a screenshot, so US-06 asks for a warning afterwards.
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.userDidTakeScreenshotNotification)) { _ in
+            showScreenshotWarning = true
+        }
+    }
+}
+
+private struct ScreenshotWarningBanner: View {
+    let dismiss: () -> Void
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .foregroundColor(DarkZen.warning)
+                .accessibilityHidden(true)
+            Text("Screenshot saved. Anyone who can open your photos can see this screen.")
+                .font(.caption)
+                .foregroundColor(DarkZen.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            Button(action: dismiss) {
+                Image(systemName: "xmark")
+                    .foregroundColor(DarkZen.textSecondary)
+                    .frame(width: 44, height: 44)
+            }
+            .accessibilityLabel("Dismiss")
+        }
+        .padding(.leading, 12)
+        .background(DarkZen.toolbar)
+        .clipShape(RoundedRectangle(cornerRadius: DarkZen.cardRadius))
+        .padding(.horizontal, 16)
     }
 }
 
@@ -84,4 +119,8 @@ extension View {
     func privacyShield() -> some View {
         modifier(PrivacyShieldModifier())
     }
+}
+
+#Preview("Privacy overlay") {
+    PrivacyOverlay()
 }
