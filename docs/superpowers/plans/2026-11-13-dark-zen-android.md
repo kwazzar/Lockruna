@@ -70,11 +70,11 @@
 - Produces: `@Composable fun DarkZenDangerButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, content: @Composable RowScope.() -> Unit)`.
 - Preserves: existing public `Theme(content: @Composable () -> Unit)`.
 
-- [ ] **Step 1: Створити compile contract для theme**
+- [x] **Step 1: Створити compile contract для theme**
 
 У `Theme.kt` використати `DarkZenPalette.Background` до створення object.
 
-- [ ] **Step 2: Переконатися, що контракт падає**
+- [x] **Step 2: Переконатися, що контракт падає**
 
 ```bash
 export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
@@ -83,7 +83,7 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 
 Expected: FAIL з unresolved reference `DarkZenPalette`.
 
-- [ ] **Step 3: Створити exact palette**
+- [x] **Step 3: Створити exact palette**
 
 `DarkZenComponents.kt` повинен мати:
 
@@ -106,7 +106,7 @@ object DarkZenPalette {
 }
 ```
 
-- [ ] **Step 4: Реалізувати stable starfield**
+- [x] **Step 4: Реалізувати stable starfield**
 
 `DarkZenBackground`:
 
@@ -115,7 +115,7 @@ object DarkZenPalette {
 - `Canvas` малює circle radius `1.dp`, color `Color(0x14FFFFFF)`;
 - жодного touch/semantics content description.
 
-- [ ] **Step 5: Реалізувати shared controls**
+- [x] **Step 5: Реалізувати shared controls**
 
 Exact public signatures:
 
@@ -144,7 +144,7 @@ fun DarkZenTextField(
 
 Усі wrappers мають `enabled` там, де це потрібно для semantic disabled state.
 
-- [ ] **Step 6: Замінити light Material scheme**
+- [x] **Step 6: Замінити light Material scheme**
 
 У `Theme.kt` створити `private val DarkZenColorScheme = darkColorScheme(...)` з exact roles:
 
@@ -185,7 +185,7 @@ surfaceTint = Color.Transparent
 - Задати `Shapes(small = RoundedCornerShape(8.dp), medium = RoundedCornerShape(12.dp), large = RoundedCornerShape(16.dp))`.
 - `Theme` wraps content у `Box(Modifier.fillMaxSize()) { DarkZenBackground(); content() }`.
 
-- [ ] **Step 7: Налаштувати cold start та IME**
+- [x] **Step 7: Налаштувати cold start та IME**
 
 `colors.xml`:
 
@@ -209,7 +209,7 @@ android:windowSoftInputMode="adjustResize"
 
 Не змінювати `MainActivity.kt`: `FLAG_SECURE` і поточний `Theme { AppRoot() }` уже коректні.
 
-- [ ] **Step 8: Зібрати й перевірити theme**
+- [x] **Step 8: Зібрати й перевірити theme**
 
 ```bash
 export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
@@ -222,7 +222,7 @@ Expected: `BUILD SUCCESSFUL`.
 
 Expected: dark screen, no white flash/background, stable 40-star field; при system theme `light` app залишається dark.
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add androidApp/src/main/kotlin/com/kwazzar/lockruna/ui/DarkZenComponents.kt androidApp/src/main/kotlin/com/kwazzar/lockruna/ui/Theme.kt androidApp/src/main/res/values/colors.xml androidApp/src/main/res/values/themes.xml androidApp/src/main/AndroidManifest.xml
@@ -242,7 +242,7 @@ git commit -m "feat(android): add Dark Zen design layer"
 - Consumes: `DarkZenTextField`, `DarkZenPrimaryButton`, `DarkZenSecondaryButton`, `DarkZenPalette` з Task 1.
 - Preserves: `UnlockScreen`, `LoginScreen`, `RegisterScreen`, `RecoveryScreen` public signatures та усі intents/effects.
 
-- [ ] **Step 1: Перенести Unlock/Login у scrollable auth shell**
+- [x] **Step 1: Перенести Unlock/Login у scrollable auth shell**
 
 Для кожного:
 
@@ -256,14 +256,14 @@ git commit -m "feat(android): add Dark Zen design layer"
 
 Не змінювати effect collection, dispatch order, password masking чи biometric condition.
 
-- [ ] **Step 2: Перенести Register form**
+- [x] **Step 2: Перенести Register form**
 
 - Title `Create account` у `titleLarge` bold.
 - Shared fields/button/spinner/error treatment.
 - Strength — `bodySmall` secondary; warnings — `Warning`.
 - Exact intent order та `DisposableEffect` cleanup.
 
-- [ ] **Step 3: Перенести recovery-key dialog**
+- [x] **Step 3: Перенести recovery-key dialog**
 
 - `AlertDialog(containerColor = DarkZenPalette.Background, titleContentColor = TextPrimary, textContentColor = TextSecondary)`.
 - `onDismissRequest = { }` залишити.
@@ -272,13 +272,13 @@ git commit -m "feat(android): add Dark Zen design layer"
 - Confirm — accent text; error — danger.
 - Не додавати preview/test fixture з recovery words.
 
-- [ ] **Step 4: Перенести Recovery screen**
+- [x] **Step 4: Перенести Recovery screen**
 
 - Title `Recover access` у `titleLarge` bold.
 - Scrollable/IME-safe column, shared fields/button.
 - Exact splitting, intent order, local cleanup та effect navigation.
 
-- [ ] **Step 5: Зібрати й перевірити auth states**
+- [x] **Step 5: Зібрати й перевірити auth states**
 
 ```bash
 export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
@@ -287,11 +287,11 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 
 Через mobile-mcp перевірити Login, Register, Recovery labels, open keyboard та scroll reachability. Screenshot робити лише до показу recovery words.
 
-- [ ] **Step 6: Перевірити behavior diff**
+- [x] **Step 6: Перевірити behavior diff**
 
 `git diff -- androidApp/src/main/kotlin/com/kwazzar/lockruna/ui/{UnlockScreen,LoginScreen,RegisterScreen}.kt` повинен містити layout/style changes; dispatch/effect/cleanup order не змінюється.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add androidApp/src/main/kotlin/com/kwazzar/lockruna/ui/UnlockScreen.kt androidApp/src/main/kotlin/com/kwazzar/lockruna/ui/LoginScreen.kt androidApp/src/main/kotlin/com/kwazzar/lockruna/ui/RegisterScreen.kt
@@ -311,7 +311,7 @@ git commit -m "feat(android): theme authentication screens"
 - Consumes: shared Dark Zen controls/palette з Task 1.
 - Preserves: public screen signatures, item/store callbacks, existing intents/effects.
 
-- [ ] **Step 1: Переоформити Vault list**
+- [x] **Step 1: Переоформити Vault list**
 
 - `Scaffold(containerColor = Color.Transparent)`.
 - `TopAppBar(containerColor = Color.Transparent, title = Text("Vault"))`.
@@ -321,14 +321,14 @@ git commit -m "feat(android): theme authentication screens"
 - FAB — source-like white-6 surface, white-10 border, `contentDescription = "Add item"`, ≥48 dp.
 - Не додавати loading/empty-state branches, search features чи new actions.
 
-- [ ] **Step 2: Переоформити Item Detail**
+- [x] **Step 2: Переоформити Item Detail**
 
 - Title/username — `DarkZenCard`; revealed secret — panel/card з monospace secondary treatment.
 - Reveal/Copy — accent actions; Hide/Edit — secondary; Delete — danger.
 - Показати вже наявний `onBack` callback як back affordance; не додавати новий route.
 - Зберегти reveal/hide/copy/edit/delete dispatch та local `revealed` lifecycle.
 
-- [ ] **Step 3: Переоформити Item Edit**
+- [x] **Step 3: Переоформити Item Edit**
 
 - Усі fields через `DarkZenTextField`.
 - Material 3 1.4 dropdown anchor: `Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)`; не копіювати застарілий menuAnchor API source.
@@ -337,7 +337,7 @@ git commit -m "feat(android): theme authentication screens"
 - Save — primary; Back — secondary.
 - Зберегти type rules, NOTE unmasked transformation, folder `null`, save callback.
 
-- [ ] **Step 4: Зібрати та перевірити compile/API contract**
+- [x] **Step 4: Зібрати та перевірити compile/API contract**
 
 ```bash
 export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
@@ -346,7 +346,7 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 
 Expected: `BUILD SUCCESSFUL`; Material 3 1.4 dropdown API компілюється без warnings.
 
-- [ ] **Step 5: Перевірити runtime flow**
+- [x] **Step 5: Перевірити runtime flow**
 
 На local test account без plaintext screenshots:
 
@@ -355,7 +355,7 @@ Expected: `BUILD SUCCESSFUL`; Material 3 1.4 dropdown API компілюєтьс
 
 Не робити screenshot після Reveal.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add androidApp/src/main/kotlin/com/kwazzar/lockruna/ui/VaultListScreen.kt androidApp/src/main/kotlin/com/kwazzar/lockruna/ui/ItemDetailScreen.kt androidApp/src/main/kotlin/com/kwazzar/lockruna/ui/ItemEditScreen.kt
@@ -373,14 +373,14 @@ git commit -m "feat(android): theme vault screens"
 - Consumes: shared Dark Zen controls/palette з Task 1.
 - Preserves: `DevicesScreen(store)` та `SettingsScreen(store, onAccountDeleted)` signatures, intents/effects.
 
-- [ ] **Step 1: Переоформити Devices**
+- [x] **Step 1: Переоформити Devices**
 
 - Title `titleLarge` bold.
 - Device rows — `DarkZenCard`: name primary, platform/current secondary, revoke danger text.
 - Existing loading — accent spinner; existing error — danger у card.
 - Revoke `AlertDialog`: `containerColor = Background`, title primary, body secondary, confirm danger, cancel secondary.
 
-- [ ] **Step 2: Переоформити Settings**
+- [x] **Step 2: Переоформити Settings**
 
 - Scrollable column із section cards: Auto-lock, Biometric unlock, Delete account.
 - Cards: `DarkZenCard`/panel treatment, radius 16, padding 20, gap 20.
@@ -388,7 +388,7 @@ git commit -m "feat(android): theme vault screens"
 - Delete account text/dialog danger; password field shared.
 - Не додавати theme picker.
 
-- [ ] **Step 3: Зібрати та перевірити screens**
+- [x] **Step 3: Зібрати та перевірити screens**
 
 ```bash
 export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
@@ -397,7 +397,7 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 
 Через mobile-mcp перевірити labels, selected/disabled states, revoke/delete dialogs та відсутність system blue tint.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add androidApp/src/main/kotlin/com/kwazzar/lockruna/ui/DevicesScreen.kt

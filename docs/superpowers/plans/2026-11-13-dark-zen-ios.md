@@ -57,7 +57,7 @@
 - Produces: `struct DarkZenPrimaryButtonStyle: ButtonStyle` з `init(cornerRadius: CGFloat = DarkZen.cardRadius)`.
 - Consumes: лише SwiftUI; жодних Shared types.
 
-- [ ] **Step 1: Створити compile contract для root**
+- [x] **Step 1: Створити compile contract для root**
 
 У `ContentView.body` додати перед `Group`:
 
@@ -73,7 +73,7 @@ DarkZenBackground()
 
 Не реалізувати типи на цьому кроці.
 
-- [ ] **Step 2: Переконатися, що контракт падає**
+- [x] **Step 2: Переконатися, що контракт падає**
 
 Через XcodeBuildMCP:
 
@@ -83,11 +83,11 @@ DarkZenBackground()
 
 Expected: FAIL з unresolved identifier `DarkZenBackground`.
 
-- [ ] **Step 3: Створити `DarkZenTheme.swift` і підключити його до Xcode project**
+- [x] **Step 3: Створити `DarkZenTheme.swift` і підключити його до Xcode project**
 
 Додати file reference, build file, group child і Sources entry. Використати вільні ідентифікатори, наприклад `1A0000000000000000000032` (build file) та `1A0000000000000000000033` (file reference), перевіривши, що вони не зайняті.
 
-- [ ] **Step 4: Реалізувати точні токени**
+- [x] **Step 4: Реалізувати точні токени**
 
 `DarkZen` повинен мати щонайменше такі static values:
 
@@ -107,7 +107,7 @@ static let cardRadius: CGFloat = 12
 static let panelRadius: CGFloat = 16
 ```
 
-- [ ] **Step 5: Реалізувати starfield**
+- [x] **Step 5: Реалізувати starfield**
 
 `DarkZenBackground` має:
 
@@ -117,7 +117,7 @@ static let panelRadius: CGFloat = 16
 - `Canvas` малює кожну зірку ellipse `2×2` з `DarkZen.textPrimary.opacity(0.08)`;
 - `allowsHitTesting(false)` та `accessibilityHidden(true)`.
 
-- [ ] **Step 6: Реалізувати field та primary button styles**
+- [x] **Step 6: Реалізувати field та primary button styles**
 
 `DarkZenTextFieldStyle._body(configuration:)` повинен:
 
@@ -135,7 +135,7 @@ static let panelRadius: CGFloat = 16
 - `RoundedRectangle(cornerRadius: cornerRadius)`; auth screens передають `999`, inline screens — default `12`;
 - не додавати власну animation.
 
-- [ ] **Step 7: Зібрати й перевірити root**
+- [x] **Step 7: Зібрати й перевірити root**
 
 Через XcodeBuildMCP виконати `build_run_sim({})`, потім `snapshot_ui()` і `screenshot({ returnFormat: "path" })`.
 
@@ -146,7 +146,7 @@ Expected:
 - при simulator system appearance `light` app залишається dark (`preferredColorScheme(.dark)`);
 - screenshot не містить plaintext item data або recovery words.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add iosApp/Lockruna/DarkZenTheme.swift iosApp/Lockruna/ContentView.swift iosApp/Lockruna.xcodeproj/project.pbxproj
@@ -167,7 +167,7 @@ git commit -m "feat(ios): add Dark Zen design layer"
 - Produces: `struct DarkZenAuthShell<Content: View>: View` з `init(title: String, @ViewBuilder content: () -> Content)`; shell містить scrollable centered VStack, title і content.
 - Auth primary buttons використовують `DarkZenPrimaryButtonStyle(cornerRadius: 999)`; confirm у recovery-key branch — теж capsule.
 
-- [ ] **Step 1: Перенести Unlock/Login у scrollable auth layout**
+- [x] **Step 1: Перенести Unlock/Login у scrollable auth layout**
 
 Для кожного екрану:
 
@@ -182,11 +182,11 @@ git commit -m "feat(ios): add Dark Zen design layer"
 
 Не змінювати dispatch order, task cancellation, biometric condition чи password cleanup.
 
-- [ ] **Step 2: Перенести Register form**
+- [x] **Step 2: Перенести Register form**
 
 Обгорнути form у `DarkZenAuthShell(title: "Create account")`. Зберегти exact intent order (`EmailChanged`, `PasswordChanged`, `DeviceNameChanged`, `Submit`) і branches `isSubmitting`/`error`. Strength text — `DarkZen.textSecondary`; warnings — `DarkZen.warning`; submit — primary style.
 
-- [ ] **Step 3: Перенести recovery-key branch без розкриття секретів у preview**
+- [x] **Step 3: Перенести recovery-key branch без розкриття секретів у preview**
 
 Закрити 12 words у card:
 
@@ -197,11 +197,11 @@ git commit -m "feat(ios): add Dark Zen design layer"
 
 Confirmation field — `DarkZenTextFieldStyle`; confirm button — primary style; error — danger. Не додавати preview/fixture з реальними words.
 
-- [ ] **Step 4: Перенести Recovery screen**
+- [x] **Step 4: Перенести Recovery screen**
 
 Обгорнути form у `DarkZenAuthShell(title: "Recover access")`. Зберегти splitting `words.split(separator: " ").map(String.init).filter { !$0.isEmpty }`, exact intent order, cleanup on disappear та effect-driven navigation.
 
-- [ ] **Step 5: Зібрати та перевірити auth states**
+- [x] **Step 5: Зібрати та перевірити auth states**
 
 Через XcodeBuildMCP:
 
@@ -211,11 +211,11 @@ Confirmation field — `DarkZenTextFieldStyle`; confirm button — primary style
 - увімкнути software keyboard і переконатися, що CTA/scroll достатні;
 - screenshot не робити на екрані з фактичними recovery words.
 
-- [ ] **Step 6: Перевірити збереження поведінки**
+- [x] **Step 6: Перевірити збереження поведінки**
 
 `git diff -- iosApp/Lockruna/ContentView.swift iosApp/Lockruna/AccountViews.swift` повинен показувати лише layout/style зміни; жоден dispatch/effect/local-state block не змінює порядок чи cleanup semantics.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add iosApp/Lockruna/DarkZenTheme.swift iosApp/Lockruna/ContentView.swift iosApp/Lockruna/AccountViews.swift
@@ -233,7 +233,7 @@ git commit -m "feat(ios): theme authentication screens"
 - Consumes: `DarkZen` styles з Task 1.
 - Preserves: `VaultListIntentItemClicked`, `SessionIntentLock`, `ItemDetailIntent*`, `ItemEditIntent*`, `route`, `selectedId`, `model.sync()`.
 
-- [ ] **Step 1: Переоформити Vault list**
+- [x] **Step 1: Переоформити Vault list**
 
 - Title `Vault` у `.title.bold()`.
 - Замінити default `List` rows на `ScrollView` + `LazyVStack` cards: `DarkZen.card`, radius 12, white-10 border, padding 14.
@@ -242,14 +242,14 @@ git commit -m "feat(ios): theme authentication screens"
 - New item — primary accent CTA.
 - Не додавати search, empty-state copy, swipe actions чи folders.
 
-- [ ] **Step 2: Переоформити Item Detail без показу secret**
+- [x] **Step 2: Переоформити Item Detail без показу secret**
 
 - Title/username у panel (`DarkZen.panel`, radius 16).
 - Reveal — primary style; Copy/Edit — secondary outlined/plain; Hide — secondary text; Delete — danger.
 - Наявний Back має бути back affordance з мінімальним 44 pt target та accessibility label.
 - **Не додавати rendering secret**, навіть якщо `Reveal` intent існує.
 
-- [ ] **Step 3: Переоформити Item Edit**
+- [x] **Step 3: Переоформити Item Edit**
 
 - Title, picker, folders — themed controls.
 - Picker label/selection — accent.
@@ -257,13 +257,13 @@ git commit -m "feat(ios): theme authentication screens"
 - Save — primary style; existing Back — secondary style з мінімальним 44 pt target.
 - Зберегти type index dispatch, folder derivation, `nil` folder selection, save order, route та sync.
 
-- [ ] **Step 4: Зібрати й перевірити compile contract**
+- [x] **Step 4: Зібрати й перевірити compile contract**
 
 Через XcodeBuildMCP `build_run_sim({})`.
 
 Expected: `SUCCEEDED`; runtime logs без Swift compile warnings, пов’язаних з theme file.
 
-- [ ] **Step 5: Перевірити vault flow**
+- [x] **Step 5: Перевірити vault flow**
 
 На локальному test account без реальних secrets:
 
@@ -273,7 +273,7 @@ Expected: `SUCCEEDED`; runtime logs без Swift compile warnings, пов’яз
 
 Не робити screenshot після Reveal.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add iosApp/Lockruna/ContentView.swift
@@ -291,14 +291,14 @@ git commit -m "feat(ios): theme vault screens"
 - Consumes: `DarkZen` styles з Task 1.
 - Preserves: Devices load/revoke effects, Settings load/policy/biometrics/delete effects, deletion-password lifecycle.
 
-- [ ] **Step 1: Переоформити Devices**
+- [x] **Step 1: Переоформити Devices**
 
 - Explicit title `Devices`; не покладатися на `navigationTitle` без navigation container.
 - Device rows — cards: name primary, platform/current secondary, revoke danger text.
 - Existing loading/error branches — accent spinner та danger text у card.
 - Existing revoke alert залишити system destructive alert, але зберігати exact device ID flow.
 
-- [ ] **Step 2: Переоформити Settings**
+- [x] **Step 2: Переоформити Settings**
 
 - Scrollable stack з трьома panel-ів: Auto-lock, Biometric unlock, Delete account.
 - Panel: `DarkZen.panel`, radius 16, padding 20, gap 20.
@@ -306,13 +306,13 @@ git commit -m "feat(ios): theme vault screens"
 - Master-password field — `DarkZenTextFieldStyle`.
 - Не додавати theme picker або Dark Zen setting row.
 
-- [ ] **Step 3: Зібрати та перевірити screens**
+- [x] **Step 3: Зібрати та перевірити screens**
 
 Через XcodeBuildMCP `build_run_sim({})` та `snapshot_ui()`.
 
 Expected: build `SUCCEEDED`; Devices/Settings labels доступні; controls мають semantic labels; delete disabled без password.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add iosApp/Lockruna/AccountViews.swift
