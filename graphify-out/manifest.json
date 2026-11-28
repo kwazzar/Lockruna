@@ -5,8 +5,8 @@
     "semantic_hash": ""
   },
   "androidApp/build.gradle.kts": {
-    "mtime": 1794530304.4489572,
-    "ast_hash": "790e59ac3aaac4a500da45b9b03ad7a2",
+    "mtime": 1795883416.9169273,
+    "ast_hash": "a716e5840785b29276b475235faf8a84",
     "semantic_hash": ""
   },
   "androidApp/src/main/kotlin/com/kwazzar/lockruna/MainActivity.kt": {

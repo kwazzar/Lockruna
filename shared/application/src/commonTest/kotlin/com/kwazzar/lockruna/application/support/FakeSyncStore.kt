@@ -61,7 +61,7 @@ class FakeSyncStore : SyncStore {
             updatedAtMillis = item.updatedAtMillis,
             ciphertext = item.ciphertext,
             nonce = item.nonce,
-            dirty = false,
+            dirty = previous?.dirty ?: false,
             maxSeenVersion = maxOf(previous?.maxSeenVersion ?: 0, item.version),
         )
         staged.remove(item.id)
@@ -79,6 +79,11 @@ class FakeSyncStore : SyncStore {
             maxSeenVersion = maxOf(previous?.maxSeenVersion ?: 0, newVersion),
         )
         staged.remove(id)
+    }
+
+    override suspend fun clearDirty(id: String) {
+        val previous = records[id] ?: return
+        records[id] = previous.copy(dirty = false)
     }
 
     override suspend fun stageOutbox(idempotencyKey: String, changes: List<PendingChange>) {

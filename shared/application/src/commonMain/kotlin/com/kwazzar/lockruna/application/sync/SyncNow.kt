@@ -170,6 +170,9 @@ class SyncNow(
         val serverWins = conflict.server.updatedAtMillis >= localUpdatedAt
         if (serverWins) {
             store.applyRemote(conflict.server)
+            // Server won: ensure the dirty flag is cleared so the row reflects
+            // the server's clean state.
+            store.clearDirty(conflict.id)
             return null to false
         }
         val attempts = (repushes[conflict.id] ?: 0) + 1

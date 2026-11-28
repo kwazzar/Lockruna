@@ -58,6 +58,9 @@ interface SyncStore {
     /** Marks a pushed change as applied with the server version and timestamp. */
     suspend fun markItemApplied(id: String, newVersion: Long, updatedAtMillis: Long)
 
+    /** Clears the dirty flag for a row (used after a server-wins conflict). */
+    suspend fun clearDirty(id: String)
+
     /** Stores the batch and its key until the server answers. */
     suspend fun stageOutbox(idempotencyKey: String, changes: List<PendingChange>)
 

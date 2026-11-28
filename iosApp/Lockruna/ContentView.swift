@@ -472,7 +472,6 @@ struct ItemEditView: View {
                         route = "list"
                         await model.sync()
                     } catch {
-                        print("DEBUG Save failed: \(error)")
                     }
                 }
             }

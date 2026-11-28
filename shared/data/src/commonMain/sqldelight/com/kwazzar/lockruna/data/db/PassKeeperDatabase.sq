@@ -90,7 +90,11 @@ WHERE id = ?;
 -- Upsert an item received from the server; the row is clean and keeps a local-only sync_seq.
 upsertRemoteItem:
 INSERT OR REPLACE INTO vault_item (id, type, ciphertext, nonce, version, sync_seq, deleted, dirty, max_seen_version, updated_at)
-VALUES (?, ?, ?, ?, ?, 0, ?, 0, ?, ?);
+VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?, ?);
+
+-- Clear the dirty flag for a row (used after a server-wins conflict).
+clearDirty:
+UPDATE vault_item SET dirty = 0 WHERE id = ?;
 
 -- Mark a pushed change as applied with the server version and timestamp.
 markItemApplied:

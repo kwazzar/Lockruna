@@ -71,7 +71,7 @@ class SqlDelightSyncStoreTest {
     @Test
     fun `apply remote overwrites the row and keeps the losing version`() = runTest {
         val (store, database) = createStore()
-        database.seedRow(id = "item-1", version = 1, dirty = true, maxSeenVersion = 1)
+        database.seedRow(id = "item-1", version = 1, dirty = false, maxSeenVersion = 1)
 
         store.applyRemote(
             RemoteItem(

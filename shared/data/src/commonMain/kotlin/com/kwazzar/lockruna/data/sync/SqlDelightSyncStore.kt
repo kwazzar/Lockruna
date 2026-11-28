@@ -80,6 +80,7 @@ class SqlDelightSyncStore(private val database: PassKeeperDatabase) : SyncStore 
                 nonce = item.nonce,
                 version = item.version,
                 deleted = item.deleted,
+                dirty = previous?.dirty ?: false,
                 max_seen_version = maxOf(previous?.max_seen_version ?: 0, item.version),
                 updated_at = item.updatedAtMillis,
             )
@@ -93,6 +94,10 @@ class SqlDelightSyncStore(private val database: PassKeeperDatabase) : SyncStore 
             max_seen_version = newVersion,
             updated_at = updatedAtMillis,
         )
+    }
+
+    override suspend fun clearDirty(id: String) {
+        queries.clearDirty(id)
     }
 
     override suspend fun stageOutbox(idempotencyKey: String, changes: List<PendingChange>) {
