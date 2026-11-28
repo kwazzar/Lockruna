@@ -47,9 +47,10 @@ import kotlinx.coroutines.launch
  * and both are dropped when the screen leaves composition.
  */
 @Composable
-fun RegisterScreen(store: RegisterStore, onRegistered: () -> Unit) {
+fun RegisterScreen(store: RegisterStore, onRegistered: () -> Unit, onBack: () -> Unit) {
     val state by store.state.collectAsState()
     val scope = rememberCoroutineScope()
+    DarkZenBackHandler(onBack = onBack)
     var password by remember { mutableStateOf("") }
     var recoveryWords by remember { mutableStateOf<List<String>?>(null) }
     var confirmation by remember { mutableStateOf("") }
@@ -85,6 +86,7 @@ fun RegisterScreen(store: RegisterStore, onRegistered: () -> Unit) {
                 .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            DarkZenBackRow(onBack = onBack)
             Text(
                 text = "Create account",
                 style = MaterialTheme.typography.titleLarge,
@@ -213,9 +215,10 @@ fun RegisterScreen(store: RegisterStore, onRegistered: () -> Unit) {
 
 /** Restoring access with the recovery key and a new master password (US-03). */
 @Composable
-fun RecoveryScreen(store: RecoveryStore, onRecovered: () -> Unit) {
+fun RecoveryScreen(store: RecoveryStore, onRecovered: () -> Unit, onBack: () -> Unit) {
     val state by store.state.collectAsState()
     val scope = rememberCoroutineScope()
+    DarkZenBackHandler(onBack = onBack)
     var words by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
 
@@ -247,6 +250,7 @@ fun RecoveryScreen(store: RecoveryStore, onRecovered: () -> Unit) {
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        DarkZenBackRow(onBack = onBack)
         Text(
             text = "Recover access",
             style = MaterialTheme.typography.titleLarge,

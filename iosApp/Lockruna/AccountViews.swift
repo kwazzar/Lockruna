@@ -21,7 +21,16 @@ struct RegisterView: View {
     private var words: [String] { recoveryWords.isEmpty ? previewRecoveryWords : recoveryWords }
 
     var body: some View {
-        DarkZenAuthShell(title: "Create account") {
+        VStack(spacing: 0) {
+            HStack {
+                Button("Back") { model.screen = "login" }
+                    .buttonStyle(.plain)
+                    .foregroundColor(DarkZen.textSecondary)
+                Spacer()
+            }
+            .padding(.horizontal, 24)
+            .padding(.top, 12)
+            DarkZenAuthShell(title: "Create account") {
             VStack(spacing: 12) {
                 if words.isEmpty {
                     form
@@ -29,6 +38,7 @@ struct RegisterView: View {
                     recovery
                 }
             }
+        }
         }
         .onDisappear {
             forget()
@@ -175,7 +185,16 @@ struct RecoveryView: View {
     private var store: PresentationRecoveryStore { model.recoveryStore }
 
     var body: some View {
-        DarkZenAuthShell(title: "Recover access") {
+        VStack(spacing: 0) {
+            HStack {
+                Button("Back") { model.screen = "login" }
+                    .buttonStyle(.plain)
+                    .foregroundColor(DarkZen.textSecondary)
+                Spacer()
+            }
+            .padding(.horizontal, 24)
+            .padding(.top, 12)
+            DarkZenAuthShell(title: "Recover access") {
             VStack(spacing: 12) {
                 TextField("Email", text: $email)
                     .textFieldStyle(DarkZenTextFieldStyle())
@@ -209,6 +228,7 @@ struct RecoveryView: View {
         }
         .onChange(of: email) { _, value in
             Task { try? await store.dispatch(intent: PresentationRecoveryIntentEmailChanged(value: value)) }
+        }
         }
         .onAppear { watchEffects() }
         .onDisappear {
@@ -254,9 +274,18 @@ struct DevicesView: View {
     private var devices: [DomainDeviceInfo] { previewDevices ?? store.state.value.devices }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Devices")
+        VStack(spacing: 0) {
+            HStack {
+                Button("Back") { model.screen = "vault" }
+                    .buttonStyle(.plain)
+                    .foregroundColor(DarkZen.textSecondary)
+                Spacer()
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 12)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Devices")
                     .font(.headline)
                     .foregroundColor(DarkZen.textPrimary)
                     .padding(.horizontal, 20)
@@ -324,6 +353,7 @@ struct DevicesView: View {
         } message: {
             Text("Its tokens stop working right away.")
         }
+        }
         .onAppear {
             guard previewDevices == nil else { return }
             Task {
@@ -354,9 +384,18 @@ struct SettingsView: View {
     private var biometricsAvailable: Bool { previewBiometricsAvailable ?? state.biometricsAvailable }
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 20) {
-                // Auto-lock panel
+        VStack(spacing: 0) {
+            HStack {
+                Button("Back") { model.screen = "vault" }
+                    .buttonStyle(.plain)
+                    .foregroundColor(DarkZen.textSecondary)
+                Spacer()
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 12)
+            ScrollView {
+                VStack(spacing: 20) {
+                    // Auto-lock panel
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Auto-lock")
                         .font(.headline)
@@ -428,6 +467,7 @@ struct SettingsView: View {
                 .cornerRadius(DarkZen.panelRadius)
             }
             .padding(.horizontal, 20)
+        }
         }
         .onAppear {
             Task { try await store.dispatch(intent: PresentationSettingsIntentLoad()) }

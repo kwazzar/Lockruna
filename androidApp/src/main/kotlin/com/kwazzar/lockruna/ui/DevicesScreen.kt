@@ -52,9 +52,10 @@ import kotlinx.coroutines.launch
 
 /** The devices of the account, with revocation (US-10). */
 @Composable
-fun DevicesScreen(store: DevicesStore) {
+fun DevicesScreen(store: DevicesStore, onBack: () -> Unit) {
     val state by store.state.collectAsState()
     val scope = rememberCoroutineScope()
+    DarkZenBackHandler(onBack = onBack)
     var revoking by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(Unit) { store.dispatch(DevicesIntent.Load) }
@@ -65,6 +66,7 @@ fun DevicesScreen(store: DevicesStore) {
             .safeDrawingPadding()
             .padding(16.dp),
     ) {
+        DarkZenBackRow(onBack = onBack)
         Text(
             text = "Devices",
             style = MaterialTheme.typography.titleLarge,
@@ -155,9 +157,10 @@ fun DevicesScreen(store: DevicesStore) {
 
 /** Auto-lock timeout (US-08), biometric unlock (US-07) and account deletion (US-11). */
 @Composable
-fun SettingsScreen(store: SettingsStore, onAccountDeleted: () -> Unit) {
+fun SettingsScreen(store: SettingsStore, onAccountDeleted: () -> Unit, onBack: () -> Unit) {
     val state by store.state.collectAsState()
     val scope = rememberCoroutineScope()
+    DarkZenBackHandler(onBack = onBack)
     var deletionPassword by remember { mutableStateOf("") }
     var confirmDelete by remember { mutableStateOf(false) }
 
@@ -180,6 +183,7 @@ fun SettingsScreen(store: SettingsStore, onAccountDeleted: () -> Unit) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
+        DarkZenBackRow(onBack = onBack)
         Text(
             text = "Settings",
             style = MaterialTheme.typography.titleLarge,

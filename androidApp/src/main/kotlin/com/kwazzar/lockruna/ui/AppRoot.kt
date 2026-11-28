@@ -125,6 +125,8 @@ fun AppRoot() {
         },
         onRegister = { screen = AppScreen.REGISTER },
         onRecovery = { screen = AppScreen.RECOVERY },
+        onBackToLogin = { screen = AppScreen.LOGIN },
+        onBackToVault = { screen = AppScreen.VAULT },
         onRegistered = {
             screen = AppScreen.VAULT
             route = "list"
@@ -169,6 +171,8 @@ private fun AppScreens(
     onLoggedIn: () -> Unit,
     onRegister: () -> Unit,
     onRecovery: () -> Unit,
+    onBackToLogin: () -> Unit,
+    onBackToVault: () -> Unit,
     onRegistered: () -> Unit,
     onRecovered: () -> Unit,
     onAccountDeleted: () -> Unit,
@@ -188,10 +192,10 @@ private fun AppScreens(
             onRegister = onRegister,
             onRecovery = onRecovery,
         )
-        AppScreen.REGISTER -> RegisterScreen(registerStore) { onRegistered() }
-        AppScreen.RECOVERY -> RecoveryScreen(recoveryStore) { onRecovered() }
-        AppScreen.DEVICES -> DevicesScreen(devicesStore)
-        AppScreen.SETTINGS -> SettingsScreen(settingsStore) { onAccountDeleted() }
+        AppScreen.REGISTER -> RegisterScreen(registerStore, onRegistered, onBackToLogin)
+        AppScreen.RECOVERY -> RecoveryScreen(recoveryStore, onRecovered, onBackToLogin)
+        AppScreen.DEVICES -> DevicesScreen(devicesStore, onBackToVault)
+        AppScreen.SETTINGS -> SettingsScreen(settingsStore, onAccountDeleted, onBackToVault)
         AppScreen.VAULT -> VaultRoutes(
             route = route,
             selectedId = selectedId,

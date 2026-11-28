@@ -34,6 +34,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun ItemDetailScreen(store: ItemDetailStore, onBack: () -> Unit, onEdit: () -> Unit) {
     val state by store.state.collectAsState()
+    DarkZenBackHandler(onBack = onBack)
     val scope = rememberCoroutineScope()
     var revealed by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) {

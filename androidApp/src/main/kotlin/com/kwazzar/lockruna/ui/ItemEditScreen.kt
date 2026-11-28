@@ -52,6 +52,7 @@ fun ItemEditScreen(
 ) {
     val state by store.state.collectAsState()
     val scope = rememberCoroutineScope()
+    DarkZenBackHandler(onBack = onBack)
     var title by remember(state.existingId) { mutableStateOf(state.title) }
     var username by remember(state.existingId) { mutableStateOf(state.username) }
     var secret by remember(state.existingId) { mutableStateOf("") }
