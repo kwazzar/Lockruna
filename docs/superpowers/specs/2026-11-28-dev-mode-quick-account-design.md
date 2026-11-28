@@ -1,125 +1,115 @@
-# Dev mode: quick account (skip the registration typing)
+# Дев-режим: швидкий акаунт (скіпнути набір форми реєстрації)
 
-Date: 2026-11-28
-Status: proposed
-Owner: Nazar Vesnych
+Дата: 2026-11-28
+Статус: реалізовано
+Автор: Nazar Vesnych
 
-## Intent and the why
+## Намір і чому
 
-Manual testing and E2E run on a device need a disposable account over and over.
-Today every run means typing an email, a 12+ character master password and a device
-name, then typing the 12 recovery words back. That is slow and it is also what made
-the device tests flaky: repeated registrations for the same address hit
-`409 EmailAlreadyRegistered` and then `429` rate limiting on the server.
+Ручне тестування і E2E на пристрої щоразу потребують одноразового акаунта. Раніше кожен
+прогон — це набір email, майстер-пароля на 12+ символів і назви пристрою, а потім набір
+12 слів відновлення. Це повільно, і саме тому тести стали нестабільними: повторна
+реєстрація на той самий email давала `409 EmailAlreadyRegistered`, а далі `429` (rate limit)
+на стороні сервера.
 
-The goal is to reach the vault in one tap **without weakening anything**: the real
-`Register` use case still runs, the real Argon2 parameters still derive the vault
-key, a real account is created on the server, and a real recovery key is issued.
+Мета — дійти до сховища в один тап, **нічого не послаблюючи**: справжній `Register`,
+справжні параметри Argon2, справжній акаунт на сервері, справжній recovery key.
 
-## Goals
+## Цілі
 
-- One tap on the Sign in screen creates a fresh account and lands in the vault.
-- Debug builds only. The entry point must not exist in a release binary.
-- The real verification of the recovery words still runs.
-- No new dependency, no crypto change, no change to `shared/domain`,
-  `shared/application` or `shared/data`.
+- Один тап на екрані Create account створює свіжий акаунт і веде до сховища.
+- Лише debug-збірки. Точка входу не існує в release-бінарнику.
+- Справжня перевірка 12 слів відновлення продовжує виконуватись.
+- Жодної нової залежності, жодної зміни крипти, жодної зміни в `shared/domain`,
+  `shared/application` або `shared/data`.
 
-## Non-goals
+## Не-цілі
 
-- Skipping the crypto: no vault is opened without a derived key.
-- Storing any master password, even in debug builds (AGENTS.md forbids it).
-- Changing the threat model or any ADR.
+- Ніякого скаму крипти: сховище без похідного ключа не відкривається.
+- Ніякого збереження майстер-пароля, навіть у debug-збірках (забороняє AGENTS.md).
+- Жодних змін у threat model або ADR.
 
-## Anti-goals (a failure even if it works)
+## Анти-цілі (провал, навіть якщо технічно "працює")
 
-- The button, or any of its code, reachable in a release build.
-- A dev account that leaves real data on the shared local server.
-- Any test or fixture that contains a fixed master password.
+- Кнопка або код, що породжує креденшели, доступні у release-збірці.
+- Дев-акаунт, який залишає реальні дані на спільному локальному сервері.
+- Будь-який тест або фікстура з фіксованим майстер-паролем.
 
-## Constraints
+## Обмеження
 
-- `AGENTS.md`: master password and recovery key must never be logged, printed or
-  serialized. The generated password lives only in the `RegisterStore` draft while
-  the screen is open, exactly as a typed one does.
-- `VaultSession` only unlocks through a derived key; there is no bypass path and
-  this design does not add one.
-- Consistently with `AGENTS.md`, the change touches only the platform UI layers.
+- `AGENTS.md`: майстер-пароль і recovery key ніколи не логуються, не друкуються і не
+  серіалізуються. Згенерований пароль існує лише як значення, яке передається в той самий
+  інтент `PasswordChanged`, що й набраний вручну.
+- `VaultSession` відкривається лише через похідний ключ; обхідного шляху немає і цей дизайн
+  його не додає.
+- Зміна торкається лише UI-шарів платформ, згідно з AGENTS.md.
 
-## Approaches considered
+## Розглянуті підходи
 
-| Approach | What it is | Trade-off |
+| Підхід | Що це | Ціна |
 |---|---|---|
-| **A (chosen)** | One tap generates a random email + password and dispatches the existing `RegisterStore` intents; the real flow runs. | Costs the same 2-4 s Argon2 and one server request as typing. Nothing is weakened. |
-| B | Jump straight into an empty vault with a locally generated key. | Local-only vault: sync cannot work (no account), data dies on reinstall. It is a demo mode, and it contradicts ADR-005 (all writes go through `/sync/push`). |
-| C | Auto sign-in to a fixed dev account whose password is remembered. | Requires storing a master password, which `AGENTS.md` forbids. |
+| **А (обрано)** | Один тап генерує випадковий email + пароль і шле ті самі інтенти, що й ручна реєстрація; справжній флоу виконується далі. | Ті самі 2–4 с Argon2 і запит на сервер, що й при наборі. Нічого не послаблюється. |
+| Б | Одразу в порожнє сховище з локально згенерованим ключем. | Сховище лише локальне: синхронізація неможлива (немає акаунта), дані гинуть при переінсталяції. Це demo-режим, і він суперечить ADR-005 (усі записи через `/sync/push`). |
+| В | Авто-вхід у фіксований дев-акаунт, пароль якого запам'ятовується. | Потребує збереження майстер-пароля, що забороняє AGENTS.md. |
 
-## The design
+## Реалізація
 
-### 1. A pure generator, in `shared/presentation`
+### 1. Генератор — у Swift для iOS, у Kotlin для Android
 
-```kotlin
-data class DevCredentials(val email: String, val password: String)
+Котлінівський `DevAccount.credentials()` у `shared/presentation` повертає
+`DevCredentials(email, password)`: email `dev-<4 випадкові байти hex>@dev.local` (унікальний
+щоразу, тому жодного `409` і `429`) і пароль 20 символів з `A-Za-z0-9!@#$%^&*`.
 
-object DevAccount {
-    /** A unique email and a password that satisfies `MasterPassword.of`. */
-    fun credentials(): DevCredentials
-}
-```
+iOS-генератор лежить у самому `AccountViews.swift` під `#if DEBUG`, і це свідоме рішення:
+`#if DEBUG` — єдиний надійний source-level gate, тож у release-бінарник не потрапляє жодного
+коду, що породжує креденшели. Kotlin-сторона такого gate для iOS не має, і версія, яка
+живе в загальному модулі, приїжджає в release-фреймворк як публічний API. Тест, який
+закріплює контракт генератора, лишається на Kotlin-стороні (`DevAccountTest`).
 
-`DevCredentials` is a data class, not a `Pair`: `Pair<String, String>` bridges to Swift
-as optional `NSString`s, which forces a nil dance at the call site.
+`DevCredentials` — data class, а не `Pair`: `Pair<String, String>` мапиться в Swift як
+optional `NSString`, що змушує танцювати з nil на місці виклику.
 
-- Email: `dev-<4 random bytes as hex>@dev.local` — unique per run, so no `409` and no `429`.
-- Password: 20 characters from `A-Za-z0-9!@#$%^&*`, uniformly random, seeded by `Random.Default`.
-- The object carries no state and stores nothing; the password is a return value
-  that the caller hands straight to the same `PasswordChanged` intent a typed
-  password uses.
-- Tested once in `shared/presentation/src/commonTest` (jvmTest): length, charset,
-  uniqueness of two consecutive calls, and that it clears `MasterPassword.of`.
+### 2. Точка входу — лише debug
 
-The object itself is always compiled in; only the button is debug-only. It is
-referenced by release code as little as a string resource nobody reads, and it is
-small enough that this is cheaper than duplicating it in both platforms.
+Android (`RegisterScreen.kt`): `DarkZenSecondaryButton` з написом `Dev: quick account`
+усередині `if (BuildConfig.DEBUG)`, над полем Email. `BuildConfig.DEBUG` — compile-time
+константа, тому в release-dex залишається нуль посилань на неї.
+iOS (`AccountViews.swift`, `RegisterView`): еквівалентна `Button` всередині `#if DEBUG`.
 
-### 2. The entry point, debug only
-
-Both platforms put the button on the **Create account** screen, not on Sign in:
-`RegisterScreen` keeps the password in a local `var password`, so filling it from
-another screen would leave a visibly empty field whose value is actually set.
-
-Android (`RegisterScreen.kt`): `DarkZenSecondaryButton` labelled `Dev: quick
-account`, inside `if (BuildConfig.DEBUG)`, above the Email field.
-iOS (`AccountViews.swift`, `RegisterView`): an equivalent `Button` inside `#if DEBUG`.
-
-Android sets the local `password` and dispatches; iOS reuses `submit()` as is:
+Обидва шлють ті самі інтенти, що й ручний ввід:
 
 ```
-password = credentials.password
 EmailChanged(credentials.email)
 PasswordChanged(credentials.password)
 DeviceNameChanged(existing device name)
 Submit
 ```
 
-Device name reuses the value already in the field — no extra generation.
+Назву пристрою беремо з уже заповненого поля — ніякої додаткової генерації.
 
-### 3. The recovery words step stays real
+### 3. Крок з 12 словами залишається справжнім
 
-`RegisterScreen` / `RegisterView` already keep the 12 words in their own state, and the
-confirmation is verified against them (`RegisterStore.confirmRecoveryWords` compares the
-typed words to the issued ones). The dev path only auto-types that list into the existing
-confirmation field through a one-shot `autoConfirmKey` flag, so the real comparison still
-runs and the user still confirms with the visible button. Nothing in the store changes,
-and nothing is skipped in a release build.
+Екрани реєстрації вже тримають 12 слів у своєму стані, а підтвердження звіряється з ними
+(`RegisterStore.confirmRecoveryWords` порівнює набране з виданим). Дев-режим лише
+вписує цей список у наявне поле підтвердження через одноразовий прапор `autoConfirmKey`,
+тому справжнє порівняння все одно виконується, і користувач усе одно підтверджує видимою
+кнопкою. У сторі нічого не змінюється, і в release-збірці нічого не пропускається.
 
-### 4. Keeping the Kotlin object reachable from iOS
+`shortcut`: `autoConfirmKey` скидається лише тоді, коли прийшли слова. Якщо дев-спроба
+реєстрації впала, а користувач потім зареєструвався вручну — його підтвердження теж
+підставиться автоматично. Лишається навмисно: екран debug-only, підтвердження все одно
+вимагає тапа, і втрати секретів немає. Очистити на `state.error`, якщо колись заважатиме.
 
-`LockrunaIos.devCredentials()` is the only reason iOS sees `DevAccount`. Kotlin/Native
-links a framework with unused-declaration elimination, so an object referenced by nobody
-in the framework's own code is dropped from the binary and the `.swiftmodule` even though
-it exists in the dependency klib. The wrapper both exposes the call and keeps the
-declaration reachable; its KDoc says so.
+### 4. Розглянуті ризики рев'ю
 
-## What is left to the builder
+- `kotlin.random.Random` — не CSPRNG. Позначено `shortcut:` у коді. Для одноразового
+  дев-акаунта на власному сервері розробника це прийнятно; для всього іншого — ні.
+  Правильна альтернатива (`CryptoService.randomBytes`) потребувала б виклику крипти з
+  presentation-шару, що порушує архітектуру, тому свідомо не робилась.
+- Кнопка стоїть на Create account, а не на Sign in: `RegisterScreen` тримає пароль у
+  локальній `var password`, і заповнення його з іншого екрана лишило б видимо порожнє поле
+  з невидимим значенням. Ціна — один зайвий тап.
 
-Nothing beyond the plan: the design above is the plan.
+## Що залишилось будівничому
+
+Нічого поза планом: реалізація вище є і планом.

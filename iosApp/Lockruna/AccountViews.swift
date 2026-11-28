@@ -149,9 +149,19 @@ struct RegisterView: View {
     }
 
 #if DEBUG
+    /// Dev mode: throwaway credentials. Lives in Swift, not the shared module: this file is
+    /// compiled out of a release build, so no credential-minting code ships in one.
+    private func devCredentials() -> (email: String, password: String) {
+        let email = "dev-\(UUID().uuidString.prefix(8))@dev.local"
+        let password = String((0..<20).map { _ in characters.randomElement()! })
+        return (email, password)
+    }
+
+    private let characters = Array("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*")
+
     /// Dev mode: throwaway credentials, then the same submit a manual run performs.
     private func quickAccount() {
-        let credentials = LockrunaIos.shared.devCredentials()
+        let credentials = devCredentials()
         email = credentials.email
         password = credentials.password
         autoConfirmKey = true

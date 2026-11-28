@@ -9,6 +9,9 @@ data class DevCredentials(val email: String, val password: String)
 /**
  * Throwaway credentials for the debug-only "quick account" entry point (dev mode).
  *
+ * shortcut: kotlin.random.Random is not a CSPRNG. Fine for a throwaway debug account whose
+ * server is the developer's own, but do not reuse this for anything real.
+ *
  * The generated password is a return value, never stored: the caller hands it to the same
  * `PasswordChanged` intent a typed password uses, so it lives only in the store's draft.
  */
