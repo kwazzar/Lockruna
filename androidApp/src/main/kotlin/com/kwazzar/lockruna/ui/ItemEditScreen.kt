@@ -202,6 +202,10 @@ fun ItemEditScreen(
             }
         }
 
+        state.error?.let { error ->
+            Spacer(Modifier.height(8.dp))
+            Text(saveFailedMessage(error), color = DarkZenPalette.Danger)
+        }
         Spacer(Modifier.height(16.dp))
         DarkZenPrimaryButton(
             onClick = { scope.launch { store.dispatch(ItemEditIntent.Save) } },
@@ -236,4 +240,12 @@ private fun secretLabel(type: VaultItemType): String = when (type) {
     VaultItemType.CARD -> "Card number"
     VaultItemType.NOTE -> "Note"
     else -> "Password"
+}
+
+/** Why the save failed, in words a user can act on. */
+@Composable
+private fun saveFailedMessage(error: com.kwazzar.lockruna.domain.error.AppError): String = when (error) {
+    is com.kwazzar.lockruna.domain.error.AppError.VaultLocked ->
+        "The vault is locked. Unlock it and save again."
+    else -> "Save failed. Check the fields."
 }

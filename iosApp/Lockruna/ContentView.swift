@@ -461,6 +461,11 @@ struct ItemEditView: View {
                 }
             }
 
+            if let error = model.itemEditStore.state.value.error {
+                Text(saveFailedMessage(error))
+                    .font(.caption)
+                    .foregroundColor(DarkZen.danger)
+            }
             Button("Save") {
                 Task {
                     do {
@@ -551,4 +556,12 @@ enum PreviewStubs {
         route: .constant("edit"),
         previewFolders: PreviewStubs.vaultItems
     ))
+}
+
+/// Why the save failed, in words a user can act on (a silent failure was the old behaviour).
+private func saveFailedMessage(_ error: DomainAppError) -> String {
+    if error is DomainAppErrorVaultLocked {
+        return "The vault is locked. Unlock it and save again."
+    }
+    return "Save failed. Check the fields."
 }

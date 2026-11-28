@@ -112,7 +112,7 @@ class ItemEditStore(
     private suspend fun save() {
         if (!saveMutex.tryLock()) return
         try {
-            _state.value = _state.value.copy(isSaving = true)
+            _state.value = _state.value.copy(isSaving = true, error = null)
             val result = when (val existingId = _state.value.existingId) {
                 null -> create()
                 else -> update(existingId)
@@ -126,7 +126,7 @@ class ItemEditStore(
                 }
 
                 is Result.Failure -> {
-                    _state.value = _state.value.copy(isSaving = false)
+                    _state.value = _state.value.copy(isSaving = false, error = result.error)
                     _effects.emit(ItemEditEffect.ValidationError(result.error))
                 }
             }
@@ -250,6 +250,7 @@ data class ItemEditState(
     val hasCardCvvDraft: Boolean = false,
     val hasNoteBodyDraft: Boolean = false,
     val isSaving: Boolean = false,
+    val error: AppError? = null,
 )
 
 sealed interface ItemEditIntent {
