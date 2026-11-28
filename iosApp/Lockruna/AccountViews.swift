@@ -14,6 +14,7 @@ struct RegisterView: View {
     @State private var recoveryWords: [String] = []
     @State private var confirmation: String = ""
     @State private var task: Task<Void, Error>?
+    @State private var effectsTask: Task<Void, Never>?
     var previewRecoveryWords: [String] = []
 
     private var store: PresentationRegisterStore { model.registerStore }
@@ -32,6 +33,7 @@ struct RegisterView: View {
         .onDisappear {
             forget()
             store.close()
+            effectsTask?.cancel()
         }
         .onAppear { watchEffects() }
         // The vault also unlocks during registration, so navigation must wait for the
@@ -138,8 +140,8 @@ struct RegisterView: View {
     }
 
     private func watchEffects() {
-        task?.cancel()
-        task = Task {
+        effectsTask?.cancel()
+        effectsTask = Task {
             for await effect in store.effects {
                 if let ready = effect as? PresentationRegisterEffectRecoveryKeyReady {
                     recoveryWords = ready.words
@@ -168,6 +170,7 @@ struct RecoveryView: View {
     @State private var password: String = ""
     @State private var deviceName: String = UIDevice.current.name
     @State private var task: Task<Void, Error>?
+    @State private var effectsTask: Task<Void, Never>?
 
     private var store: PresentationRecoveryStore { model.recoveryStore }
 
@@ -212,7 +215,7 @@ struct RecoveryView: View {
             words = ""
             password = ""
             store.close()
-            task?.cancel()
+            effectsTask?.cancel()
         }
     }
 
@@ -230,8 +233,8 @@ struct RecoveryView: View {
     }
 
     private func watchEffects() {
-        task?.cancel()
-        task = Task {
+        effectsTask?.cancel()
+        effectsTask = Task {
             for await _ in store.effects {
                 words = ""
                 password = ""
