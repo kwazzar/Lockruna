@@ -34,14 +34,8 @@ struct RegisterView: View {
             store.close()
         }
         .onAppear { watchEffects() }
-        .onChange(of: model.vaultUnlocked) { _, unlocked in
-            if unlocked && model.screen == "register" {
-                forget()
-                store.close()
-                model.screen = "vault"
-                Task { await model.sync() }
-            }
-        }
+        // The vault also unlocks during registration, so navigation must wait for the
+        // confirmation effect (US-03): the words are shown once before the vault opens.
     }
 
     private var form: some View {
@@ -70,6 +64,13 @@ struct RegisterView: View {
                 Button("Create account") { submit() }
                     .buttonStyle(DarkZenPrimaryButtonStyle(cornerRadius: 999))
             }
+        }
+        // US-01: the warning must appear while typing, as on Android, not after submit.
+        .onChange(of: email) { _, value in
+            Task { try? await store.dispatch(intent: PresentationRegisterIntentEmailChanged(value: value)) }
+        }
+        .onChange(of: password) { _, value in
+            Task { try? await store.dispatch(intent: PresentationRegisterIntentPasswordChanged(value: value)) }
         }
     }
 
@@ -146,6 +147,7 @@ struct RegisterView: View {
                     forget()
                     store.close()
                     model.screen = "vault"
+                    Task { await model.sync() }
                 }
             }
         }
@@ -198,6 +200,12 @@ struct RecoveryView: View {
                         .buttonStyle(DarkZenPrimaryButtonStyle(cornerRadius: 999))
                 }
             }
+        }
+        .onChange(of: password) { _, value in
+            Task { try? await store.dispatch(intent: PresentationRecoveryIntentNewPasswordChanged(value: value)) }
+        }
+        .onChange(of: email) { _, value in
+            Task { try? await store.dispatch(intent: PresentationRecoveryIntentEmailChanged(value: value)) }
         }
         .onAppear { watchEffects() }
         .onDisappear {

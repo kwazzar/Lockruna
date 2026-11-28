@@ -77,9 +77,16 @@ class ItemEditStore(
             is ItemEditIntent.TitleChanged -> updateState { copy(title = intent.value) }
             is ItemEditIntent.UsernameChanged -> updateState { copy(username = intent.value) }
             is ItemEditIntent.SecretChanged -> {
-                draftSecret = intent.value
-                secretDraftChanged = true
-                updateState { copy(hasSecretDraft = intent.value.isNotEmpty()) }
+                // Both screens reuse one field for every type, so a NOTE keeps its text in
+                // the note draft; the domain refuses a note without a body.
+                if (_state.value.type == VaultItemType.NOTE) {
+                    draftNoteBody = intent.value
+                    updateState { copy(hasNoteBodyDraft = intent.value.isNotEmpty()) }
+                } else {
+                    draftSecret = intent.value
+                    secretDraftChanged = true
+                    updateState { copy(hasSecretDraft = intent.value.isNotEmpty()) }
+                }
             }
             is ItemEditIntent.CardNumberChanged -> {
                 draftCardNumber = intent.value

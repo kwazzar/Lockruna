@@ -339,10 +339,15 @@ struct ItemEditView: View {
     @ObservedObject var model: AppModel
     @Binding var route: String
     @State private var title: String = ""
+    @State private var username: String = ""
+    @State private var secret: String = ""
+    @State private var url: String = ""
     @State private var typeIndex: Int = 0
     var previewFolders: [PresentationItemUi]? = nil
 
     private let types: [(String, DomainVaultItemType)] = [("Login", .login), ("Card", .card), ("Note", .note), ("Folder", .folder)]
+
+    private var type: DomainVaultItemType { types[typeIndex].1 }
 
     private var folders: [(String, String)] {
         (previewFolders ?? model.vaultListStore.state.value.items)
@@ -351,8 +356,9 @@ struct ItemEditView: View {
     }
 
     var body: some View {
-        VStack(spacing: 24) {
-            Text("Edit").font(.title).bold()
+        ScrollView {
+            VStack(spacing: 24) {
+                Text("Edit").font(.title).bold()
 
             Picker("Type", selection: $typeIndex) {
                 ForEach(types.indices, id: \.self) { index in
@@ -369,9 +375,36 @@ struct ItemEditView: View {
                     )
                 }
             }
+            .onChange(of: username) { _, value in
+                Task { try? await model.itemEditStore.dispatch(intent: PresentationItemEditIntentUsernameChanged(value: value)) }
+            }
+            .onChange(of: secret) { _, value in
+                Task { try? await model.itemEditStore.dispatch(intent: PresentationItemEditIntentSecretChanged(value: value)) }
+            }
+            .onChange(of: url) { _, value in
+                Task { try? await model.itemEditStore.dispatch(intent: PresentationItemEditIntentUrlChanged(value: value)) }
+            }
 
             TextField("Title", text: $title)
                 .textFieldStyle(DarkZenTextFieldStyle())
+
+            if type == .login || type == .card {
+                TextField(type == .card ? "Card holder" : "Username", text: $username)
+                    .textFieldStyle(DarkZenTextFieldStyle())
+            }
+            if type != .folder {
+                if type == .note {
+                    TextField("Note", text: $secret)
+                        .textFieldStyle(DarkZenTextFieldStyle())
+                } else {
+                    SecureField(type == .card ? "Card number" : "Password", text: $secret)
+                        .textFieldStyle(DarkZenTextFieldStyle())
+                }
+            }
+            if type == .login {
+                TextField("URL", text: $url)
+                    .textFieldStyle(DarkZenTextFieldStyle())
+            }
 
             VStack(alignment: .leading, spacing: 8) {
                 Text("Folder").font(.headline)
@@ -430,6 +463,9 @@ struct ItemEditView: View {
 
             Button("Save") {
                 Task {
+                    try await model.itemEditStore.dispatch(intent: PresentationItemEditIntentUsernameChanged(value: username))
+                    try await model.itemEditStore.dispatch(intent: PresentationItemEditIntentSecretChanged(value: secret))
+                    try await model.itemEditStore.dispatch(intent: PresentationItemEditIntentUrlChanged(value: url))
                     try await model.itemEditStore.dispatch(intent: PresentationItemEditIntentTitleChanged(value: title))
                     try await model.itemEditStore.dispatch(intent: PresentationItemEditIntentSave())
                     route = "list"
@@ -443,7 +479,9 @@ struct ItemEditView: View {
                 .foregroundColor(DarkZen.textSecondary)
                 .frame(width: 44, height: 44)
                 .accessibilityLabel("Back")
-        }.padding(20)
+            }
+            .padding(20)
+        }
     }
 }
 

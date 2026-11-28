@@ -39,6 +39,22 @@ class ItemEditStoreTest {
     )
 
     @Test
+    fun `a note keeps the typed body in the note draft`() = runTest {
+        store.dispatch(ItemEditIntent.TypeChanged(VaultItemType.NOTE))
+        store.dispatch(ItemEditIntent.TitleChanged("Note title"))
+        // Both screens drive every type through the same field (SecretChanged).
+        store.dispatch(ItemEditIntent.SecretChanged("body-value"))
+        val effect = async(start = CoroutineStart.UNDISPATCHED) { store.effects.first() }
+
+        store.dispatch(ItemEditIntent.Save)
+
+        assertEquals(ItemEditEffect.Saved(itemId.value), effect.await())
+        val saved = assertIs<Result.Success<VaultItem>>(repository.get(itemId)).value
+        assertEquals("body-value", saved.noteBody?.value)
+        assertFalse(store.state.value.toString().contains("body-value"))
+    }
+
+    @Test
     fun `save creates a login and emits its id`() = runTest {
         store.dispatch(ItemEditIntent.TitleChanged("GitHub"))
         store.dispatch(ItemEditIntent.UsernameChanged("alice"))
