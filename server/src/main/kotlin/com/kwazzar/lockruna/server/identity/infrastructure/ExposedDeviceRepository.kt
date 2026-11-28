@@ -44,8 +44,11 @@ class ExposedDeviceRepository(private val transactions: TransactionRunner) : Dev
     }
 
     override suspend fun findById(userId: String, deviceId: String): DeviceRecord? = transactions.transaction {
+        // A blank or malformed id is not a device: never let it crash the caller.
+        val deviceUuid = deviceId.takeIf { it.isNotBlank() }?.let { runCatching { it.toUuid() }.getOrNull() }
+        if (deviceUuid == null) return@transaction null
         Devices.selectAll()
-            .where { (Devices.userId eq userId.toUuid()) and (Devices.id eq deviceId.toUuid()) }
+            .where { (Devices.userId eq userId.toUuid()) and (Devices.id eq deviceUuid) }
             .firstOrNull()
             ?.toRecord()
     }
