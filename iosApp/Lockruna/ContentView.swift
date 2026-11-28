@@ -463,13 +463,17 @@ struct ItemEditView: View {
 
             Button("Save") {
                 Task {
-                    try await model.itemEditStore.dispatch(intent: PresentationItemEditIntentUsernameChanged(value: username))
-                    try await model.itemEditStore.dispatch(intent: PresentationItemEditIntentSecretChanged(value: secret))
-                    try await model.itemEditStore.dispatch(intent: PresentationItemEditIntentUrlChanged(value: url))
-                    try await model.itemEditStore.dispatch(intent: PresentationItemEditIntentTitleChanged(value: title))
-                    try await model.itemEditStore.dispatch(intent: PresentationItemEditIntentSave())
-                    route = "list"
-                    await model.sync()
+                    do {
+                        try await model.itemEditStore.dispatch(intent: PresentationItemEditIntentUsernameChanged(value: username))
+                        try await model.itemEditStore.dispatch(intent: PresentationItemEditIntentSecretChanged(value: secret))
+                        try await model.itemEditStore.dispatch(intent: PresentationItemEditIntentUrlChanged(value: url))
+                        try await model.itemEditStore.dispatch(intent: PresentationItemEditIntentTitleChanged(value: title))
+                        try await model.itemEditStore.dispatch(intent: PresentationItemEditIntentSave())
+                        route = "list"
+                        await model.sync()
+                    } catch {
+                        print("DEBUG Save failed: \(error)")
+                    }
                 }
             }
             .buttonStyle(DarkZenPrimaryButtonStyle())

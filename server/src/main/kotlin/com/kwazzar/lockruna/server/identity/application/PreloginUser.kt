@@ -47,4 +47,9 @@ private const val FAKE_SALT_BYTES = 16
 private const val PRELOGIN_EMAIL_LIMIT = 30
 private const val PRELOGIN_IP_LIMIT = 120
 private val PRELOGIN_WINDOW: Duration = Duration.ofHours(1)
-private val DEFAULT_KDF_PARAMS = KdfParamsDto(memoryKiB = 65536, iterations = 3)
+private val DEFAULT_KDF_PARAMS = KdfParamsDto(
+    alg = "argon2id",
+    memoryKiB = 65536,
+    iterations = 3,
+    parallelism = 1,
+)
