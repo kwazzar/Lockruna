@@ -1,7 +1,7 @@
 # Graph Report - Lockruna  (2026-11-28)
 
 ## Corpus Check
-- 350 files · ~117,801 words
+- 350 files · ~117,819 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `eaa0a3a2`
+- Built from commit: `e7829ce6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
