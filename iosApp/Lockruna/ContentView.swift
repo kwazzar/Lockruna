@@ -474,6 +474,8 @@ struct ItemEditView: View {
                         try await model.itemEditStore.dispatch(intent: PresentationItemEditIntentUrlChanged(value: url))
                         try await model.itemEditStore.dispatch(intent: PresentationItemEditIntentTitleChanged(value: title))
                         try await model.itemEditStore.dispatch(intent: PresentationItemEditIntentSave())
+                        // Stay on the screen when the store refused the save, so the reason is visible.
+                        guard model.itemEditStore.state.value.error == nil else { return }
                         route = "list"
                         await model.sync()
                     } catch {
