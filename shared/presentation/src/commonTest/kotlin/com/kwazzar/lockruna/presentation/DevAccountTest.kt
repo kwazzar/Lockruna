@@ -25,13 +25,13 @@ class DevAccountTest {
         val first = DevAccount.credentials()
         val second = DevAccount.credentials()
 
-        assertNotEquals(first.first, second.first, "two runs would collide on the same account")
-        assertNotEquals(first.second, second.second)
+        assertNotEquals(first.email, second.email, "two runs would collide on the same account")
+        assertNotEquals(first.password, second.password)
     }
 
     @Test
     fun `the password reaches full strength`() {
-        val (_, password) = DevAccount.credentials()
+        val password = DevAccount.credentials().password
 
         assertEquals(4, MasterPassword.strength(password).level)
     }

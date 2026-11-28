@@ -7,6 +7,8 @@ import com.kwazzar.lockruna.data.di.coreModule
 import com.kwazzar.lockruna.data.di.platformModule
 import com.kwazzar.lockruna.data.di.syncModule
 import com.kwazzar.lockruna.data.platform.platformHttpClient
+import com.kwazzar.lockruna.presentation.DevAccount
+import com.kwazzar.lockruna.presentation.DevCredentials
 import com.kwazzar.lockruna.presentation.auth.LoginStore
 import com.kwazzar.lockruna.presentation.auth.RecoveryStore
 import com.kwazzar.lockruna.presentation.auth.RegisterStore
@@ -98,4 +100,11 @@ object LockrunaIos {
 
     /** Whether a session is stored: a new user belongs on the sign-in screen (US-01). */
     suspend fun hasStoredSession(): Boolean = hasStoredSessionRef?.invoke() ?: error("LockrunaIos not started")
+
+    /**
+     * Debug only: throwaway credentials for the dev quick-account button. Also keeps
+     * [com.kwazzar.lockruna.presentation.DevAccount] reachable, so the native linker does not
+     * drop it as an unused declaration.
+     */
+    fun devCredentials(): DevCredentials = DevAccount.credentials()
 }

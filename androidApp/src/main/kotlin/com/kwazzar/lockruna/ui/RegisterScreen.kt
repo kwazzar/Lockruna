@@ -31,6 +31,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.kwazzar.lockruna.BuildConfig
+import com.kwazzar.lockruna.presentation.DevAccount
 import com.kwazzar.lockruna.presentation.auth.RecoveryEffect
 import com.kwazzar.lockruna.presentation.auth.RecoveryIntent
 import com.kwazzar.lockruna.presentation.auth.RecoveryStore
@@ -54,11 +56,32 @@ fun RegisterScreen(store: RegisterStore, onRegistered: () -> Unit, onBack: () ->
     var password by remember { mutableStateOf("") }
     var recoveryWords by remember { mutableStateOf<List<String>?>(null) }
     var confirmation by remember { mutableStateOf("") }
+    // Dev mode only: the next issued key is typed back for the user.
+    var autoConfirmKey by remember { mutableStateOf(false) }
+
+    /** Dev mode: fill the form with throwaway credentials and submit the real flow. */
+    val quickAccount: () -> Unit = {
+        val (email, generated) = DevAccount.credentials()
+        password = generated
+        autoConfirmKey = true
+        scope.launch {
+            store.dispatch(RegisterIntent.EmailChanged(email))
+            store.dispatch(RegisterIntent.PasswordChanged(generated))
+            store.dispatch(RegisterIntent.DeviceNameChanged(state.deviceName))
+            store.dispatch(RegisterIntent.Submit)
+        }
+    }
 
     LaunchedEffect(Unit) {
         store.effects.collectLatest { effect ->
             when (effect) {
-                is RegisterEffect.RecoveryKeyReady -> recoveryWords = effect.words
+                is RegisterEffect.RecoveryKeyReady -> {
+                    recoveryWords = effect.words
+                    if (autoConfirmKey) {
+                        confirmation = effect.words.joinToString(" ")
+                        autoConfirmKey = false
+                    }
+                }
                 RegisterEffect.Registered -> {
                     recoveryWords = null
                     confirmation = ""
@@ -92,6 +115,11 @@ fun RegisterScreen(store: RegisterStore, onRegistered: () -> Unit, onBack: () ->
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
             )
+            if (BuildConfig.DEBUG) {
+                DarkZenSecondaryButton(onClick = quickAccount) {
+                    Text("Dev: quick account")
+                }
+            }
             Spacer(Modifier.height(12.dp))
             DarkZenTextField(
                 value = state.email,

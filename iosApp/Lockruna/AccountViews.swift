@@ -13,6 +13,8 @@ struct RegisterView: View {
     @State private var deviceName: String = UIDevice.current.name
     @State private var recoveryWords: [String] = []
     @State private var confirmation: String = ""
+    // Dev mode only: the next issued key is typed back for the user.
+    @State private var autoConfirmKey = false
     @State private var task: Task<Void, Error>?
     @State private var effectsTask: Task<Void, Never>?
     var previewRecoveryWords: [String] = []
@@ -75,6 +77,11 @@ struct RegisterView: View {
             } else {
                 Button("Create account") { submit() }
                     .buttonStyle(DarkZenPrimaryButtonStyle(cornerRadius: 999))
+                #if DEBUG
+                Button("Dev: quick account") { quickAccount() }
+                    .buttonStyle(.plain)
+                    .foregroundColor(DarkZen.textSecondary)
+                #endif
             }
         }
         // US-01: the warning must appear while typing, as on Android, not after submit.
@@ -141,6 +148,17 @@ struct RegisterView: View {
         }
     }
 
+#if DEBUG
+    /// Dev mode: throwaway credentials, then the same submit a manual run performs.
+    private func quickAccount() {
+        let credentials = LockrunaIos.shared.devCredentials()
+        email = credentials.email
+        password = credentials.password
+        autoConfirmKey = true
+        submit()
+    }
+#endif
+
     private func confirm() {
         task?.cancel()
         task = Task {
@@ -155,6 +173,10 @@ struct RegisterView: View {
             for await effect in store.effects {
                 if let ready = effect as? PresentationRegisterEffectRecoveryKeyReady {
                     recoveryWords = ready.words
+                    if autoConfirmKey {
+                        confirmation = ready.words.joined(separator: " ")
+                        autoConfirmKey = false
+                    }
                 } else if effect is PresentationRegisterEffectRegistered {
                     forget()
                     store.close()

@@ -5,8 +5,8 @@
     "semantic_hash": ""
   },
   "androidApp/build.gradle.kts": {
-    "mtime": 1795883416.9169273,
-    "ast_hash": "a716e5840785b29276b475235faf8a84",
+    "mtime": 1795890777.7345831,
+    "ast_hash": "790e59ac3aaac4a500da45b9b03ad7a2",
     "semantic_hash": ""
   },
   "androidApp/src/main/kotlin/com/kwazzar/lockruna/MainActivity.kt": {
@@ -55,8 +55,8 @@
     "semantic_hash": ""
   },
   "iosApp/Lockruna/ContentView.swift": {
-    "mtime": 1795875878.4290822,
-    "ast_hash": "1f25b08c5713197b6f5704a394e3ec09",
+    "mtime": 1795888863.7498138,
+    "ast_hash": "2cc74cd9751a0ad7b2c8c72a015c67e6",
     "semantic_hash": ""
   },
   "iosApp/Lockruna/LockrunaApp.swift": {
@@ -940,8 +940,8 @@
     "semantic_hash": ""
   },
   "shared/application/src/commonMain/kotlin/com/kwazzar/lockruna/application/sync/SyncNow.kt": {
-    "mtime": 1794589661.629826,
-    "ast_hash": "ec73b4a68ea4a1deb0271a66cb9c4a5e",
+    "mtime": 1795889134.4228024,
+    "ast_hash": "6b96ba38740a75c851fa7e0bdcce2f1f",
     "semantic_hash": ""
   },
   "shared/application/src/commonTest/kotlin/com/kwazzar/lockruna/application/auth/AuthDomainTypesTest.kt": {
@@ -975,8 +975,8 @@
     "semantic_hash": ""
   },
   "shared/application/src/commonTest/kotlin/com/kwazzar/lockruna/application/support/FakeSyncStore.kt": {
-    "mtime": 1794347550.07577,
-    "ast_hash": "20a9aba71f27123829c8080b2f412b3a",
+    "mtime": 1795889137.1524074,
+    "ast_hash": "c58e3f48445ea10f9943fdf592b54b04",
     "semantic_hash": ""
   },
   "shared/application/src/commonTest/kotlin/com/kwazzar/lockruna/application/sync/SyncNowTest.kt": {
@@ -1025,8 +1025,8 @@
     "semantic_hash": ""
   },
   "shared/data/src/commonMain/kotlin/com/kwazzar/lockruna/data/sync/SqlDelightSyncStore.kt": {
-    "mtime": 1794587182.7527685,
-    "ast_hash": "e44582e41b7baa20c8894c8e466eafec",
+    "mtime": 1795889124.5437372,
+    "ast_hash": "bed858b0a615ba559043020da5b77ca5",
     "semantic_hash": ""
   },
   "shared/data/src/commonMain/kotlin/com/kwazzar/lockruna/data/sync/SyncMapper.kt": {
@@ -1060,8 +1060,8 @@
     "semantic_hash": ""
   },
   "shared/data/src/jvmTest/kotlin/com/kwazzar/lockruna/data/sync/SqlDelightSyncStoreTest.kt": {
-    "mtime": 1794587182.7539158,
-    "ast_hash": "d64bab5ccb1f440d8e9a5dce83331a0a",
+    "mtime": 1795889169.6377647,
+    "ast_hash": "a6f59133753e4411802322de31db5b7b",
     "semantic_hash": ""
   },
   "shared/domain/src/commonMain/kotlin/com/kwazzar/lockruna/domain/auth/AuthApi.kt": {
@@ -1095,8 +1095,8 @@
     "semantic_hash": ""
   },
   "shared/domain/src/commonMain/kotlin/com/kwazzar/lockruna/domain/sync/SyncStore.kt": {
-    "mtime": 1794347550.0852892,
-    "ast_hash": "ea675cfeb2f067519a61715a6998c990",
+    "mtime": 1795889129.690014,
+    "ast_hash": "d4a8497b49fd9de9723562e03cf73868",
     "semantic_hash": ""
   },
   "shared/domain/src/commonMain/kotlin/com/kwazzar/lockruna/domain/sync/SyncTypes.kt": {
@@ -1245,7 +1245,7 @@
     "semantic_hash": ""
   },
   "shared/presentation/src/commonMain/kotlin/com/kwazzar/lockruna/presentation/auth/LoginStore.kt": {
-    "mtime": 1794385708.2693672,
+    "mtime": 1795888861.0519047,
     "ast_hash": "07ec96a5699768922b4b870a72334b5c",
     "semantic_hash": ""
   },
@@ -1580,7 +1580,7 @@
     "semantic_hash": ""
   },
   "shared/presentation/src/commonMain/kotlin/com/kwazzar/lockruna/presentation/auth/RegisterStore.kt": {
-    "mtime": 1794604031.8093417,
+    "mtime": 1795888881.4713888,
     "ast_hash": "6687dc2535b05412e2afc18266f47343",
     "semantic_hash": ""
   },
