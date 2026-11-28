@@ -510,8 +510,8 @@
     "semantic_hash": ""
   },
   "server/src/main/kotlin/com/kwazzar/lockruna/server/identity/infrastructure/ExposedDeviceRepository.kt": {
-    "mtime": 1794451599.4488602,
-    "ast_hash": "2f117d62f543e0d74226204b135a2a66",
+    "mtime": 1795835762.0305102,
+    "ast_hash": "48ef6f68899a098e7b65f0ec2e51f1ea",
     "semantic_hash": ""
   },
   "server/src/main/kotlin/com/kwazzar/lockruna/server/identity/infrastructure/ExposedRefreshTokenRepository.kt": {
@@ -565,7 +565,7 @@
     "semantic_hash": ""
   },
   "server/src/main/kotlin/com/kwazzar/lockruna/server/platform/error/StatusPages.kt": {
-    "mtime": 1795828772.5555847,
+    "mtime": 1795836383.0925336,
     "ast_hash": "34aaeb83b41fec577a5b8b7d0b862153",
     "semantic_hash": ""
   },
@@ -1640,8 +1640,8 @@
     "semantic_hash": ""
   },
   "iosApp/Lockruna/AccountViews.swift": {
-    "mtime": 1795822593.3926976,
-    "ast_hash": "59dd15317b6cc0159dccea97faf4eb55",
+    "mtime": 1795833460.675171,
+    "ast_hash": "e5c4060663cda5d1eb33bbd15244294b",
     "semantic_hash": ""
   },
   "shared/data/src/commonMain/kotlin/com/kwazzar/lockruna/data/session/SecureBiometricPolicyStore.kt": {
@@ -1772,6 +1772,11 @@
   "docs/superpowers/specs/2026-11-13-parallel-workstreams-design.md": {
     "mtime": 1794587182.7487922,
     "ast_hash": "32a43e9de56318aa13051013cc9609c1",
+    "semantic_hash": ""
+  },
+  "server/src/test/kotlin/com/kwazzar/lockruna/server/identity/infrastructure/ExposedDeviceRepositoryTest.kt": {
+    "mtime": 1795836562.9950192,
+    "ast_hash": "717f53afee46fa6ac3d4d8ceda38b46a",
     "semantic_hash": ""
   }
 }
