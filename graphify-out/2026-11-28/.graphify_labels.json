@@ -230,5 +230,8 @@
   "228": "AuditEventTest",
   "229": "MongoTest",
   "230": ".createUser",
-  "231": "Argon2PerformanceTest"
+  "231": "Argon2PerformanceTest",
+  "232": "SyncWorker",
+  "233": "DarkZenBackground",
+  "234": ".invoke"
 }
