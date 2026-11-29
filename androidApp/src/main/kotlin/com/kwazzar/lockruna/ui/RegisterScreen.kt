@@ -52,12 +52,12 @@ import kotlinx.coroutines.launch
 fun RegisterScreen(store: RegisterStore, onRegistered: () -> Unit, onBack: () -> Unit) {
     val state by store.state.collectAsState()
     val scope = rememberCoroutineScope()
-    DarkZenBackHandler(onBack = onBack)
     var password by remember { mutableStateOf("") }
     var recoveryWords by remember { mutableStateOf<List<String>?>(null) }
     var confirmation by remember { mutableStateOf("") }
     // Dev mode only: the next issued key is typed back for the user.
     var autoConfirmKey by remember { mutableStateOf(false) }
+    DarkZenBackHandler(onBack = onBack)
 
     /** Dev mode: fill the form with throwaway credentials and submit the real flow. */
     val quickAccount: () -> Unit = {
@@ -192,7 +192,7 @@ fun RegisterScreen(store: RegisterStore, onRegistered: () -> Unit, onBack: () ->
     }
 
     AlertDialog(
-        onDismissRequest = { },
+        onDismissRequest = onBack,
         containerColor = DarkZenPalette.Background,
         titleContentColor = DarkZenPalette.TextPrimary,
         textContentColor = DarkZenPalette.TextSecondary,
@@ -238,6 +238,7 @@ fun RegisterScreen(store: RegisterStore, onRegistered: () -> Unit, onBack: () ->
                 Text("I saved them", color = DarkZenPalette.Accent)
             }
         },
+        dismissButton = { DarkZenBackRow(onBack = onBack) },
     )
 }
 
