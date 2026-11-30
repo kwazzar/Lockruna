@@ -55,8 +55,8 @@
     "semantic_hash": ""
   },
   "iosApp/Lockruna/ContentView.swift": {
-    "mtime": 1795909928.831389,
-    "ast_hash": "256a3cbeda92484249339156a1980027",
+    "mtime": 1796048733.2166057,
+    "ast_hash": "2e55ffe578736b511bf215e8538f2aa3",
     "semantic_hash": ""
   },
   "iosApp/Lockruna/LockrunaApp.swift": {
@@ -580,8 +580,8 @@
     "semantic_hash": ""
   },
   "server/src/main/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiter.kt": {
-    "mtime": 1795972457.752692,
-    "ast_hash": "9563eaef19a379d287851ecdf6069514",
+    "mtime": 1796041716.2960005,
+    "ast_hash": "5df2eeb675be318f19ed42babc90a710",
     "semantic_hash": ""
   },
   "server/src/main/kotlin/com/kwazzar/lockruna/server/platform/web/BearerToken.kt": {
@@ -1370,8 +1370,8 @@
     "semantic_hash": ""
   },
   "shared/data/src/iosMain/kotlin/com/kwazzar/lockruna/data/platform/IosBiometricVault.kt": {
-    "mtime": 1795969821.6901784,
-    "ast_hash": "191261680dfe77a515a2ccf907f8b268",
+    "mtime": 1795972505.2446537,
+    "ast_hash": "072463375060bcdc53a5a91722e07783",
     "semantic_hash": ""
   },
   "shared/data/src/iosMain/kotlin/com/kwazzar/lockruna/data/platform/IosClipboard.kt": {
@@ -1675,8 +1675,8 @@
     "semantic_hash": ""
   },
   "iosApp/Lockruna/PrivacyShield.swift": {
-    "mtime": 1795819308.99432,
-    "ast_hash": "3217a198ecd820906ca565bc796d23ad",
+    "mtime": 1796048733.2142754,
+    "ast_hash": "50aaa5849b749e8f4993ab4e9dd4b5ff",
     "semantic_hash": ""
   },
   "shared/domain/src/commonMain/kotlin/com/kwazzar/lockruna/domain/identity/PasswordStrength.kt": {
@@ -1805,8 +1805,8 @@
     "semantic_hash": ""
   },
   "server/src/test/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiterTest.kt": {
-    "mtime": 1795971196.9387062,
-    "ast_hash": "de3521d6036a1753a5e7859cead6ea07",
+    "mtime": 1796041730.3216574,
+    "ast_hash": "02a9cdd75700d402efed67468a68867d",
     "semantic_hash": ""
   },
   "server/src/test/kotlin/com/kwazzar/lockruna/server/support/RedisTest.kt": {
@@ -1817,6 +1817,31 @@
   "shared/data/src/iosTest/kotlin/com/kwazzar/lockruna/data/platform/IosBiometricVaultTest.kt": {
     "mtime": 1795968577.263529,
     "ast_hash": "82c4260d5633fd8c00bf7ea9b0c78403",
+    "semantic_hash": ""
+  },
+  "iosApp/Lockruna/Assets.xcassets/AppIcon.appiconset/Contents.json": {
+    "mtime": 1796048688.225954,
+    "ast_hash": "c5d5aeafe79232c2195e36ca041e38c5",
+    "semantic_hash": ""
+  },
+  "iosApp/Lockruna/Assets.xcassets/Contents.json": {
+    "mtime": 1796048673.1492324,
+    "ast_hash": "9deb2ada1cc834bbebf8bbad9c8978a1",
+    "semantic_hash": ""
+  },
+  "scripts/make-app-icon.swift": {
+    "mtime": 1796048977.399763,
+    "ast_hash": "7007aa202c0d37aead95bbee5b9149a5",
+    "semantic_hash": ""
+  },
+  "androidApp/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png": {
+    "mtime": 1796048983.873717,
+    "ast_hash": "987a97c2397f1b45d66da0108b16d7d2",
+    "semantic_hash": ""
+  },
+  "iosApp/Lockruna/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png": {
+    "mtime": 1796048983.4924154,
+    "ast_hash": "257733d63f8ffc4984e4fe3cc34028f5",
     "semantic_hash": ""
   }
 }
