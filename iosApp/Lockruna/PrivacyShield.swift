@@ -17,7 +17,7 @@ struct PrivacyShield {
             shield.backgroundColor = .black
             shield.autoresizingMask = [.flexibleWidth, .flexibleHeight]
             let label = UILabel()
-            label.text = "PassKeeper"
+            label.text = "Lockruna"
             label.textColor = .white
             label.font = .preferredFont(forTextStyle: .title1)
             label.translatesAutoresizingMaskIntoConstraints = false
@@ -45,7 +45,7 @@ struct PrivacyOverlay: View {
     var body: some View {
         ZStack {
             Color.black.ignoresSafeArea()
-            Text("PassKeeper").foregroundColor(.white)
+            Text("Lockruna").foregroundColor(.white)
         }
     }
 }

@@ -34,7 +34,7 @@ struct ContentView: View {
             }
             if model.showBlur {
                 Color.black.opacity(0.85).ignoresSafeArea()
-                    .overlay(Text("PassKeeper").foregroundColor(.white))
+                    .overlay(Text("Lockruna").foregroundColor(.white))
             }
         }
         .preferredColorScheme(.dark)
