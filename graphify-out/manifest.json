@@ -580,8 +580,8 @@
     "semantic_hash": ""
   },
   "server/src/main/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiter.kt": {
-    "mtime": 1794598884.5658438,
-    "ast_hash": "74b7b5a0c2ef9c5c618380034614555c",
+    "mtime": 1795972457.752692,
+    "ast_hash": "9563eaef19a379d287851ecdf6069514",
     "semantic_hash": ""
   },
   "server/src/main/kotlin/com/kwazzar/lockruna/server/platform/web/BearerToken.kt": {
@@ -1370,8 +1370,8 @@
     "semantic_hash": ""
   },
   "shared/data/src/iosMain/kotlin/com/kwazzar/lockruna/data/platform/IosBiometricVault.kt": {
-    "mtime": 1794417262.299127,
-    "ast_hash": "072463375060bcdc53a5a91722e07783",
+    "mtime": 1795969821.6901784,
+    "ast_hash": "191261680dfe77a515a2ccf907f8b268",
     "semantic_hash": ""
   },
   "shared/data/src/iosMain/kotlin/com/kwazzar/lockruna/data/platform/IosClipboard.kt": {
@@ -1725,8 +1725,8 @@
     "semantic_hash": ""
   },
   "server/src/main/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepository.kt": {
-    "mtime": 1794589650.7008603,
-    "ast_hash": "86e5d7578a7141e2429f8e1dc5420eef",
+    "mtime": 1795963394.0534096,
+    "ast_hash": "8b80588ef401948e2b5739479a721981",
     "semantic_hash": ""
   },
   "server/src/main/resources/db/migration/V2__item_history.sql": {
@@ -1740,8 +1740,8 @@
     "semantic_hash": ""
   },
   "server/src/test/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepositoryTest.kt": {
-    "mtime": 1794589418.4217215,
-    "ast_hash": "2b36148ba1a112b2caf478cc25d845eb",
+    "mtime": 1795962827.3917873,
+    "ast_hash": "67ad36dc0bee847fe6dad8d50b2365fd",
     "semantic_hash": ""
   },
   "server/src/test/kotlin/com/kwazzar/lockruna/server/support/InMemoryAuditEventRepository.kt": {
@@ -1802,6 +1802,21 @@
   "docs/superpowers/specs/2026-11-28-dev-mode-quick-account-design.md": {
     "mtime": 1795900440.7096527,
     "ast_hash": "950df3c0f8214525e6c83ff20d37aac2",
+    "semantic_hash": ""
+  },
+  "server/src/test/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiterTest.kt": {
+    "mtime": 1795971196.9387062,
+    "ast_hash": "de3521d6036a1753a5e7859cead6ea07",
+    "semantic_hash": ""
+  },
+  "server/src/test/kotlin/com/kwazzar/lockruna/server/support/RedisTest.kt": {
+    "mtime": 1795963991.7759447,
+    "ast_hash": "8587457cbe68f84c1fa287b94e61b036",
+    "semantic_hash": ""
+  },
+  "shared/data/src/iosTest/kotlin/com/kwazzar/lockruna/data/platform/IosBiometricVaultTest.kt": {
+    "mtime": 1795968577.263529,
+    "ast_hash": "82c4260d5633fd8c00bf7ea9b0c78403",
     "semantic_hash": ""
   }
 }

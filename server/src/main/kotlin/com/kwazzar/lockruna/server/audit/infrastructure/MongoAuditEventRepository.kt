@@ -41,7 +41,8 @@ class MongoAuditEventRepository(
     }
 
     override suspend fun record(event: AuditEvent) {
-        queue.trySend(event) ?: failures.increment()
+        // trySend returns a non-null ChannelResult: a full queue is a failure, not null.
+        if (queue.trySend(event).isFailure) failures.increment()
     }
 
     private suspend fun processQueue() {

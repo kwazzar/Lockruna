@@ -879,8 +879,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "api_contract_src_commonmain_kotlin_com_kwazzar_lockruna_contract_authdtos_preloginresponse",
-      "community": 116,
-      "community_name": "identityRoutes",
+      "community": 103,
+      "community_name": "AuthTokens",
       "norm_label": "preloginresponse"
     },
     {
@@ -934,8 +934,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "api_contract_src_commonmain_kotlin_com_kwazzar_lockruna_contract_authdtos_tokenpairdto",
-      "community": 116,
-      "community_name": "identityRoutes",
+      "community": 103,
+      "community_name": "AuthTokens",
       "norm_label": "tokenpairdto"
     },
     {
@@ -945,8 +945,8 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "api_contract_src_commonmain_kotlin_com_kwazzar_lockruna_contract_authdtos_authresponsedto",
-      "community": 116,
-      "community_name": "identityRoutes",
+      "community": 103,
+      "community_name": "AuthTokens",
       "norm_label": "authresponsedto"
     },
     {
@@ -1099,8 +1099,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "api_contract_src_commonmain_kotlin_com_kwazzar_lockruna_contract_syncdtos",
-      "community": 217,
-      "community_name": "syncModule",
+      "community": 112,
+      "community_name": "SyncRoutes.kt",
       "norm_label": "syncdtos.kt"
     },
     {
@@ -1110,8 +1110,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "api_contract_src_commonmain_kotlin_com_kwazzar_lockruna_contract_syncdtos_encrypteditemdto",
-      "community": 217,
-      "community_name": "syncModule",
+      "community": 112,
+      "community_name": "SyncRoutes.kt",
       "norm_label": "encrypteditemdto"
     },
     {
@@ -1121,8 +1121,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "api_contract_src_commonmain_kotlin_com_kwazzar_lockruna_contract_syncdtos_changedto",
-      "community": 199,
-      "community_name": "InMemoryVaultItemRepository",
+      "community": 104,
+      "community_name": "PendingChange",
       "norm_label": "changedto"
     },
     {
@@ -1132,8 +1132,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "api_contract_src_commonmain_kotlin_com_kwazzar_lockruna_contract_syncdtos_pushrequestdto",
-      "community": 217,
-      "community_name": "syncModule",
+      "community": 112,
+      "community_name": "SyncRoutes.kt",
       "norm_label": "pushrequestdto"
     },
     {
@@ -1143,8 +1143,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "api_contract_src_commonmain_kotlin_com_kwazzar_lockruna_contract_syncdtos_appliedchangedto",
-      "community": 217,
-      "community_name": "syncModule",
+      "community": 112,
+      "community_name": "SyncRoutes.kt",
       "norm_label": "appliedchangedto"
     },
     {
@@ -1154,8 +1154,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "api_contract_src_commonmain_kotlin_com_kwazzar_lockruna_contract_syncdtos_conflictdto",
-      "community": 217,
-      "community_name": "syncModule",
+      "community": 112,
+      "community_name": "SyncRoutes.kt",
       "norm_label": "conflictdto"
     },
     {
@@ -1165,8 +1165,8 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "api_contract_src_commonmain_kotlin_com_kwazzar_lockruna_contract_syncdtos_pushresultdto",
-      "community": 217,
-      "community_name": "syncModule",
+      "community": 112,
+      "community_name": "SyncRoutes.kt",
       "norm_label": "pushresultdto"
     },
     {
@@ -1176,8 +1176,8 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "api_contract_src_commonmain_kotlin_com_kwazzar_lockruna_contract_syncdtos_syncpagedto",
-      "community": 217,
-      "community_name": "syncModule",
+      "community": 112,
+      "community_name": "SyncRoutes.kt",
       "norm_label": "syncpagedto"
     },
     {
@@ -3581,8 +3581,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_audit_domain_auditevent",
-      "community": 190,
-      "community_name": "ItemEditTypeTest",
+      "community": 210,
+      "community_name": "iosMain/kotlin/com/kwazzar/lockruna/data/platform/PlatformFactories.kt",
       "norm_label": "auditevent.kt"
     },
     {
@@ -3735,8 +3735,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepository",
-      "community": 177,
-      "community_name": "MongoAuditEventRepository",
+      "community": 190,
+      "community_name": "ItemEditTypeTest",
       "norm_label": "mongoauditeventrepository.kt"
     },
     {
@@ -3746,8 +3746,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepository_mongoauditeventrepository",
-      "community": 177,
-      "community_name": "MongoAuditEventRepository",
+      "community": 190,
+      "community_name": "ItemEditTypeTest",
       "norm_label": "mongoauditeventrepository"
     },
     {
@@ -3757,8 +3757,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "mongocollection",
-      "community": 177,
-      "community_name": "MongoAuditEventRepository",
+      "community": 190,
+      "community_name": "ItemEditTypeTest",
       "norm_label": "mongocollection"
     },
     {
@@ -3768,8 +3768,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "document",
-      "community": 177,
-      "community_name": "MongoAuditEventRepository",
+      "community": 190,
+      "community_name": "ItemEditTypeTest",
       "norm_label": "document"
     },
     {
@@ -3787,33 +3787,33 @@
       "label": ".processQueue()",
       "file_type": "code",
       "source_file": "server/src/main/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepository.kt",
-      "source_location": "L47",
+      "source_location": "L48",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepository_mongoauditeventrepository_processqueue",
-      "community": 177,
-      "community_name": "MongoAuditEventRepository",
+      "community": 190,
+      "community_name": "ItemEditTypeTest",
       "norm_label": ".processqueue()"
     },
     {
       "label": ".eventToDoc()",
       "file_type": "code",
       "source_file": "server/src/main/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepository.kt",
-      "source_location": "L60",
+      "source_location": "L61",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepository_mongoauditeventrepository_eventtodoc",
-      "community": 177,
-      "community_name": "MongoAuditEventRepository",
+      "community": 190,
+      "community_name": "ItemEditTypeTest",
       "norm_label": ".eventtodoc()"
     },
     {
       "label": "provisionIndexes()",
       "file_type": "code",
       "source_file": "server/src/main/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepository.kt",
-      "source_location": "L79",
+      "source_location": "L80",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepository_provisionindexes",
-      "community": 177,
-      "community_name": "MongoAuditEventRepository",
+      "community": 190,
+      "community_name": "ItemEditTypeTest",
       "norm_label": "provisionindexes()"
     },
     {
@@ -3823,8 +3823,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepository_kt_mongoclient",
-      "community": 177,
-      "community_name": "MongoAuditEventRepository",
+      "community": 190,
+      "community_name": "ItemEditTypeTest",
       "norm_label": "mongoclient"
     },
     {
@@ -3867,8 +3867,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_identity_api_identityroutes",
-      "community": 116,
-      "community_name": "identityRoutes",
+      "community": 124,
+      "community_name": ".invoke",
       "norm_label": "identityroutes.kt"
     },
     {
@@ -3878,8 +3878,8 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_identity_api_identityroutes_identityroutes",
-      "community": 116,
-      "community_name": "identityRoutes",
+      "community": 103,
+      "community_name": "AuthTokens",
       "norm_label": "identityroutes()"
     },
     {
@@ -3889,8 +3889,8 @@
       "source_location": "L127",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_identity_api_identityroutes_accountroutes",
-      "community": 116,
-      "community_name": "identityRoutes",
+      "community": 124,
+      "community_name": ".invoke",
       "norm_label": "accountroutes()"
     },
     {
@@ -3900,8 +3900,8 @@
       "source_location": "L141",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_identity_api_identityroutes_tocommand",
-      "community": 116,
-      "community_name": "identityRoutes",
+      "community": 124,
+      "community_name": ".invoke",
       "norm_label": "tocommand()"
     },
     {
@@ -3911,8 +3911,8 @@
       "source_location": "L175",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_identity_api_identityroutes_toresponse",
-      "community": 116,
-      "community_name": "identityRoutes",
+      "community": 103,
+      "community_name": "AuthTokens",
       "norm_label": "toresponse()"
     },
     {
@@ -3922,8 +3922,8 @@
       "source_location": "L186",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_identity_api_identityroutes_tobase64",
-      "community": 116,
-      "community_name": "identityRoutes",
+      "community": 103,
+      "community_name": "AuthTokens",
       "norm_label": "tobase64()"
     },
     {
@@ -3933,8 +3933,8 @@
       "source_location": "L188",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_identity_api_identityroutes_frombase64",
-      "community": 116,
-      "community_name": "identityRoutes",
+      "community": 124,
+      "community_name": ".invoke",
       "norm_label": "frombase64()"
     },
     {
@@ -3944,8 +3944,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_identity_api_identityroutes_kt_bytearray",
-      "community": 116,
-      "community_name": "identityRoutes",
+      "community": 124,
+      "community_name": ".invoke",
       "norm_label": "bytearray"
     },
     {
@@ -3955,8 +3955,8 @@
       "source_location": "L197",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_identity_api_identityroutes_requireplatform",
-      "community": 116,
-      "community_name": "identityRoutes",
+      "community": 124,
+      "community_name": ".invoke",
       "norm_label": "requireplatform()"
     },
     {
@@ -3966,8 +3966,8 @@
       "source_location": "L204",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_identity_api_identityroutes_clientip",
-      "community": 116,
-      "community_name": "identityRoutes",
+      "community": 103,
+      "community_name": "AuthTokens",
       "norm_label": "clientip()"
     },
     {
@@ -3977,8 +3977,8 @@
       "source_location": "L206",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_identity_api_identityroutes_receivejson",
-      "community": 116,
-      "community_name": "identityRoutes",
+      "community": 124,
+      "community_name": ".invoke",
       "norm_label": "receivejson()"
     },
     {
@@ -3988,8 +3988,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_identity_api_identityroutes_kt_t",
-      "community": 116,
-      "community_name": "identityRoutes",
+      "community": 124,
+      "community_name": ".invoke",
       "norm_label": "t"
     },
     {
@@ -4208,8 +4208,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_identity_application_listdevices",
-      "community": 111,
-      "community_name": "serverModule",
+      "community": 95,
+      "community_name": ".invoke",
       "norm_label": "listdevices.kt"
     },
     {
@@ -4219,8 +4219,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_identity_application_listdevices_listdevices",
-      "community": 111,
-      "community_name": "serverModule",
+      "community": 95,
+      "community_name": ".invoke",
       "norm_label": "listdevices"
     },
     {
@@ -4230,8 +4230,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_identity_application_listdevices_listdevices_invoke",
-      "community": 111,
-      "community_name": "serverModule",
+      "community": 95,
+      "community_name": ".invoke",
       "norm_label": ".invoke()"
     },
     {
@@ -4373,8 +4373,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_identity_application_ratelimitguard",
-      "community": 112,
-      "community_name": "SyncRoutes.kt",
+      "community": 151,
+      "community_name": ".resolveDevice",
       "norm_label": "ratelimitguard.kt"
     },
     {
@@ -4384,8 +4384,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_identity_application_ratelimitguard_requireallowed",
-      "community": 112,
-      "community_name": "SyncRoutes.kt",
+      "community": 151,
+      "community_name": ".resolveDevice",
       "norm_label": "requireallowed()"
     },
     {
@@ -4560,8 +4560,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_identity_application_revokedevice",
-      "community": 112,
-      "community_name": "SyncRoutes.kt",
+      "community": 124,
+      "community_name": ".invoke",
       "norm_label": "revokedevice.kt"
     },
     {
@@ -4571,8 +4571,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_identity_application_revokedevice_revokedevice",
-      "community": 112,
-      "community_name": "SyncRoutes.kt",
+      "community": 124,
+      "community_name": ".invoke",
       "norm_label": "revokedevice"
     },
     {
@@ -4582,8 +4582,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_identity_application_revokedevice_revokedevice_invoke",
-      "community": 112,
-      "community_name": "SyncRoutes.kt",
+      "community": 124,
+      "community_name": ".invoke",
       "norm_label": ".invoke()"
     },
     {
@@ -4912,8 +4912,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_identity_domain_ratelimiter_ratelimiter_check",
-      "community": 112,
-      "community_name": "SyncRoutes.kt",
+      "community": 151,
+      "community_name": ".resolveDevice",
       "norm_label": ".check()"
     },
     {
@@ -5660,7 +5660,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_config_serversettings",
-      "community": 222,
+      "community": 60,
       "community_name": "ServerSettings.kt",
       "norm_label": "serversettings.kt"
     },
@@ -5671,7 +5671,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_config_serversettings_serversettings",
-      "community": 222,
+      "community": 60,
       "community_name": "ServerSettings.kt",
       "norm_label": "serversettings"
     },
@@ -5682,7 +5682,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_config_serversettings_fromenv",
-      "community": 222,
+      "community": 60,
       "community_name": "ServerSettings.kt",
       "norm_label": "fromenv()"
     },
@@ -5693,7 +5693,7 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_config_serversettings_required",
-      "community": 222,
+      "community": 60,
       "community_name": "ServerSettings.kt",
       "norm_label": "required()"
     },
@@ -5704,7 +5704,7 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_config_serversettings_topepper",
-      "community": 222,
+      "community": 60,
       "community_name": "ServerSettings.kt",
       "norm_label": "topepper()"
     },
@@ -5715,7 +5715,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_config_serversettings_kt_bytearray",
-      "community": 222,
+      "community": 60,
       "community_name": "ServerSettings.kt",
       "norm_label": "bytearray"
     },
@@ -5726,7 +5726,7 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_config_serversettings_tofakesecret",
-      "community": 222,
+      "community": 60,
       "community_name": "ServerSettings.kt",
       "norm_label": "tofakesecret()"
     },
@@ -5737,7 +5737,7 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_config_serversettings_tojwtkey",
-      "community": 222,
+      "community": 60,
       "community_name": "ServerSettings.kt",
       "norm_label": "tojwtkey()"
     },
@@ -6100,8 +6100,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_error_problem",
-      "community": 112,
-      "community_name": "SyncRoutes.kt",
+      "community": 124,
+      "community_name": ".invoke",
       "norm_label": "problem.kt"
     },
     {
@@ -6111,8 +6111,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_error_problem_problem",
-      "community": 112,
-      "community_name": "SyncRoutes.kt",
+      "community": 124,
+      "community_name": ".invoke",
       "norm_label": "problem"
     },
     {
@@ -6122,8 +6122,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_error_problem_problemexception",
-      "community": 112,
-      "community_name": "SyncRoutes.kt",
+      "community": 124,
+      "community_name": ".invoke",
       "norm_label": "problemexception"
     },
     {
@@ -6133,8 +6133,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_error_problem_kt_runtimeexception",
-      "community": 112,
-      "community_name": "SyncRoutes.kt",
+      "community": 124,
+      "community_name": ".invoke",
       "norm_label": "runtimeexception"
     },
     {
@@ -6144,8 +6144,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_error_problem_unauthorized",
-      "community": 112,
-      "community_name": "SyncRoutes.kt",
+      "community": 124,
+      "community_name": ".invoke",
       "norm_label": "unauthorized()"
     },
     {
@@ -6317,7 +6317,7 @@
       "label": "RedisRateLimiter",
       "file_type": "code",
       "source_file": "server/src/main/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiter.kt",
-      "source_location": "L13",
+      "source_location": "L15",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimiter_redisratelimiter",
       "community": 151,
@@ -6339,7 +6339,7 @@
       "label": ".check()",
       "file_type": "code",
       "source_file": "server/src/main/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiter.kt",
-      "source_location": "L19",
+      "source_location": "L32",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimiter_redisratelimiter_check",
       "community": 151,
@@ -6350,7 +6350,7 @@
       "label": ".resetForUser()",
       "file_type": "code",
       "source_file": "server/src/main/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiter.kt",
-      "source_location": "L32",
+      "source_location": "L49",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimiter_redisratelimiter_resetforuser",
       "community": 151,
@@ -6361,7 +6361,7 @@
       "label": ".close()",
       "file_type": "code",
       "source_file": "server/src/main/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiter.kt",
-      "source_location": "L38",
+      "source_location": "L55",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimiter_redisratelimiter_close",
       "community": 151,
@@ -6397,8 +6397,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_web_requestbody",
-      "community": 112,
-      "community_name": "SyncRoutes.kt",
+      "community": 124,
+      "community_name": ".invoke",
       "norm_label": "requestbody.kt"
     },
     {
@@ -6408,8 +6408,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_web_requestbody_receivetextlimited",
-      "community": 112,
-      "community_name": "SyncRoutes.kt",
+      "community": 124,
+      "community_name": ".invoke",
       "norm_label": "receivetextlimited()"
     },
     {
@@ -6540,8 +6540,8 @@
       "source_location": "L138",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_sync_api_syncroutes_todto",
-      "community": 217,
-      "community_name": "syncModule",
+      "community": 112,
+      "community_name": "SyncRoutes.kt",
       "norm_label": "todto()"
     },
     {
@@ -6562,8 +6562,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_sync_application_pullchanges",
-      "community": 232,
-      "community_name": "SyncWorker",
+      "community": 111,
+      "community_name": "serverModule",
       "norm_label": "pullchanges.kt"
     },
     {
@@ -6573,8 +6573,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_sync_application_pullchanges_pullchanges",
-      "community": 232,
-      "community_name": "SyncWorker",
+      "community": 111,
+      "community_name": "serverModule",
       "norm_label": "pullchanges"
     },
     {
@@ -6584,8 +6584,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_sync_application_pullchanges_pullchanges_invoke",
-      "community": 232,
-      "community_name": "SyncWorker",
+      "community": 111,
+      "community_name": "serverModule",
       "norm_label": ".invoke()"
     },
     {
@@ -6595,8 +6595,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "server_src_main_kotlin_com_kwazzar_lockruna_server_sync_application_pullchanges_pulledpage",
-      "community": 232,
-      "community_name": "SyncWorker",
+      "community": 111,
+      "community_name": "serverModule",
       "norm_label": "pulledpage"
     },
     {
@@ -7211,8 +7211,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_healthroutetest",
-      "community": 173,
-      "community_name": "testSettings",
+      "community": 190,
+      "community_name": "ItemEditTypeTest",
       "norm_label": "healthroutetest.kt"
     },
     {
@@ -7222,8 +7222,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_healthroutetest_healthroutetest",
-      "community": 173,
-      "community_name": "testSettings",
+      "community": 190,
+      "community_name": "ItemEditTypeTest",
       "norm_label": "healthroutetest"
     },
     {
@@ -7233,8 +7233,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_healthroutetest_healthroutetest_health_endpoint_reports_ok",
-      "community": 173,
-      "community_name": "testSettings",
+      "community": 190,
+      "community_name": "ItemEditTypeTest",
       "norm_label": ".`health endpoint reports ok`()"
     },
     {
@@ -7244,8 +7244,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_domain_auditeventtest",
-      "community": 203,
-      "community_name": "AuditEventTest",
+      "community": 190,
+      "community_name": "ItemEditTypeTest",
       "norm_label": "auditeventtest.kt"
     },
     {
@@ -7255,8 +7255,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_domain_auditeventtest_auditeventtest",
-      "community": 203,
-      "community_name": "AuditEventTest",
+      "community": 190,
+      "community_name": "ItemEditTypeTest",
       "norm_label": "auditeventtest"
     },
     {
@@ -7266,8 +7266,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_domain_auditeventtest_auditeventtest_auditaction_enum_has_8_adr_004_actions",
-      "community": 203,
-      "community_name": "AuditEventTest",
+      "community": 190,
+      "community_name": "ItemEditTypeTest",
       "norm_label": ".`auditaction enum has 8 adr-004 actions`()"
     },
     {
@@ -7277,8 +7277,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_domain_auditeventtest_auditeventtest_auditevent_holds_all_required_fields",
-      "community": 203,
-      "community_name": "AuditEventTest",
+      "community": 190,
+      "community_name": "ItemEditTypeTest",
       "norm_label": ".`auditevent holds all required fields`()"
     },
     {
@@ -7288,41 +7288,52 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepositorytest",
-      "community": 173,
-      "community_name": "testSettings",
+      "community": 190,
+      "community_name": "ItemEditTypeTest",
       "norm_label": "mongoauditeventrepositorytest.kt"
     },
     {
       "label": "MongoAuditEventRepositoryTest",
       "file_type": "code",
       "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepositoryTest.kt",
-      "source_location": "L12",
+      "source_location": "L13",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepositorytest_mongoauditeventrepositorytest",
-      "community": 173,
-      "community_name": "testSettings",
+      "community": 190,
+      "community_name": "ItemEditTypeTest",
       "norm_label": "mongoauditeventrepositorytest"
     },
     {
       "label": ".`record failure does not throw`()",
       "file_type": "code",
       "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepositoryTest.kt",
-      "source_location": "L14",
+      "source_location": "L15",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepositorytest_mongoauditeventrepositorytest_record_failure_does_not_throw",
-      "community": 173,
-      "community_name": "testSettings",
+      "community": 190,
+      "community_name": "ItemEditTypeTest",
       "norm_label": ".`record failure does not throw`()"
+    },
+    {
+      "label": ".`overflowing the queue increments the failure counter`()",
+      "file_type": "code",
+      "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepositoryTest.kt",
+      "source_location": "L34",
+      "_origin": "ast",
+      "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepositorytest_mongoauditeventrepositorytest_overflowing_the_queue_increments_the_failure_counter",
+      "community": 190,
+      "community_name": "ItemEditTypeTest",
+      "norm_label": ".`overflowing the queue increments the failure counter`()"
     },
     {
       "label": ".`failure counter increments on error`()",
       "file_type": "code",
       "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepositoryTest.kt",
-      "source_location": "L33",
+      "source_location": "L56",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepositorytest_mongoauditeventrepositorytest_failure_counter_increments_on_error",
-      "community": 173,
-      "community_name": "testSettings",
+      "community": 190,
+      "community_name": "ItemEditTypeTest",
       "norm_label": ".`failure counter increments on error`()"
     },
     {
@@ -7541,8 +7552,8 @@
       "source_location": "L187",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_identity_identityapitest_identityapitest_a_prelogin_body_of_more_than_64_kibibytes_is_rejected",
-      "community": 182,
-      "community_name": "TokenFlowTest",
+      "community": 66,
+      "community_name": "VaultItem",
       "norm_label": ".`a prelogin body of more than 64 kibibytes is rejected`()"
     },
     {
@@ -8388,8 +8399,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_identity_infrastructure_userrepositorytest",
-      "community": 184,
-      "community_name": "UserRepositoryTest",
+      "community": 0,
+      "community_name": "AppError",
       "norm_label": "userrepositorytest.kt"
     },
     {
@@ -8399,8 +8410,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_identity_infrastructure_userrepositorytest_userrepositorytest",
-      "community": 184,
-      "community_name": "UserRepositoryTest",
+      "community": 0,
+      "community_name": "AppError",
       "norm_label": "userrepositorytest"
     },
     {
@@ -8410,8 +8421,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_identity_infrastructure_userrepositorytest_userrepositorytest_setup",
-      "community": 184,
-      "community_name": "UserRepositoryTest",
+      "community": 0,
+      "community_name": "AppError",
       "norm_label": ".setup()"
     },
     {
@@ -8421,8 +8432,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_identity_infrastructure_userrepositorytest_userrepositorytest_finds_a_user_by_email_regardless_of_case",
-      "community": 184,
-      "community_name": "UserRepositoryTest",
+      "community": 0,
+      "community_name": "AppError",
       "norm_label": ".`finds a user by email regardless of case`()"
     },
     {
@@ -8432,8 +8443,8 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_identity_infrastructure_userrepositorytest_userrepositorytest_returns_null_for_an_unknown_email",
-      "community": 184,
-      "community_name": "UserRepositoryTest",
+      "community": 0,
+      "community_name": "AppError",
       "norm_label": ".`returns null for an unknown email`()"
     },
     {
@@ -8443,8 +8454,8 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_identity_infrastructure_userrepositorytest_userrepositorytest_creating_a_duplicate_email_is_reported_as_already_registered",
-      "community": 184,
-      "community_name": "UserRepositoryTest",
+      "community": 0,
+      "community_name": "AppError",
       "norm_label": ".`creating a duplicate email is reported as already registered`()"
     },
     {
@@ -8454,8 +8465,8 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_identity_infrastructure_userrepositorytest_userrepositorytest_finds_a_user_by_id",
-      "community": 184,
-      "community_name": "UserRepositoryTest",
+      "community": 0,
+      "community_name": "AppError",
       "norm_label": ".`finds a user by id`()"
     },
     {
@@ -8465,8 +8476,8 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_identity_infrastructure_userrepositorytest_userrepositorytest_userrecord",
-      "community": 184,
-      "community_name": "UserRepositoryTest",
+      "community": 0,
+      "community_name": "AppError",
       "norm_label": ".userrecord()"
     },
     {
@@ -8699,6 +8710,50 @@
       "community": 89,
       "community_name": "SafeCallLoggingTest",
       "norm_label": ".`never includes request or response bodies`()"
+    },
+    {
+      "label": "RedisRateLimiterTest.kt",
+      "file_type": "code",
+      "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiterTest.kt",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimitertest",
+      "community": 151,
+      "community_name": ".resolveDevice",
+      "norm_label": "redisratelimitertest.kt"
+    },
+    {
+      "label": "RedisRateLimiterTest",
+      "file_type": "code",
+      "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiterTest.kt",
+      "source_location": "L12",
+      "_origin": "ast",
+      "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimitertest_redisratelimitertest",
+      "community": 151,
+      "community_name": ".resolveDevice",
+      "norm_label": "redisratelimitertest"
+    },
+    {
+      "label": ".`a counter left without an expiry gets one on the next check`()",
+      "file_type": "code",
+      "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiterTest.kt",
+      "source_location": "L14",
+      "_origin": "ast",
+      "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimitertest_redisratelimitertest_a_counter_left_without_an_expiry_gets_one_on_the_next_check",
+      "community": 151,
+      "community_name": ".resolveDevice",
+      "norm_label": ".`a counter left without an expiry gets one on the next check`()"
+    },
+    {
+      "label": ".`requests beyond the limit are blocked with a retry after`()",
+      "file_type": "code",
+      "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiterTest.kt",
+      "source_location": "L30",
+      "_origin": "ast",
+      "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimitertest_redisratelimitertest_requests_beyond_the_limit_are_blocked_with_a_retry_after",
+      "community": 151,
+      "community_name": ".resolveDevice",
+      "norm_label": ".`requests beyond the limit are blocked with a retry after`()"
     },
     {
       "label": "IdentityClient.kt",
@@ -8960,8 +9015,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_support_inmemoryratelimiter",
-      "community": 182,
-      "community_name": "TokenFlowTest",
+      "community": 29,
+      "community_name": "Application.kt",
       "norm_label": "inmemoryratelimiter.kt"
     },
     {
@@ -8971,8 +9026,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_support_inmemoryratelimiter_inmemoryratelimiter",
-      "community": 182,
-      "community_name": "TokenFlowTest",
+      "community": 29,
+      "community_name": "Application.kt",
       "norm_label": "inmemoryratelimiter"
     },
     {
@@ -8982,8 +9037,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_support_inmemoryratelimiter_inmemoryratelimiter_check",
-      "community": 182,
-      "community_name": "TokenFlowTest",
+      "community": 29,
+      "community_name": "Application.kt",
       "norm_label": ".check()"
     },
     {
@@ -8993,8 +9048,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_support_inmemoryratelimiter_inmemoryratelimiter_resetforuser",
-      "community": 182,
-      "community_name": "TokenFlowTest",
+      "community": 29,
+      "community_name": "Application.kt",
       "norm_label": ".resetforuser()"
     },
     {
@@ -9004,8 +9059,8 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_support_inmemoryratelimiter_inmemoryratelimiter_remainingseconds",
-      "community": 182,
-      "community_name": "TokenFlowTest",
+      "community": 29,
+      "community_name": "Application.kt",
       "norm_label": ".remainingseconds()"
     },
     {
@@ -9015,8 +9070,8 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_support_inmemoryratelimiter_counter",
-      "community": 182,
-      "community_name": "TokenFlowTest",
+      "community": 29,
+      "community_name": "Application.kt",
       "norm_label": "counter"
     },
     {
@@ -9218,6 +9273,28 @@
       "norm_label": "database"
     },
     {
+      "label": "RedisTest.kt",
+      "file_type": "code",
+      "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/support/RedisTest.kt",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_support_redistest",
+      "community": 189,
+      "community_name": ".onCreate",
+      "norm_label": "redistest.kt"
+    },
+    {
+      "label": "RedisTest",
+      "file_type": "code",
+      "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/support/RedisTest.kt",
+      "source_location": "L9",
+      "_origin": "ast",
+      "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_support_redistest_redistest",
+      "community": 189,
+      "community_name": ".onCreate",
+      "norm_label": "redistest"
+    },
+    {
       "label": "SyncClient.kt",
       "file_type": "code",
       "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/support/SyncClient.kt",
@@ -9246,8 +9323,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_support_syncclient_syncclient_push",
-      "community": 199,
-      "community_name": "InMemoryVaultItemRepository",
+      "community": 104,
+      "community_name": "PendingChange",
       "norm_label": ".push()"
     },
     {
@@ -9257,8 +9334,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_support_syncclient_kt_httpresponse",
-      "community": 199,
-      "community_name": "InMemoryVaultItemRepository",
+      "community": 104,
+      "community_name": "PendingChange",
       "norm_label": "httpresponse"
     },
     {
@@ -9268,8 +9345,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_support_syncclient_syncclient_pull",
-      "community": 199,
-      "community_name": "InMemoryVaultItemRepository",
+      "community": 104,
+      "community_name": "PendingChange",
       "norm_label": ".pull()"
     },
     {
@@ -9279,8 +9356,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_support_testsettings",
-      "community": 173,
-      "community_name": "testSettings",
+      "community": 190,
+      "community_name": "ItemEditTypeTest",
       "norm_label": "testsettings.kt"
     },
     {
@@ -9290,8 +9367,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "server_src_test_kotlin_com_kwazzar_lockruna_server_support_testsettings_testsettings",
-      "community": 173,
-      "community_name": "testSettings",
+      "community": 190,
+      "community_name": "ItemEditTypeTest",
       "norm_label": "testsettings()"
     },
     {
@@ -9785,8 +9862,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_auth_completerecovery",
-      "community": 176,
-      "community_name": "LockedAwareInMemoryRepository",
+      "community": 169,
+      "community_name": "from",
       "norm_label": "auth/completerecovery.kt"
     },
     {
@@ -9818,8 +9895,8 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_auth_completerecovery_completerecovery",
-      "community": 176,
-      "community_name": "LockedAwareInMemoryRepository",
+      "community": 169,
+      "community_name": "from",
       "norm_label": "completerecovery"
     },
     {
@@ -9829,8 +9906,8 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_auth_completerecovery_completerecovery_invoke",
-      "community": 176,
-      "community_name": "LockedAwareInMemoryRepository",
+      "community": 169,
+      "community_name": "from",
       "norm_label": ".invoke()"
     },
     {
@@ -9840,8 +9917,8 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_auth_completerecovery_completerecovery_recover",
-      "community": 176,
-      "community_name": "LockedAwareInMemoryRepository",
+      "community": 169,
+      "community_name": "from",
       "norm_label": ".recover()"
     },
     {
@@ -9851,8 +9928,8 @@
       "source_location": "L95",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_auth_completerecovery_completerecovery_unwrapvaultkey",
-      "community": 176,
-      "community_name": "LockedAwareInMemoryRepository",
+      "community": 169,
+      "community_name": "from",
       "norm_label": ".unwrapvaultkey()"
     },
     {
@@ -9862,8 +9939,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_auth_completerecovery_kt_bytearray",
-      "community": 176,
-      "community_name": "LockedAwareInMemoryRepository",
+      "community": 169,
+      "community_name": "from",
       "norm_label": "bytearray"
     },
     {
@@ -9873,8 +9950,8 @@
       "source_location": "L113",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_auth_completerecovery_completerecovery_rotatemasterpassword",
-      "community": 176,
-      "community_name": "LockedAwareInMemoryRepository",
+      "community": 169,
+      "community_name": "from",
       "norm_label": ".rotatemasterpassword()"
     },
     {
@@ -9884,8 +9961,8 @@
       "source_location": "L129",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_auth_completerecovery_completerecovery_wrapkey",
-      "community": 176,
-      "community_name": "LockedAwareInMemoryRepository",
+      "community": 169,
+      "community_name": "from",
       "norm_label": ".wrapkey()"
     },
     {
@@ -9895,8 +9972,8 @@
       "source_location": "L140",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_auth_completerecovery_rotatedkeys",
-      "community": 176,
-      "community_name": "LockedAwareInMemoryRepository",
+      "community": 169,
+      "community_name": "from",
       "norm_label": "rotatedkeys"
     },
     {
@@ -9961,8 +10038,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_auth_deviceusecases",
-      "community": 153,
-      "community_name": ".invoke",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": "deviceusecases.kt"
     },
     {
@@ -9972,8 +10049,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_auth_deviceusecases_listdevices",
-      "community": 153,
-      "community_name": ".invoke",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": "listdevices"
     },
     {
@@ -9983,8 +10060,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_auth_deviceusecases_listdevices_invoke",
-      "community": 153,
-      "community_name": ".invoke",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": ".invoke()"
     },
     {
@@ -9994,8 +10071,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_auth_deviceusecases_revokedevice",
-      "community": 153,
-      "community_name": ".invoke",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": "revokedevice"
     },
     {
@@ -10005,8 +10082,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_auth_deviceusecases_revokedevice_invoke",
-      "community": 153,
-      "community_name": ".invoke",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": ".invoke()"
     },
     {
@@ -10214,8 +10291,8 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_auth_login_login_invoke",
-      "community": 156,
-      "community_name": ".push",
+      "community": 23,
+      "community_name": "DatabaseDriverFactory",
       "norm_label": ".invoke()"
     },
     {
@@ -10225,8 +10302,8 @@
       "source_location": "L80",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_auth_login_login_prelogin",
-      "community": 156,
-      "community_name": ".push",
+      "community": 23,
+      "community_name": "DatabaseDriverFactory",
       "norm_label": ".prelogin()"
     },
     {
@@ -10335,8 +10412,8 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_auth_register_register_invoke",
-      "community": 176,
-      "community_name": "LockedAwareInMemoryRepository",
+      "community": 106,
+      "community_name": ".weakPasswordReturnsWeakMasterPassword",
       "norm_label": ".invoke()"
     },
     {
@@ -10456,8 +10533,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_identity_validatemasterpassword_validatemasterpassword_invoke",
-      "community": 156,
-      "community_name": ".push",
+      "community": 176,
+      "community_name": "LockedAwareInMemoryRepository",
       "norm_label": ".invoke()"
     },
     {
@@ -10599,8 +10676,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_sync_syncnow_syncnow_invoke",
-      "community": 156,
-      "community_name": ".push",
+      "community": 58,
+      "community_name": "ExposedRefreshTokenRepository",
       "norm_label": ".invoke()"
     },
     {
@@ -10621,8 +10698,8 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_sync_syncnow_syncnow_pullall",
-      "community": 156,
-      "community_name": ".push",
+      "community": 58,
+      "community_name": "ExposedRefreshTokenRepository",
       "norm_label": ".pullall()"
     },
     {
@@ -10643,8 +10720,8 @@
       "source_location": "L72",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_sync_syncnow_syncnow_pushall",
-      "community": 156,
-      "community_name": ".push",
+      "community": 58,
+      "community_name": "ExposedRefreshTokenRepository",
       "norm_label": ".pushall()"
     },
     {
@@ -10863,8 +10940,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_vault_createitem_createitem",
-      "community": 156,
-      "community_name": ".push",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "createitem"
     },
     {
@@ -10874,8 +10951,8 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_vault_createitem_createitem_invoke",
-      "community": 156,
-      "community_name": ".push",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": ".invoke()"
     },
     {
@@ -10885,8 +10962,8 @@
       "source_location": "L79",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_vault_createitem_createitem_validatetitle",
-      "community": 156,
-      "community_name": ".push",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": ".validatetitle()"
     },
     {
@@ -10896,8 +10973,8 @@
       "source_location": "L81",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_vault_createitem_createitem_validateoptional",
-      "community": 156,
-      "community_name": ".push",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": ".validateoptional()"
     },
     {
@@ -10907,8 +10984,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_vault_createitem_kt_t",
-      "community": 156,
-      "community_name": ".push",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "t"
     },
     {
@@ -11028,8 +11105,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_vault_resultextensions",
-      "community": 228,
-      "community_name": "flatMap",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": "resultextensions.kt"
     },
     {
@@ -11039,8 +11116,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_vault_resultextensions_map",
-      "community": 228,
-      "community_name": "flatMap",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": "map()"
     },
     {
@@ -11050,8 +11127,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "r",
-      "community": 228,
-      "community_name": "flatMap",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": "r"
     },
     {
@@ -11061,8 +11138,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_vault_resultextensions_kt_e",
-      "community": 228,
-      "community_name": "flatMap",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": "e"
     },
     {
@@ -11072,8 +11149,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_vault_resultextensions_flatmap",
-      "community": 228,
-      "community_name": "flatMap",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": "flatmap()"
     },
     {
@@ -11116,8 +11193,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_vault_updateitem",
-      "community": 174,
-      "community_name": "ItemDetailStore",
+      "community": 167,
+      "community_name": "BiometricGate",
       "norm_label": "updateitem.kt"
     },
     {
@@ -11127,8 +11204,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_vault_updateitem_updateitem",
-      "community": 174,
-      "community_name": "ItemDetailStore",
+      "community": 167,
+      "community_name": "BiometricGate",
       "norm_label": "updateitem"
     },
     {
@@ -11138,8 +11215,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_vault_updateitem_updateitem_invoke",
-      "community": 174,
-      "community_name": "ItemDetailStore",
+      "community": 167,
+      "community_name": "BiometricGate",
       "norm_label": ".invoke()"
     },
     {
@@ -11149,8 +11226,8 @@
       "source_location": "L70",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_vault_updateitem_fields",
-      "community": 174,
-      "community_name": "ItemDetailStore",
+      "community": 167,
+      "community_name": "BiometricGate",
       "norm_label": "fields"
     },
     {
@@ -11160,8 +11237,8 @@
       "source_location": "L72",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_vault_updateitem_updateitem_findexisting",
-      "community": 174,
-      "community_name": "ItemDetailStore",
+      "community": 167,
+      "community_name": "BiometricGate",
       "norm_label": ".findexisting()"
     },
     {
@@ -11171,8 +11248,8 @@
       "source_location": "L81",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_vault_updateitem_updateitem_parsefields",
-      "community": 174,
-      "community_name": "ItemDetailStore",
+      "community": 167,
+      "community_name": "BiometricGate",
       "norm_label": ".parsefields()"
     },
     {
@@ -11182,8 +11259,8 @@
       "source_location": "L103",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_vault_updateitem_updateitem_validatetitle",
-      "community": 174,
-      "community_name": "ItemDetailStore",
+      "community": 167,
+      "community_name": "BiometricGate",
       "norm_label": ".validatetitle()"
     },
     {
@@ -11193,8 +11270,8 @@
       "source_location": "L105",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_vault_updateitem_updateitem_validateoptional",
-      "community": 174,
-      "community_name": "ItemDetailStore",
+      "community": 167,
+      "community_name": "BiometricGate",
       "norm_label": ".validateoptional()"
     },
     {
@@ -11204,8 +11281,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "shared_application_src_commonmain_kotlin_com_kwazzar_lockruna_application_vault_updateitem_kt_t",
-      "community": 174,
-      "community_name": "ItemDetailStore",
+      "community": 167,
+      "community_name": "BiometricGate",
       "norm_label": "t"
     },
     {
@@ -11688,8 +11765,8 @@
       "source_location": "L114",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_auth_deleteaccounttest_deviceusecasestest",
-      "community": 153,
-      "community_name": ".invoke",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": "deviceusecasestest"
     },
     {
@@ -11699,8 +11776,8 @@
       "source_location": "L116",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_auth_deleteaccounttest_deviceusecasestest_listdevicesreturnswhattheapireturns",
-      "community": 153,
-      "community_name": ".invoke",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": ".listdevicesreturnswhattheapireturns()"
     },
     {
@@ -11710,8 +11787,8 @@
       "source_location": "L128",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_auth_deleteaccounttest_deviceusecasestest_revokedevicepassestheidthrough",
-      "community": 153,
-      "community_name": ".invoke",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": ".revokedevicepassestheidthrough()"
     },
     {
@@ -11721,8 +11798,8 @@
       "source_location": "L138",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_auth_deleteaccounttest_deviceusecasestest_afailedlistingsurfacestheapierror",
-      "community": 153,
-      "community_name": ".invoke",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": ".afailedlistingsurfacestheapierror()"
     },
     {
@@ -12117,8 +12194,8 @@
       "source_location": "L232",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_auth_registertest_registertest_wrapkeyroundtripwithsameemail",
-      "community": 106,
-      "community_name": ".weakPasswordReturnsWeakMasterPassword",
+      "community": 84,
+      "community_name": "PlatformCrypto",
       "norm_label": ".wrapkeyroundtripwithsameemail()"
     },
     {
@@ -12128,8 +12205,8 @@
       "source_location": "L276",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_auth_registertest_registertest_wrapkeyfailswithdifferentemail",
-      "community": 106,
-      "community_name": ".weakPasswordReturnsWeakMasterPassword",
+      "community": 84,
+      "community_name": "PlatformCrypto",
       "norm_label": ".wrapkeyfailswithdifferentemail()"
     },
     {
@@ -12161,8 +12238,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_session_autolockpolicytest_fakeautolocksettingsstore_load",
-      "community": 117,
-      "community_name": "PasswordNormalizer",
+      "community": 13,
+      "community_name": "KdfParamsDtoTest",
       "norm_label": ".load()"
     },
     {
@@ -12392,8 +12469,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_fakerecoveryapi",
-      "community": 153,
-      "community_name": ".invoke",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": "fakerecoveryapi.kt"
     },
     {
@@ -12403,8 +12480,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_fakerecoveryapi_fakerecoveryapi",
-      "community": 153,
-      "community_name": ".invoke",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": "fakerecoveryapi"
     },
     {
@@ -12414,8 +12491,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_fakerecoveryapi_kt_bytearray",
-      "community": 153,
-      "community_name": ".invoke",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": "bytearray"
     },
     {
@@ -12425,8 +12502,8 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_fakerecoveryapi_fakerecoveryapi_start",
-      "community": 85,
-      "community_name": "VaultItemContent",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": ".start()"
     },
     {
@@ -12436,8 +12513,8 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_fakerecoveryapi_fakerecoveryapi_complete",
-      "community": 153,
-      "community_name": ".invoke",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": ".complete()"
     },
     {
@@ -12447,8 +12524,8 @@
       "source_location": "L69",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_fakerecoveryapi_fakerecoveryapi_list",
-      "community": 153,
-      "community_name": ".invoke",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": ".list()"
     },
     {
@@ -12458,8 +12535,8 @@
       "source_location": "L71",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_fakerecoveryapi_fakerecoveryapi_revoke",
-      "community": 153,
-      "community_name": ".invoke",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": ".revoke()"
     },
     {
@@ -12480,8 +12557,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_fakesyncapi",
-      "community": 156,
-      "community_name": ".push",
+      "community": 119,
+      "community_name": "SyncPortsTest",
       "norm_label": "fakesyncapi.kt"
     },
     {
@@ -12491,8 +12568,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_fakesyncapi_pushcall",
-      "community": 156,
-      "community_name": ".push",
+      "community": 119,
+      "community_name": "SyncPortsTest",
       "norm_label": "pushcall"
     },
     {
@@ -12502,8 +12579,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_fakesyncapi_fakesyncapi",
-      "community": 156,
-      "community_name": ".push",
+      "community": 119,
+      "community_name": "SyncPortsTest",
       "norm_label": "fakesyncapi"
     },
     {
@@ -12524,8 +12601,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_fakesyncapi_fakesyncapi_push",
-      "community": 156,
-      "community_name": ".push",
+      "community": 119,
+      "community_name": "SyncPortsTest",
       "norm_label": ".push()"
     },
     {
@@ -12623,8 +12700,8 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_fakesyncstore_fakesyncstore_dirtychanges",
-      "community": 121,
-      "community_name": "RemoteItem",
+      "community": 75,
+      "community_name": "RateLimitDecision",
       "norm_label": ".dirtychanges()"
     },
     {
@@ -12755,8 +12832,8 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_supportfakestest_supportfakestest_fakeclock_returns_set_values",
-      "community": 63,
-      "community_name": "InMemoryVaultItemRepository",
+      "community": 173,
+      "community_name": "testSettings",
       "norm_label": ".`fakeclock returns set values`()"
     },
     {
@@ -12788,8 +12865,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_testfakes",
-      "community": 63,
-      "community_name": "InMemoryVaultItemRepository",
+      "community": 197,
+      "community_name": "VaultListStore",
       "norm_label": "testfakes.kt"
     },
     {
@@ -12821,8 +12898,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_testfakes_inmemoryvaultitemrepository_save",
-      "community": 156,
-      "community_name": ".push",
+      "community": 105,
+      "community_name": ".invoke",
       "norm_label": ".save()"
     },
     {
@@ -12854,8 +12931,8 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_testfakes_fakeclock",
-      "community": 63,
-      "community_name": "InMemoryVaultItemRepository",
+      "community": 173,
+      "community_name": "testSettings",
       "norm_label": "fakeclock"
     },
     {
@@ -12865,8 +12942,8 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_testfakes_fakeclock_nowmillis",
-      "community": 63,
-      "community_name": "InMemoryVaultItemRepository",
+      "community": 173,
+      "community_name": "testSettings",
       "norm_label": ".nowmillis()"
     },
     {
@@ -12876,8 +12953,8 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_testfakes_fakeclock_monotonicmillis",
-      "community": 63,
-      "community_name": "InMemoryVaultItemRepository",
+      "community": 173,
+      "community_name": "testSettings",
       "norm_label": ".monotonicmillis()"
     },
     {
@@ -12931,8 +13008,8 @@
       "source_location": "L91",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_testfakes_fakeauthapi_prelogin",
-      "community": 156,
-      "community_name": ".push",
+      "community": 107,
+      "community_name": "KdfParams",
       "norm_label": ".prelogin()"
     },
     {
@@ -13129,8 +13206,8 @@
       "source_location": "L178",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_testfakes_fakepasswordnormalizer",
-      "community": 106,
-      "community_name": ".weakPasswordReturnsWeakMasterPassword",
+      "community": 196,
+      "community_name": "SessionAccessTokenProvider",
       "norm_label": "fakepasswordnormalizer"
     },
     {
@@ -13140,8 +13217,8 @@
       "source_location": "L180",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_testfakes_fakepasswordnormalizer_normalize",
-      "community": 106,
-      "community_name": ".weakPasswordReturnsWeakMasterPassword",
+      "community": 196,
+      "community_name": "SessionAccessTokenProvider",
       "norm_label": ".normalize()"
     },
     {
@@ -13151,8 +13228,8 @@
       "source_location": "L183",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_testfakes_fakebiometricgate",
-      "community": 167,
-      "community_name": "BiometricGate",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": "fakebiometricgate"
     },
     {
@@ -13162,8 +13239,8 @@
       "source_location": "L187",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_testfakes_fakebiometricgate_isavailable",
-      "community": 167,
-      "community_name": "BiometricGate",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": ".isavailable()"
     },
     {
@@ -13173,8 +13250,8 @@
       "source_location": "L189",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_testfakes_fakebiometricgate_authenticate",
-      "community": 167,
-      "community_name": "BiometricGate",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": ".authenticate()"
     },
     {
@@ -13228,8 +13305,8 @@
       "source_location": "L206",
       "_origin": "ast",
       "id": "shared_application_src_commontest_kotlin_com_kwazzar_lockruna_application_support_testfakes_tohexstring",
-      "community": 63,
-      "community_name": "InMemoryVaultItemRepository",
+      "community": 197,
+      "community_name": "VaultListStore",
       "norm_label": "tohexstring()"
     },
     {
@@ -13954,8 +14031,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_data_src_androidmain_kotlin_com_kwazzar_lockruna_data_auth_authapifactory",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 62,
+      "community_name": "FakeCryptoService",
       "norm_label": "androidmain/kotlin/com/kwazzar/lockruna/data/auth/authapifactory.kt"
     },
     {
@@ -13965,8 +14042,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "shared_data_src_androidmain_kotlin_com_kwazzar_lockruna_data_auth_authapifactory_createauthapi",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 62,
+      "community_name": "FakeCryptoService",
       "norm_label": "createauthapi()"
     },
     {
@@ -13976,8 +14053,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "shared_data_src_androidmain_kotlin_com_kwazzar_lockruna_data_auth_authapifactory_kt_httpclient",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 62,
+      "community_name": "FakeCryptoService",
       "norm_label": "httpclient"
     },
     {
@@ -14174,8 +14251,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_data_src_androidmain_kotlin_com_kwazzar_lockruna_data_platform_androidbiometricvault",
-      "community": 145,
-      "community_name": "ItemUiMappingTest",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": "androidbiometricvault.kt"
     },
     {
@@ -14185,8 +14262,8 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "shared_data_src_androidmain_kotlin_com_kwazzar_lockruna_data_platform_androidbiometricvault_androidbiometricvault",
-      "community": 145,
-      "community_name": "ItemUiMappingTest",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": "androidbiometricvault"
     },
     {
@@ -14196,8 +14273,8 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "shared_data_src_androidmain_kotlin_com_kwazzar_lockruna_data_platform_androidbiometricvault_androidbiometricvault_isavailable",
-      "community": 145,
-      "community_name": "ItemUiMappingTest",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": ".isavailable()"
     },
     {
@@ -14207,8 +14284,8 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "shared_data_src_androidmain_kotlin_com_kwazzar_lockruna_data_platform_androidbiometricvault_androidbiometricvault_authenticate",
-      "community": 145,
-      "community_name": "ItemUiMappingTest",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": ".authenticate()"
     },
     {
@@ -14218,8 +14295,8 @@
       "source_location": "L87",
       "_origin": "ast",
       "id": "shared_data_src_androidmain_kotlin_com_kwazzar_lockruna_data_platform_androidbiometricvault_androidbiometricvault_savevaultkey",
-      "community": 145,
-      "community_name": "ItemUiMappingTest",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": ".savevaultkey()"
     },
     {
@@ -14229,8 +14306,8 @@
       "source_location": "L95",
       "_origin": "ast",
       "id": "shared_data_src_androidmain_kotlin_com_kwazzar_lockruna_data_platform_androidbiometricvault_androidbiometricvault_loadvaultkey",
-      "community": 145,
-      "community_name": "ItemUiMappingTest",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": ".loadvaultkey()"
     },
     {
@@ -14240,8 +14317,8 @@
       "source_location": "L120",
       "_origin": "ast",
       "id": "shared_data_src_androidmain_kotlin_com_kwazzar_lockruna_data_platform_androidbiometricvault_androidbiometricvault_clear",
-      "community": 145,
-      "community_name": "ItemUiMappingTest",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": ".clear()"
     },
     {
@@ -14251,8 +14328,8 @@
       "source_location": "L124",
       "_origin": "ast",
       "id": "shared_data_src_androidmain_kotlin_com_kwazzar_lockruna_data_platform_androidbiometricvault_androidbiometricvault_encryptcipher",
-      "community": 145,
-      "community_name": "ItemUiMappingTest",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": ".encryptcipher()"
     },
     {
@@ -14262,8 +14339,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "cipher",
-      "community": 145,
-      "community_name": "ItemUiMappingTest",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": "cipher"
     },
     {
@@ -14273,8 +14350,8 @@
       "source_location": "L137",
       "_origin": "ast",
       "id": "shared_data_src_androidmain_kotlin_com_kwazzar_lockruna_data_platform_androidbiometricvault_androidbiometricvault_dropvaultkey",
-      "community": 145,
-      "community_name": "ItemUiMappingTest",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": ".dropvaultkey()"
     },
     {
@@ -14284,8 +14361,8 @@
       "source_location": "L142",
       "_origin": "ast",
       "id": "shared_data_src_androidmain_kotlin_com_kwazzar_lockruna_data_platform_androidbiometricvault_androidbiometricvault_dropkeyalias",
-      "community": 145,
-      "community_name": "ItemUiMappingTest",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": ".dropkeyalias()"
     },
     {
@@ -14295,8 +14372,8 @@
       "source_location": "L147",
       "_origin": "ast",
       "id": "shared_data_src_androidmain_kotlin_com_kwazzar_lockruna_data_platform_androidbiometricvault_androidbiometricvault_secretkey",
-      "community": 145,
-      "community_name": "ItemUiMappingTest",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": ".secretkey()"
     },
     {
@@ -14306,8 +14383,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "shared_data_src_androidmain_kotlin_com_kwazzar_lockruna_data_platform_androidbiometricvault_kt_secretkey",
-      "community": 145,
-      "community_name": "ItemUiMappingTest",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": "secretkey"
     },
     {
@@ -14889,8 +14966,8 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "shared_data_src_commonmain_kotlin_com_kwazzar_lockruna_data_auth_ktorrecoveryapi_ktorrecoveryapi_start",
-      "community": 85,
-      "community_name": "VaultItemContent",
+      "community": 62,
+      "community_name": "FakeCryptoService",
       "norm_label": ".start()"
     },
     {
@@ -14922,8 +14999,8 @@
       "source_location": "L100",
       "_origin": "ast",
       "id": "shared_data_src_commonmain_kotlin_com_kwazzar_lockruna_data_auth_ktorrecoveryapi_ktorrecoveryapi_list",
-      "community": 62,
-      "community_name": "FakeCryptoService",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": ".list()"
     },
     {
@@ -15010,8 +15087,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_data_src_commonmain_kotlin_com_kwazzar_lockruna_data_auth_sessionaccesstokenprovider",
-      "community": 118,
-      "community_name": ".login",
+      "community": 85,
+      "community_name": "VaultItemContent",
       "norm_label": "sessionaccesstokenprovider.kt"
     },
     {
@@ -15021,8 +15098,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "shared_data_src_commonmain_kotlin_com_kwazzar_lockruna_data_auth_sessionaccesstokenprovider_sessionaccesstokenprovider",
-      "community": 118,
-      "community_name": ".login",
+      "community": 85,
+      "community_name": "VaultItemContent",
       "norm_label": "sessionaccesstokenprovider"
     },
     {
@@ -15032,8 +15109,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "shared_data_src_commonmain_kotlin_com_kwazzar_lockruna_data_auth_sessionaccesstokenprovider_sessionaccesstokenprovider_token",
-      "community": 118,
-      "community_name": ".login",
+      "community": 85,
+      "community_name": "VaultItemContent",
       "norm_label": ".token()"
     },
     {
@@ -15043,8 +15120,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "shared_data_src_commonmain_kotlin_com_kwazzar_lockruna_data_auth_sessionaccesstokenprovider_sessionaccesstokenprovider_refresh",
-      "community": 118,
-      "community_name": ".login",
+      "community": 85,
+      "community_name": "VaultItemContent",
       "norm_label": ".refresh()"
     },
     {
@@ -15054,8 +15131,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_data_src_commonmain_kotlin_com_kwazzar_lockruna_data_crypto_cryptoservicefactory",
-      "community": 157,
-      "community_name": "Argon2",
+      "community": 177,
+      "community_name": "MongoAuditEventRepository",
       "norm_label": "cryptoservicefactory.kt"
     },
     {
@@ -15142,8 +15219,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "shared_data_src_commonmain_kotlin_com_kwazzar_lockruna_data_crypto_cryptoservicefactory_platformnormalizer",
-      "community": 157,
-      "community_name": "Argon2",
+      "community": 177,
+      "community_name": "MongoAuditEventRepository",
       "norm_label": "platformnormalizer"
     },
     {
@@ -15153,8 +15230,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "shared_data_src_commonmain_kotlin_com_kwazzar_lockruna_data_crypto_cryptoservicefactory_platformnormalizer_normalize",
-      "community": 157,
-      "community_name": "Argon2",
+      "community": 177,
+      "community_name": "MongoAuditEventRepository",
       "norm_label": ".normalize()"
     },
     {
@@ -15164,8 +15241,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "shared_data_src_commonmain_kotlin_com_kwazzar_lockruna_data_crypto_cryptoservicefactory_argon2factory",
-      "community": 157,
-      "community_name": "Argon2",
+      "community": 177,
+      "community_name": "MongoAuditEventRepository",
       "norm_label": "argon2factory"
     },
     {
@@ -15175,8 +15252,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "shared_data_src_commonmain_kotlin_com_kwazzar_lockruna_data_crypto_cryptoservicefactory_argon2factory_create",
-      "community": 157,
-      "community_name": "Argon2",
+      "community": 177,
+      "community_name": "MongoAuditEventRepository",
       "norm_label": ".create()"
     },
     {
@@ -15780,8 +15857,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "shared_data_src_commonmain_kotlin_com_kwazzar_lockruna_data_session_secureautolocksettingsstore_secureautolocksettingsstore_load",
-      "community": 13,
-      "community_name": "KdfParamsDtoTest",
+      "community": 207,
+      "community_name": "SecureAutoLockSettingsStore",
       "norm_label": ".load()"
     },
     {
@@ -15791,8 +15868,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "shared_data_src_commonmain_kotlin_com_kwazzar_lockruna_data_session_secureautolocksettingsstore_secureautolocksettingsstore_save",
-      "community": 13,
-      "community_name": "KdfParamsDtoTest",
+      "community": 207,
+      "community_name": "SecureAutoLockSettingsStore",
       "norm_label": ".save()"
     },
     {
@@ -15978,8 +16055,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_data_src_commonmain_kotlin_com_kwazzar_lockruna_data_sync_ktorsyncapi",
-      "community": 156,
-      "community_name": ".push",
+      "community": 98,
+      "community_name": ".respond",
       "norm_label": "ktorsyncapi.kt"
     },
     {
@@ -15989,8 +16066,8 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "shared_data_src_commonmain_kotlin_com_kwazzar_lockruna_data_sync_ktorsyncapi_ktorsyncapi",
-      "community": 156,
-      "community_name": ".push",
+      "community": 98,
+      "community_name": ".respond",
       "norm_label": "ktorsyncapi"
     },
     {
@@ -16000,8 +16077,8 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "shared_data_src_commonmain_kotlin_com_kwazzar_lockruna_data_sync_ktorsyncapi_ktorsyncapi_pull",
-      "community": 156,
-      "community_name": ".push",
+      "community": 98,
+      "community_name": ".respond",
       "norm_label": ".pull()"
     },
     {
@@ -16011,8 +16088,8 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "shared_data_src_commonmain_kotlin_com_kwazzar_lockruna_data_sync_ktorsyncapi_ktorsyncapi_push",
-      "community": 156,
-      "community_name": ".push",
+      "community": 98,
+      "community_name": ".respond",
       "norm_label": ".push()"
     },
     {
@@ -16055,8 +16132,8 @@
       "source_location": "L78",
       "_origin": "ast",
       "id": "shared_data_src_commonmain_kotlin_com_kwazzar_lockruna_data_sync_ktorsyncapi_ktorsyncapi_network",
-      "community": 156,
-      "community_name": ".push",
+      "community": 98,
+      "community_name": ".respond",
       "norm_label": ".network()"
     },
     {
@@ -16143,8 +16220,8 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "shared_data_src_commonmain_kotlin_com_kwazzar_lockruna_data_sync_sqldelightsyncstore_sqldelightsyncstore_dirtychanges",
-      "community": 121,
-      "community_name": "RemoteItem",
+      "community": 114,
+      "community_name": "SqlDelightSyncStore",
       "norm_label": ".dirtychanges()"
     },
     {
@@ -16187,8 +16264,8 @@
       "source_location": "L103",
       "_origin": "ast",
       "id": "shared_data_src_commonmain_kotlin_com_kwazzar_lockruna_data_sync_sqldelightsyncstore_sqldelightsyncstore_stageoutbox",
-      "community": 121,
-      "community_name": "RemoteItem",
+      "community": 114,
+      "community_name": "SqlDelightSyncStore",
       "norm_label": ".stageoutbox()"
     },
     {
@@ -16275,8 +16352,8 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "shared_data_src_commonmain_kotlin_com_kwazzar_lockruna_data_sync_syncmapper_toitemtype",
-      "community": 129,
-      "community_name": ".get",
+      "community": 67,
+      "community_name": "create",
       "norm_label": "toitemtype()"
     },
     {
@@ -16539,8 +16616,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_data_src_commontest_kotlin_com_kwazzar_lockruna_data_crypto_argon2vectorstest",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 116,
+      "community_name": "identityRoutes",
       "norm_label": "argon2vectorstest.kt"
     },
     {
@@ -16550,8 +16627,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "shared_data_src_commontest_kotlin_com_kwazzar_lockruna_data_crypto_argon2vectorstest_argon2vectorstest",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 116,
+      "community_name": "identityRoutes",
       "norm_label": "argon2vectorstest"
     },
     {
@@ -16561,8 +16638,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "shared_data_src_commontest_kotlin_com_kwazzar_lockruna_data_crypto_argon2vectorstest_argon2vectorstest_argon2id_matches_the_reference_vectors",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 116,
+      "community_name": "identityRoutes",
       "norm_label": ".`argon2id matches the reference vectors`()"
     },
     {
@@ -16572,8 +16649,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "shared_data_src_commontest_kotlin_com_kwazzar_lockruna_data_crypto_argon2vectorstest_argon2vectorstest_argon2id_rejects_parameter_sets_that_are_not_supported_on_every_platform",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 116,
+      "community_name": "identityRoutes",
       "norm_label": ".`argon2id rejects parameter sets that are not supported on every platform`()"
     },
     {
@@ -17529,8 +17606,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_data_src_iosmain_kotlin_com_kwazzar_lockruna_data_auth_authapifactory",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 62,
+      "community_name": "FakeCryptoService",
       "norm_label": "iosmain/kotlin/com/kwazzar/lockruna/data/auth/authapifactory.kt"
     },
     {
@@ -17540,8 +17617,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "shared_data_src_iosmain_kotlin_com_kwazzar_lockruna_data_auth_authapifactory_createauthapi",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 62,
+      "community_name": "FakeCryptoService",
       "norm_label": "createauthapi()"
     },
     {
@@ -17551,8 +17628,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "shared_data_src_iosmain_kotlin_com_kwazzar_lockruna_data_auth_authapifactory_kt_httpclient",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 62,
+      "community_name": "FakeCryptoService",
       "norm_label": "httpclient"
     },
     {
@@ -17903,8 +17980,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_data_src_iosmain_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvault",
-      "community": 163,
-      "community_name": ".graph",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": "iosbiometricvault.kt"
     },
     {
@@ -17914,8 +17991,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "shared_data_src_iosmain_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvault_iosbiometricvault",
-      "community": 163,
-      "community_name": ".graph",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": "iosbiometricvault"
     },
     {
@@ -17925,8 +18002,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "lacontext",
-      "community": 163,
-      "community_name": ".graph",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": "lacontext"
     },
     {
@@ -17936,8 +18013,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "shared_data_src_iosmain_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvault_iosbiometricvault_isavailable",
-      "community": 163,
-      "community_name": ".graph",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": ".isavailable()"
     },
     {
@@ -17947,8 +18024,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "shared_data_src_iosmain_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvault_iosbiometricvault_authenticate",
-      "community": 163,
-      "community_name": ".graph",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": ".authenticate()"
     },
     {
@@ -17958,8 +18035,8 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "shared_data_src_iosmain_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvault_iosbiometricvault_savevaultkey",
-      "community": 163,
-      "community_name": ".graph",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": ".savevaultkey()"
     },
     {
@@ -17969,30 +18046,30 @@
       "source_location": "L79",
       "_origin": "ast",
       "id": "shared_data_src_iosmain_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvault_iosbiometricvault_loadvaultkey",
-      "community": 163,
-      "community_name": ".graph",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": ".loadvaultkey()"
     },
     {
       "label": ".clear()",
       "file_type": "code",
       "source_file": "shared/data/src/iosMain/kotlin/com/kwazzar/lockruna/data/platform/IosBiometricVault.kt",
-      "source_location": "L130",
+      "source_location": "L132",
       "_origin": "ast",
       "id": "shared_data_src_iosmain_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvault_iosbiometricvault_clear",
-      "community": 163,
-      "community_name": ".graph",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": ".clear()"
     },
     {
       "label": ".toCFString()",
       "file_type": "code",
       "source_file": "shared/data/src/iosMain/kotlin/com/kwazzar/lockruna/data/platform/IosBiometricVault.kt",
-      "source_location": "L147",
+      "source_location": "L149",
       "_origin": "ast",
       "id": "shared_data_src_iosmain_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvault_iosbiometricvault_tocfstring",
-      "community": 163,
-      "community_name": ".graph",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": ".tocfstring()"
     },
     {
@@ -18002,19 +18079,19 @@
       "source_location": "",
       "_origin": "ast",
       "id": "shared_data_src_iosmain_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvault_kt_cfstringref",
-      "community": 163,
-      "community_name": ".graph",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": "cfstringref"
     },
     {
       "label": ".toCFData()",
       "file_type": "code",
       "source_file": "shared/data/src/iosMain/kotlin/com/kwazzar/lockruna/data/platform/IosBiometricVault.kt",
-      "source_location": "L151",
+      "source_location": "L153",
       "_origin": "ast",
       "id": "shared_data_src_iosmain_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvault_iosbiometricvault_tocfdata",
-      "community": 163,
-      "community_name": ".graph",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": ".tocfdata()"
     },
     {
@@ -18024,8 +18101,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "shared_data_src_iosmain_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvault_kt_cfdataref",
-      "community": 163,
-      "community_name": ".graph",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": "cfdataref"
     },
     {
@@ -18280,6 +18357,39 @@
       "community": 43,
       "community_name": "KdfParams",
       "norm_label": "koinapplication"
+    },
+    {
+      "label": "IosBiometricVaultTest.kt",
+      "file_type": "code",
+      "source_file": "shared/data/src/iosTest/kotlin/com/kwazzar/lockruna/data/platform/IosBiometricVaultTest.kt",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "shared_data_src_iostest_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvaulttest",
+      "community": 113,
+      "community_name": "PushChanges",
+      "norm_label": "iosbiometricvaulttest.kt"
+    },
+    {
+      "label": "IosBiometricVaultTest",
+      "file_type": "code",
+      "source_file": "shared/data/src/iosTest/kotlin/com/kwazzar/lockruna/data/platform/IosBiometricVaultTest.kt",
+      "source_location": "L7",
+      "_origin": "ast",
+      "id": "shared_data_src_iostest_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvaulttest_iosbiometricvaulttest",
+      "community": 113,
+      "community_name": "PushChanges",
+      "norm_label": "iosbiometricvaulttest"
+    },
+    {
+      "label": ".`loading a missing key before biometric authentication does not crash`()",
+      "file_type": "code",
+      "source_file": "shared/data/src/iosTest/kotlin/com/kwazzar/lockruna/data/platform/IosBiometricVaultTest.kt",
+      "source_location": "L9",
+      "_origin": "ast",
+      "id": "shared_data_src_iostest_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvaulttest_iosbiometricvaulttest_loading_a_missing_key_before_biometric_authentication_does_not_crash",
+      "community": 113,
+      "community_name": "PushChanges",
+      "norm_label": ".`loading a missing key before biometric authentication does not crash`()"
     },
     {
       "label": "KeychainSecureStorageTest.kt",
@@ -18563,8 +18673,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_data_src_jvmmain_kotlin_com_kwazzar_lockruna_data_auth_authapifactory",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 62,
+      "community_name": "FakeCryptoService",
       "norm_label": "jvmmain/kotlin/com/kwazzar/lockruna/data/auth/authapifactory.kt"
     },
     {
@@ -18574,8 +18684,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "shared_data_src_jvmmain_kotlin_com_kwazzar_lockruna_data_auth_authapifactory_createauthapi",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 62,
+      "community_name": "FakeCryptoService",
       "norm_label": "createauthapi()"
     },
     {
@@ -18585,8 +18695,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "shared_data_src_jvmmain_kotlin_com_kwazzar_lockruna_data_auth_authapifactory_kt_httpclient",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 62,
+      "community_name": "FakeCryptoService",
       "norm_label": "httpclient"
     },
     {
@@ -18937,8 +19047,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_data_src_jvmtest_kotlin_com_kwazzar_lockruna_data_auth_ktorauthapitest",
-      "community": 118,
-      "community_name": ".login",
+      "community": 85,
+      "community_name": "VaultItemContent",
       "norm_label": "ktorauthapitest.kt"
     },
     {
@@ -18948,8 +19058,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "shared_data_src_jvmtest_kotlin_com_kwazzar_lockruna_data_auth_ktorauthapitest_inmemoryauthstatestoretest",
-      "community": 118,
-      "community_name": ".login",
+      "community": 85,
+      "community_name": "VaultItemContent",
       "norm_label": "inmemoryauthstatestoretest"
     },
     {
@@ -18959,8 +19069,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "shared_data_src_jvmtest_kotlin_com_kwazzar_lockruna_data_auth_ktorauthapitest_inmemoryauthstatestoretest_saveloadclearroundtrip",
-      "community": 118,
-      "community_name": ".login",
+      "community": 85,
+      "community_name": "VaultItemContent",
       "norm_label": ".saveloadclearroundtrip()"
     },
     {
@@ -18970,8 +19080,8 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "shared_data_src_jvmtest_kotlin_com_kwazzar_lockruna_data_auth_ktorauthapitest_sessionaccesstokenprovidertest",
-      "community": 118,
-      "community_name": ".login",
+      "community": 85,
+      "community_name": "VaultItemContent",
       "norm_label": "sessionaccesstokenprovidertest"
     },
     {
@@ -18981,8 +19091,8 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "shared_data_src_jvmtest_kotlin_com_kwazzar_lockruna_data_auth_ktorauthapitest_sessionaccesstokenprovidertest_fakeauthapi",
-      "community": 118,
-      "community_name": ".login",
+      "community": 85,
+      "community_name": "VaultItemContent",
       "norm_label": ".fakeauthapi()"
     },
     {
@@ -18992,8 +19102,8 @@
       "source_location": "L71",
       "_origin": "ast",
       "id": "shared_data_src_jvmtest_kotlin_com_kwazzar_lockruna_data_auth_ktorauthapitest_sessionaccesstokenprovidertest_returnsaccesstokenwhensessionexists",
-      "community": 118,
-      "community_name": ".login",
+      "community": 85,
+      "community_name": "VaultItemContent",
       "norm_label": ".returnsaccesstokenwhensessionexists()"
     },
     {
@@ -19003,8 +19113,8 @@
       "source_location": "L89",
       "_origin": "ast",
       "id": "shared_data_src_jvmtest_kotlin_com_kwazzar_lockruna_data_auth_ktorauthapitest_sessionaccesstokenprovidertest_returnsnullwhennosession",
-      "community": 118,
-      "community_name": ".login",
+      "community": 85,
+      "community_name": "VaultItemContent",
       "norm_label": ".returnsnullwhennosession()"
     },
     {
@@ -19014,8 +19124,8 @@
       "source_location": "L97",
       "_origin": "ast",
       "id": "shared_data_src_jvmtest_kotlin_com_kwazzar_lockruna_data_auth_ktorauthapitest_sessionaccesstokenprovidertest_refresheswhenexpired",
-      "community": 118,
-      "community_name": ".login",
+      "community": 85,
+      "community_name": "VaultItemContent",
       "norm_label": ".refresheswhenexpired()"
     },
     {
@@ -19025,8 +19135,8 @@
       "source_location": "L118",
       "_origin": "ast",
       "id": "shared_data_src_jvmtest_kotlin_com_kwazzar_lockruna_data_auth_ktorauthapitest_sessionaccesstokenprovidertest_clearssessiononrefreshfailure",
-      "community": 118,
-      "community_name": ".login",
+      "community": 85,
+      "community_name": "VaultItemContent",
       "norm_label": ".clearssessiononrefreshfailure()"
     },
     {
@@ -19036,8 +19146,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_data_src_jvmtest_kotlin_com_kwazzar_lockruna_data_crypto_argon2dispatchtest",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 116,
+      "community_name": "identityRoutes",
       "norm_label": "argon2dispatchtest.kt"
     },
     {
@@ -19047,8 +19157,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "shared_data_src_jvmtest_kotlin_com_kwazzar_lockruna_data_crypto_argon2dispatchtest_argon2dispatchtest",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 116,
+      "community_name": "identityRoutes",
       "norm_label": "argon2dispatchtest"
     },
     {
@@ -19058,8 +19168,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "shared_data_src_jvmtest_kotlin_com_kwazzar_lockruna_data_crypto_argon2dispatchtest_argon2dispatchtest_argon2id_does_not_block_the_calling_dispatcher",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 116,
+      "community_name": "identityRoutes",
       "norm_label": ".`argon2id does not block the calling dispatcher`()"
     },
     {
@@ -19784,8 +19894,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_authapi",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 62,
+      "community_name": "FakeCryptoService",
       "norm_label": "authapi.kt"
     },
     {
@@ -19795,8 +19905,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_authapi_authapi",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 62,
+      "community_name": "FakeCryptoService",
       "norm_label": "authapi"
     },
     {
@@ -19806,8 +19916,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_authapi_authapi_prelogin",
-      "community": 156,
-      "community_name": ".push",
+      "community": 107,
+      "community_name": "KdfParams",
       "norm_label": ".prelogin()"
     },
     {
@@ -19861,8 +19971,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_authapi_authapi_refresh",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 62,
+      "community_name": "FakeCryptoService",
       "norm_label": ".refresh()"
     },
     {
@@ -19872,8 +19982,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_authapi_authapi_logout",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 62,
+      "community_name": "FakeCryptoService",
       "norm_label": ".logout()"
     },
     {
@@ -19938,8 +20048,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_authtypes",
-      "community": 118,
-      "community_name": ".login",
+      "community": 178,
+      "community_name": "AppScreens",
       "norm_label": "authtypes.kt"
     },
     {
@@ -19949,8 +20059,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_authtypes_authtokens",
-      "community": 118,
-      "community_name": ".login",
+      "community": 85,
+      "community_name": "VaultItemContent",
       "norm_label": "authtokens"
     },
     {
@@ -19960,8 +20070,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_authtypes_authtokens_tostring",
-      "community": 118,
-      "community_name": ".login",
+      "community": 85,
+      "community_name": "VaultItemContent",
       "norm_label": ".tostring()"
     },
     {
@@ -19971,8 +20081,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_authtypes_authtokens_isexpired",
-      "community": 118,
-      "community_name": ".login",
+      "community": 85,
+      "community_name": "VaultItemContent",
       "norm_label": ".isexpired()"
     },
     {
@@ -20004,8 +20114,8 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_authtypes_prelogindata",
-      "community": 156,
-      "community_name": ".push",
+      "community": 107,
+      "community_name": "KdfParams",
       "norm_label": "prelogindata"
     },
     {
@@ -20015,8 +20125,8 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_authtypes_sealedblob",
-      "community": 118,
-      "community_name": ".login",
+      "community": 178,
+      "community_name": "AppScreens",
       "norm_label": "sealedblob"
     },
     {
@@ -20026,8 +20136,8 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_authtypes_pack",
-      "community": 118,
-      "community_name": ".login",
+      "community": 178,
+      "community_name": "AppScreens",
       "norm_label": "pack()"
     },
     {
@@ -20037,8 +20147,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_authtypes_kt_bytearray",
-      "community": 118,
-      "community_name": ".login",
+      "community": 178,
+      "community_name": "AppScreens",
       "norm_label": "bytearray"
     },
     {
@@ -20048,8 +20158,8 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_authtypes_unpack",
-      "community": 118,
-      "community_name": ".login",
+      "community": 178,
+      "community_name": "AppScreens",
       "norm_label": "unpack()"
     },
     {
@@ -20136,8 +20246,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_deviceidentity",
-      "community": 233,
-      "community_name": "DevicePlatform",
+      "community": 107,
+      "community_name": "KdfParams",
       "norm_label": "deviceidentity.kt"
     },
     {
@@ -20147,8 +20257,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_deviceidentity_deviceplatform",
-      "community": 233,
-      "community_name": "DevicePlatform",
+      "community": 107,
+      "community_name": "KdfParams",
       "norm_label": "deviceplatform"
     },
     {
@@ -20158,8 +20268,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_deviceidentity_deviceplatform_ios",
-      "community": 233,
-      "community_name": "DevicePlatform",
+      "community": 107,
+      "community_name": "KdfParams",
       "norm_label": "ios"
     },
     {
@@ -20169,8 +20279,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_deviceidentity_deviceplatform_android",
-      "community": 233,
-      "community_name": "DevicePlatform",
+      "community": 107,
+      "community_name": "KdfParams",
       "norm_label": "android"
     },
     {
@@ -20202,8 +20312,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_email",
-      "community": 176,
-      "community_name": "LockedAwareInMemoryRepository",
+      "community": 169,
+      "community_name": "from",
       "norm_label": "email.kt"
     },
     {
@@ -20213,8 +20323,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_email_canonicalemail",
-      "community": 176,
-      "community_name": "LockedAwareInMemoryRepository",
+      "community": 169,
+      "community_name": "from",
       "norm_label": "canonicalemail()"
     },
     {
@@ -20224,8 +20334,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_recoveryapi",
-      "community": 85,
-      "community_name": "VaultItemContent",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": "recoveryapi.kt"
     },
     {
@@ -20235,8 +20345,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_recoveryapi_recoverystartdata",
-      "community": 85,
-      "community_name": "VaultItemContent",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": "recoverystartdata"
     },
     {
@@ -20246,8 +20356,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_recoveryapi_recoverystartdata_equals",
-      "community": 85,
-      "community_name": "VaultItemContent",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": ".equals()"
     },
     {
@@ -20257,8 +20367,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_recoveryapi_recoverystartdata_hashcode",
-      "community": 85,
-      "community_name": "VaultItemContent",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": ".hashcode()"
     },
     {
@@ -20268,8 +20378,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_recoveryapi_recoverystartdata_tostring",
-      "community": 85,
-      "community_name": "VaultItemContent",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": ".tostring()"
     },
     {
@@ -20279,8 +20389,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_recoveryapi_deviceinfo",
-      "community": 153,
-      "community_name": ".invoke",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": "deviceinfo"
     },
     {
@@ -20290,8 +20400,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_recoveryapi_recoveryapi",
-      "community": 85,
-      "community_name": "VaultItemContent",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": "recoveryapi"
     },
     {
@@ -20301,8 +20411,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_recoveryapi_recoveryapi_start",
-      "community": 85,
-      "community_name": "VaultItemContent",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": ".start()"
     },
     {
@@ -20312,8 +20422,8 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_recoveryapi_recoveryapi_complete",
-      "community": 85,
-      "community_name": "VaultItemContent",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": ".complete()"
     },
     {
@@ -20323,8 +20433,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_recoveryapi_kt_bytearray",
-      "community": 85,
-      "community_name": "VaultItemContent",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": "bytearray"
     },
     {
@@ -20367,8 +20477,8 @@
       "source_location": "L51",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_recoveryapi_accountapi",
-      "community": 85,
-      "community_name": "VaultItemContent",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": "accountapi"
     },
     {
@@ -20378,8 +20488,8 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_auth_recoveryapi_accountapi_delete",
-      "community": 85,
-      "community_name": "VaultItemContent",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": ".delete()"
     },
     {
@@ -20455,8 +20565,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_crypto_argon2",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 116,
+      "community_name": "identityRoutes",
       "norm_label": "argon2.kt"
     },
     {
@@ -20466,8 +20576,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_crypto_argon2_kdfparams",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 116,
+      "community_name": "identityRoutes",
       "norm_label": "kdfparams"
     },
     {
@@ -20477,8 +20587,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_crypto_argon2_isacceptable",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 116,
+      "community_name": "identityRoutes",
       "norm_label": "isacceptable()"
     },
     {
@@ -20818,8 +20928,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_error_apperror",
-      "community": 156,
-      "community_name": ".push",
+      "community": 184,
+      "community_name": "UserRepositoryTest",
       "norm_label": "apperror.kt"
     },
     {
@@ -20829,8 +20939,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_error_apperror_apperror",
-      "community": 156,
-      "community_name": ".push",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "apperror"
     },
     {
@@ -20840,8 +20950,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_error_apperror_vaultlocked",
-      "community": 156,
-      "community_name": ".push",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "vaultlocked"
     },
     {
@@ -20851,8 +20961,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_error_apperror_invalidcredentials",
-      "community": 156,
-      "community_name": ".push",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "invalidcredentials"
     },
     {
@@ -20862,8 +20972,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_error_apperror_unauthorized",
-      "community": 156,
-      "community_name": ".push",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "unauthorized"
     },
     {
@@ -20873,8 +20983,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_error_apperror_biometricsunavailable",
-      "community": 156,
-      "community_name": ".push",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "biometricsunavailable"
     },
     {
@@ -20884,8 +20994,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_error_apperror_networkunavailable",
-      "community": 156,
-      "community_name": ".push",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "networkunavailable"
     },
     {
@@ -20895,8 +21005,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_error_apperror_itemcorrupted",
-      "community": 156,
-      "community_name": ".push",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "itemcorrupted"
     },
     {
@@ -20906,8 +21016,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_error_apperror_itemnotfound",
-      "community": 156,
-      "community_name": ".push",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "itemnotfound"
     },
     {
@@ -20917,8 +21027,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_error_apperror_idempotencyconflict",
-      "community": 156,
-      "community_name": ".push",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "idempotencyconflict"
     },
     {
@@ -20928,8 +21038,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_error_apperror_emailalreadyregistered",
-      "community": 156,
-      "community_name": ".push",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "emailalreadyregistered"
     },
     {
@@ -20939,8 +21049,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_error_apperror_clipboardunavailable",
-      "community": 156,
-      "community_name": ".push",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "clipboardunavailable"
     },
     {
@@ -20950,8 +21060,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_error_apperror_invalidrecoverykey",
-      "community": 156,
-      "community_name": ".push",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "invalidrecoverykey"
     },
     {
@@ -20961,8 +21071,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_error_apperror_invaliditem",
-      "community": 156,
-      "community_name": ".push",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "invaliditem"
     },
     {
@@ -20972,8 +21082,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_error_apperror_weakkdfparams",
-      "community": 156,
-      "community_name": ".push",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "weakkdfparams"
     },
     {
@@ -20983,8 +21093,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_error_apperror_ratelimited",
-      "community": 156,
-      "community_name": ".push",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "ratelimited"
     },
     {
@@ -20994,8 +21104,8 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_error_apperror_weakmasterpassword",
-      "community": 156,
-      "community_name": ".push",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "weakmasterpassword"
     },
     {
@@ -21005,8 +21115,8 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_error_apperror_weakpasswordreason",
-      "community": 156,
-      "community_name": ".push",
+      "community": 184,
+      "community_name": "UserRepositoryTest",
       "norm_label": "weakpasswordreason"
     },
     {
@@ -21016,8 +21126,8 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_error_apperror_weakpasswordreason_too_short",
-      "community": 156,
-      "community_name": ".push",
+      "community": 184,
+      "community_name": "UserRepositoryTest",
       "norm_label": "too_short"
     },
     {
@@ -21027,8 +21137,8 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_error_apperror_weakpasswordreason_too_weak",
-      "community": 156,
-      "community_name": ".push",
+      "community": 184,
+      "community_name": "UserRepositoryTest",
       "norm_label": "too_weak"
     },
     {
@@ -21049,8 +21159,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_identity_masterpassword_masterpassword",
-      "community": 156,
-      "community_name": ".push",
+      "community": 176,
+      "community_name": "LockedAwareInMemoryRepository",
       "norm_label": "masterpassword"
     },
     {
@@ -21060,8 +21170,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_identity_masterpassword_of",
-      "community": 156,
-      "community_name": ".push",
+      "community": 176,
+      "community_name": "LockedAwareInMemoryRepository",
       "norm_label": "of()"
     },
     {
@@ -21214,8 +21324,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_session_sessionports_clock",
-      "community": 71,
-      "community_name": "StoredResponse",
+      "community": 173,
+      "community_name": "testSettings",
       "norm_label": "clock"
     },
     {
@@ -21225,8 +21335,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_session_sessionports_clock_nowmillis",
-      "community": 71,
-      "community_name": "StoredResponse",
+      "community": 173,
+      "community_name": "testSettings",
       "norm_label": ".nowmillis()"
     },
     {
@@ -21236,8 +21346,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_session_sessionports_clock_monotonicmillis",
-      "community": 71,
-      "community_name": "StoredResponse",
+      "community": 173,
+      "community_name": "testSettings",
       "norm_label": ".monotonicmillis()"
     },
     {
@@ -21324,8 +21434,8 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_session_sessionports_biometricgate",
-      "community": 167,
-      "community_name": "BiometricGate",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": "biometricgate"
     },
     {
@@ -21335,8 +21445,8 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_session_sessionports_biometricgate_isavailable",
-      "community": 167,
-      "community_name": "BiometricGate",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": ".isavailable()"
     },
     {
@@ -21346,8 +21456,8 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_session_sessionports_biometricgate_authenticate",
-      "community": 167,
-      "community_name": "BiometricGate",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": ".authenticate()"
     },
     {
@@ -21830,8 +21940,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_sync_synctypes_pendingchange",
-      "community": 121,
-      "community_name": "RemoteItem",
+      "community": 75,
+      "community_name": "RateLimitDecision",
       "norm_label": "pendingchange"
     },
     {
@@ -21863,8 +21973,8 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_sync_synctypes_pendingchange_tostring",
-      "community": 121,
-      "community_name": "RemoteItem",
+      "community": 75,
+      "community_name": "RateLimitDecision",
       "norm_label": ".tostring()"
     },
     {
@@ -22094,8 +22204,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_vault_secret",
-      "community": 105,
-      "community_name": ".invoke",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "secret.kt"
     },
     {
@@ -22105,8 +22215,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_vault_secret_secret",
-      "community": 105,
-      "community_name": ".invoke",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "secret"
     },
     {
@@ -22116,8 +22226,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_vault_secret_secret_tostring",
-      "community": 105,
-      "community_name": ".invoke",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": ".tostring()"
     },
     {
@@ -22127,8 +22237,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_vault_secret_of",
-      "community": 105,
-      "community_name": ".invoke",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "of()"
     },
     {
@@ -22138,8 +22248,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_vault_title",
-      "community": 105,
-      "community_name": ".invoke",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "title.kt"
     },
     {
@@ -22149,8 +22259,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_vault_title_title",
-      "community": 105,
-      "community_name": ".invoke",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "title"
     },
     {
@@ -22160,8 +22270,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_vault_title_title_tostring",
-      "community": 105,
-      "community_name": ".invoke",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": ".tostring()"
     },
     {
@@ -22171,8 +22281,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_vault_title_of",
-      "community": 105,
-      "community_name": ".invoke",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "of()"
     },
     {
@@ -22182,8 +22292,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_vault_url",
-      "community": 105,
-      "community_name": ".invoke",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "url.kt"
     },
     {
@@ -22193,8 +22303,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_vault_url_url",
-      "community": 105,
-      "community_name": ".invoke",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "url"
     },
     {
@@ -22204,8 +22314,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_vault_url_url_tostring",
-      "community": 105,
-      "community_name": ".invoke",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": ".tostring()"
     },
     {
@@ -22215,8 +22325,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_vault_url_of",
-      "community": 105,
-      "community_name": ".invoke",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "of()"
     },
     {
@@ -22226,8 +22336,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_vault_vaultitem",
-      "community": 105,
-      "community_name": ".invoke",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "vaultitem.kt"
     },
     {
@@ -22259,8 +22369,8 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_vault_vaultitem_create",
-      "community": 105,
-      "community_name": ".invoke",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "create()"
     },
     {
@@ -22270,8 +22380,8 @@
       "source_location": "L86",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_vault_vaultitem_createwithgeneratedid",
-      "community": 105,
-      "community_name": ".invoke",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "createwithgeneratedid()"
     },
     {
@@ -22281,8 +22391,8 @@
       "source_location": "L114",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_vault_vaultitem_requireddetailserror",
-      "community": 105,
-      "community_name": ".invoke",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": "requireddetailserror()"
     },
     {
@@ -22292,8 +22402,8 @@
       "source_location": "L142",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_vault_vaultitem_vaultitem_update",
-      "community": 105,
-      "community_name": ".invoke",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": ".update()"
     },
     {
@@ -22303,8 +22413,8 @@
       "source_location": "L178",
       "_origin": "ast",
       "id": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_vault_vaultitem_vaultitem_validate",
-      "community": 105,
-      "community_name": ".invoke",
+      "community": 174,
+      "community_name": "ItemDetailStore",
       "norm_label": ".validate()"
     },
     {
@@ -22710,8 +22820,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_domain_src_commontest_kotlin_com_kwazzar_lockruna_domain_crypto_kdfparamstest",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 116,
+      "community_name": "identityRoutes",
       "norm_label": "kdfparamstest.kt"
     },
     {
@@ -22721,8 +22831,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "shared_domain_src_commontest_kotlin_com_kwazzar_lockruna_domain_crypto_kdfparamstest_kdfparamstest",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 116,
+      "community_name": "identityRoutes",
       "norm_label": "kdfparamstest"
     },
     {
@@ -22732,8 +22842,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "shared_domain_src_commontest_kotlin_com_kwazzar_lockruna_domain_crypto_kdfparamstest_kdfparamstest_default_params_are_acceptable",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 116,
+      "community_name": "identityRoutes",
       "norm_label": ".`default params are acceptable`()"
     },
     {
@@ -22743,8 +22853,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "shared_domain_src_commontest_kotlin_com_kwazzar_lockruna_domain_crypto_kdfparamstest_kdfparamstest_params_below_the_built_in_minimum_are_rejected",
-      "community": 107,
-      "community_name": "KdfParams",
+      "community": 116,
+      "community_name": "identityRoutes",
       "norm_label": ".`params below the built-in minimum are rejected`()"
     },
     {
@@ -23755,8 +23865,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 145,
+      "community_name": "ItemUiMappingTest",
       "norm_label": "registerstore.kt"
     },
     {
@@ -23766,8 +23876,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_registerstore",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 145,
+      "community_name": "ItemUiMappingTest",
       "norm_label": "registerstore"
     },
     {
@@ -23777,8 +23887,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_kt_flow",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 145,
+      "community_name": "ItemUiMappingTest",
       "norm_label": "flow"
     },
     {
@@ -23788,8 +23898,8 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_registerstore_close",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 145,
+      "community_name": "ItemUiMappingTest",
       "norm_label": ".close()"
     },
     {
@@ -23799,8 +23909,8 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_registerstore_dispatch",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 145,
+      "community_name": "ItemUiMappingTest",
       "norm_label": ".dispatch()"
     },
     {
@@ -23810,8 +23920,8 @@
       "source_location": "L73",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_registerstore_submit",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 145,
+      "community_name": "ItemUiMappingTest",
       "norm_label": ".submit()"
     },
     {
@@ -23821,8 +23931,8 @@
       "source_location": "L115",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_registerstore_confirmrecoverywords",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 145,
+      "community_name": "ItemUiMappingTest",
       "norm_label": ".confirmrecoverywords()"
     },
     {
@@ -23832,8 +23942,8 @@
       "source_location": "L129",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_registerstore_update",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 145,
+      "community_name": "ItemUiMappingTest",
       "norm_label": ".update()"
     },
     {
@@ -23843,8 +23953,8 @@
       "source_location": "L134",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_registerstate",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 145,
+      "community_name": "ItemUiMappingTest",
       "norm_label": "registerstate"
     },
     {
@@ -23854,8 +23964,8 @@
       "source_location": "L145",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_registerintent",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 163,
+      "community_name": ".graph",
       "norm_label": "registerintent"
     },
     {
@@ -23865,8 +23975,8 @@
       "source_location": "L146",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_emailchanged",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 163,
+      "community_name": ".graph",
       "norm_label": "emailchanged"
     },
     {
@@ -23876,8 +23986,8 @@
       "source_location": "L148",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_passwordchanged",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 163,
+      "community_name": ".graph",
       "norm_label": "passwordchanged"
     },
     {
@@ -23887,8 +23997,8 @@
       "source_location": "L149",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_passwordchanged_tostring",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 163,
+      "community_name": ".graph",
       "norm_label": ".tostring()"
     },
     {
@@ -23898,8 +24008,8 @@
       "source_location": "L152",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_devicenamechanged",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 163,
+      "community_name": ".graph",
       "norm_label": "devicenamechanged"
     },
     {
@@ -23909,8 +24019,8 @@
       "source_location": "L155",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_passwordconfirmationchanged",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 163,
+      "community_name": ".graph",
       "norm_label": "passwordconfirmationchanged"
     },
     {
@@ -23920,8 +24030,8 @@
       "source_location": "L156",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_passwordconfirmationchanged_tostring",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 163,
+      "community_name": ".graph",
       "norm_label": ".tostring()"
     },
     {
@@ -23931,8 +24041,8 @@
       "source_location": "L159",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_confirmationchanged",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 163,
+      "community_name": ".graph",
       "norm_label": "confirmationchanged"
     },
     {
@@ -23942,8 +24052,8 @@
       "source_location": "L160",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_confirmationchanged_tostring",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 163,
+      "community_name": ".graph",
       "norm_label": ".tostring()"
     },
     {
@@ -23953,8 +24063,8 @@
       "source_location": "L163",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_submit",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 163,
+      "community_name": ".graph",
       "norm_label": "submit"
     },
     {
@@ -23964,8 +24074,8 @@
       "source_location": "L165",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_confirmrecoverywords",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 163,
+      "community_name": ".graph",
       "norm_label": "confirmrecoverywords"
     },
     {
@@ -23975,8 +24085,8 @@
       "source_location": "L167",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_errordismissed",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 163,
+      "community_name": ".graph",
       "norm_label": "errordismissed"
     },
     {
@@ -23986,8 +24096,8 @@
       "source_location": "L170",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_registereffect",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 145,
+      "community_name": "ItemUiMappingTest",
       "norm_label": "registereffect"
     },
     {
@@ -23997,8 +24107,8 @@
       "source_location": "L172",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_recoverykeyready",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 145,
+      "community_name": "ItemUiMappingTest",
       "norm_label": "recoverykeyready"
     },
     {
@@ -24008,8 +24118,8 @@
       "source_location": "L174",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_recoverykeyready_tostring",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 145,
+      "community_name": "ItemUiMappingTest",
       "norm_label": ".tostring()"
     },
     {
@@ -24019,8 +24129,8 @@
       "source_location": "L177",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_auth_registerstore_registered",
-      "community": 130,
-      "community_name": ".resolveDevice",
+      "community": 145,
+      "community_name": "ItemUiMappingTest",
       "norm_label": "registered"
     },
     {
@@ -24789,8 +24899,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore",
-      "community": 178,
-      "community_name": "AppScreens",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": "itemeditstore.kt"
     },
     {
@@ -24800,8 +24910,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_itemeditstore",
-      "community": 178,
-      "community_name": "AppScreens",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": "itemeditstore"
     },
     {
@@ -24811,8 +24921,8 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_itemeditstore_begin",
-      "community": 178,
-      "community_name": "AppScreens",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": ".begin()"
     },
     {
@@ -24822,8 +24932,8 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_itemeditstore_dispatch",
-      "community": 178,
-      "community_name": "AppScreens",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": ".dispatch()"
     },
     {
@@ -24833,8 +24943,8 @@
       "source_location": "L112",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_itemeditstore_save",
-      "community": 178,
-      "community_name": "AppScreens",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": ".save()"
     },
     {
@@ -24844,8 +24954,8 @@
       "source_location": "L138",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_itemeditstore_create",
-      "community": 174,
-      "community_name": "ItemDetailStore",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": ".create()"
     },
     {
@@ -24855,8 +24965,8 @@
       "source_location": "L183",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_itemeditstore_update",
-      "community": 174,
-      "community_name": "ItemDetailStore",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": ".update()"
     },
     {
@@ -24866,8 +24976,8 @@
       "source_location": "L218",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_itemeditstore_parsefolderid",
-      "community": 174,
-      "community_name": "ItemDetailStore",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": ".parsefolderid()"
     },
     {
@@ -24877,8 +24987,8 @@
       "source_location": "L226",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_itemeditstore_updatestate",
-      "community": 178,
-      "community_name": "AppScreens",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": ".updatestate()"
     },
     {
@@ -24888,8 +24998,8 @@
       "source_location": "L230",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_itemeditstore_cleardraft",
-      "community": 178,
-      "community_name": "AppScreens",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": ".cleardraft()"
     },
     {
@@ -24899,8 +25009,8 @@
       "source_location": "L241",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_itemeditstate",
-      "community": 178,
-      "community_name": "AppScreens",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": "itemeditstate"
     },
     {
@@ -24910,8 +25020,8 @@
       "source_location": "L256",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_itemeditintent",
-      "community": 91,
-      "community_name": ".invoke",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": "itemeditintent"
     },
     {
@@ -24921,8 +25031,8 @@
       "source_location": "L257",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_typechanged",
-      "community": 91,
-      "community_name": ".invoke",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": "typechanged"
     },
     {
@@ -24932,8 +25042,8 @@
       "source_location": "L259",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_titlechanged",
-      "community": 91,
-      "community_name": ".invoke",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": "titlechanged"
     },
     {
@@ -24943,8 +25053,8 @@
       "source_location": "L261",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_usernamechanged",
-      "community": 91,
-      "community_name": ".invoke",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": "usernamechanged"
     },
     {
@@ -24954,8 +25064,8 @@
       "source_location": "L263",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_secretchanged",
-      "community": 91,
-      "community_name": ".invoke",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": "secretchanged"
     },
     {
@@ -24965,8 +25075,8 @@
       "source_location": "L264",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_secretchanged_tostring",
-      "community": 91,
-      "community_name": ".invoke",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": ".tostring()"
     },
     {
@@ -24976,8 +25086,8 @@
       "source_location": "L267",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_cardnumberchanged",
-      "community": 91,
-      "community_name": ".invoke",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": "cardnumberchanged"
     },
     {
@@ -24987,8 +25097,8 @@
       "source_location": "L268",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_cardnumberchanged_tostring",
-      "community": 91,
-      "community_name": ".invoke",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": ".tostring()"
     },
     {
@@ -24998,8 +25108,8 @@
       "source_location": "L271",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_cardexpirychanged",
-      "community": 91,
-      "community_name": ".invoke",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": "cardexpirychanged"
     },
     {
@@ -25009,8 +25119,8 @@
       "source_location": "L273",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_cardcvvchanged",
-      "community": 91,
-      "community_name": ".invoke",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": "cardcvvchanged"
     },
     {
@@ -25020,8 +25130,8 @@
       "source_location": "L274",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_cardcvvchanged_tostring",
-      "community": 91,
-      "community_name": ".invoke",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": ".tostring()"
     },
     {
@@ -25031,8 +25141,8 @@
       "source_location": "L277",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_notebodychanged",
-      "community": 91,
-      "community_name": ".invoke",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": "notebodychanged"
     },
     {
@@ -25042,8 +25152,8 @@
       "source_location": "L278",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_notebodychanged_tostring",
-      "community": 91,
-      "community_name": ".invoke",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": ".tostring()"
     },
     {
@@ -25053,8 +25163,8 @@
       "source_location": "L281",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_urlchanged",
-      "community": 91,
-      "community_name": ".invoke",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": "urlchanged"
     },
     {
@@ -25064,8 +25174,8 @@
       "source_location": "L283",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_folderselected",
-      "community": 91,
-      "community_name": ".invoke",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": "folderselected"
     },
     {
@@ -25075,8 +25185,8 @@
       "source_location": "L285",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_save",
-      "community": 91,
-      "community_name": ".invoke",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": "save"
     },
     {
@@ -25086,8 +25196,8 @@
       "source_location": "L288",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_itemediteffect",
-      "community": 178,
-      "community_name": "AppScreens",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": "itemediteffect"
     },
     {
@@ -25097,8 +25207,8 @@
       "source_location": "L289",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_saved",
-      "community": 178,
-      "community_name": "AppScreens",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": "saved"
     },
     {
@@ -25108,8 +25218,8 @@
       "source_location": "L291",
       "_origin": "ast",
       "id": "shared_presentation_src_commonmain_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstore_validationerror",
-      "community": 178,
-      "community_name": "AppScreens",
+      "community": 101,
+      "community_name": "AuthenticatedUser",
       "norm_label": "validationerror"
     },
     {
@@ -25966,8 +26076,8 @@
       "source_location": "L128",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_auth_recoverystoretest_fakerecoveryapiforstore",
-      "community": 85,
-      "community_name": "VaultItemContent",
+      "community": 160,
+      "community_name": "AccessTokenClaims",
       "norm_label": "fakerecoveryapiforstore"
     },
     {
@@ -25988,8 +26098,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_auth_recoverystoretest_kt_com",
-      "community": 85,
-      "community_name": "VaultItemContent",
+      "community": 160,
+      "community_name": "AccessTokenClaims",
       "norm_label": "com"
     },
     {
@@ -25999,8 +26109,8 @@
       "source_location": "L133",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_auth_recoverystoretest_fakerecoveryapiforstore_start",
-      "community": 85,
-      "community_name": "VaultItemContent",
+      "community": 160,
+      "community_name": "AccessTokenClaims",
       "norm_label": ".start()"
     },
     {
@@ -26010,8 +26120,8 @@
       "source_location": "L139",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_auth_recoverystoretest_fakerecoveryapiforstore_complete",
-      "community": 85,
-      "community_name": "VaultItemContent",
+      "community": 160,
+      "community_name": "AccessTokenClaims",
       "norm_label": ".complete()"
     },
     {
@@ -26021,8 +26131,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_auth_recoverystoretest_kt_bytearray",
-      "community": 85,
-      "community_name": "VaultItemContent",
+      "community": 160,
+      "community_name": "AccessTokenClaims",
       "norm_label": "bytearray"
     },
     {
@@ -26032,8 +26142,8 @@
       "source_location": "L159",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_auth_recoverystoretest_fakerecoveryapiforstore_words",
-      "community": 85,
-      "community_name": "VaultItemContent",
+      "community": 160,
+      "community_name": "AccessTokenClaims",
       "norm_label": ".words()"
     },
     {
@@ -26549,8 +26659,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_support_authtestsupport",
-      "community": 189,
-      "community_name": ".onCreate",
+      "community": 107,
+      "community_name": "KdfParams",
       "norm_label": "authtestsupport.kt"
     },
     {
@@ -26560,8 +26670,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_support_authtestsupport_fixedidgenerator",
-      "community": 189,
-      "community_name": ".onCreate",
+      "community": 61,
+      "community_name": "Result",
       "norm_label": "fixedidgenerator"
     },
     {
@@ -26571,8 +26681,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_support_authtestsupport_fixedidgenerator_newitemid",
-      "community": 189,
-      "community_name": ".onCreate",
+      "community": 61,
+      "community_name": "Result",
       "norm_label": ".newitemid()"
     },
     {
@@ -26582,8 +26692,8 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_support_authtestsupport_fixedidgenerator_newuuid",
-      "community": 189,
-      "community_name": ".onCreate",
+      "community": 61,
+      "community_name": "Result",
       "norm_label": ".newuuid()"
     },
     {
@@ -26604,8 +26714,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_support_authtestsupport_kt_completabledeferred",
-      "community": 189,
-      "community_name": ".onCreate",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": "completabledeferred"
     },
     {
@@ -26615,8 +26725,8 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_support_authtestsupport_fakeauthapi_prelogin",
-      "community": 156,
-      "community_name": ".push",
+      "community": 107,
+      "community_name": "KdfParams",
       "norm_label": ".prelogin()"
     },
     {
@@ -26703,8 +26813,8 @@
       "source_location": "L94",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_support_authtestsupport_fakepasswordnormalizer",
-      "community": 189,
-      "community_name": ".onCreate",
+      "community": 107,
+      "community_name": "KdfParams",
       "norm_label": "fakepasswordnormalizer"
     },
     {
@@ -26714,8 +26824,8 @@
       "source_location": "L97",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_support_authtestsupport_fakepasswordnormalizer_normalize",
-      "community": 189,
-      "community_name": ".onCreate",
+      "community": 107,
+      "community_name": "KdfParams",
       "norm_label": ".normalize()"
     },
     {
@@ -26769,8 +26879,8 @@
       "source_location": "L114",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_support_authtestsupport_fakebiometricgate",
-      "community": 189,
-      "community_name": ".onCreate",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": "fakebiometricgate"
     },
     {
@@ -26780,8 +26890,8 @@
       "source_location": "L120",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_support_authtestsupport_fakebiometricgate_isavailable",
-      "community": 189,
-      "community_name": ".onCreate",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": ".isavailable()"
     },
     {
@@ -26791,8 +26901,8 @@
       "source_location": "L122",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_support_authtestsupport_fakebiometricgate_authenticate",
-      "community": 189,
-      "community_name": ".onCreate",
+      "community": 113,
+      "community_name": "PushChanges",
       "norm_label": ".authenticate()"
     },
     {
@@ -27429,8 +27539,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstoretest",
-      "community": 61,
-      "community_name": "Result",
+      "community": 215,
+      "community_name": "ItemEditTypeTest",
       "norm_label": "itemeditstoretest.kt"
     },
     {
@@ -27770,8 +27880,8 @@
       "source_location": "L342",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstoretest_fixeditemidgenerator",
-      "community": 61,
-      "community_name": "Result",
+      "community": 215,
+      "community_name": "ItemEditTypeTest",
       "norm_label": "fixeditemidgenerator"
     },
     {
@@ -27781,8 +27891,8 @@
       "source_location": "L343",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstoretest_fixeditemidgenerator_newitemid",
-      "community": 61,
-      "community_name": "Result",
+      "community": 215,
+      "community_name": "ItemEditTypeTest",
       "norm_label": ".newitemid()"
     },
     {
@@ -27792,8 +27902,8 @@
       "source_location": "L345",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_vault_itemeditstoretest_fixeditemidgenerator_newuuid",
-      "community": 61,
-      "community_name": "Result",
+      "community": 215,
+      "community_name": "ItemEditTypeTest",
       "norm_label": ".newuuid()"
     },
     {
@@ -28078,8 +28188,8 @@
       "source_location": "L213",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_vault_settingsstoretest_fakeaccountapi",
-      "community": 85,
-      "community_name": "VaultItemContent",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": "fakeaccountapi"
     },
     {
@@ -28089,8 +28199,8 @@
       "source_location": "L216",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_vault_settingsstoretest_fakeaccountapi_delete",
-      "community": 85,
-      "community_name": "VaultItemContent",
+      "community": 156,
+      "community_name": ".push",
       "norm_label": ".delete()"
     },
     {
@@ -28122,8 +28232,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_vault_vaultliststoretest",
-      "community": 212,
-      "community_name": "ItemUi",
+      "community": 91,
+      "community_name": ".invoke",
       "norm_label": "vaultliststoretest.kt"
     },
     {
@@ -28133,8 +28243,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_vault_vaultliststoretest_vaultliststoretest",
-      "community": 212,
-      "community_name": "ItemUi",
+      "community": 91,
+      "community_name": ".invoke",
       "norm_label": "vaultliststoretest"
     },
     {
@@ -28144,8 +28254,8 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_vault_vaultliststoretest_vaultliststoretest_unlock",
-      "community": 212,
-      "community_name": "ItemUi",
+      "community": 91,
+      "community_name": ".invoke",
       "norm_label": ".unlock()"
     },
     {
@@ -28155,8 +28265,8 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_vault_vaultliststoretest_vaultliststoretest_awaitstate",
-      "community": 212,
-      "community_name": "ItemUi",
+      "community": 91,
+      "community_name": ".invoke",
       "norm_label": ".awaitstate()"
     },
     {
@@ -28166,8 +28276,8 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_vault_vaultliststoretest_vaultliststoretest_awaitobservation",
-      "community": 212,
-      "community_name": "ItemUi",
+      "community": 91,
+      "community_name": ".invoke",
       "norm_label": ".awaitobservation()"
     },
     {
@@ -28177,8 +28287,8 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_vault_vaultliststoretest_vaultliststoretest_observed_items_replace_loading_state",
-      "community": 212,
-      "community_name": "ItemUi",
+      "community": 91,
+      "community_name": ".invoke",
       "norm_label": ".`observed items replace loading state`()"
     },
     {
@@ -28188,8 +28298,8 @@
       "source_location": "L72",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_vault_vaultliststoretest_vaultliststoretest_search_matches_title_and_username_without_case",
-      "community": 212,
-      "community_name": "ItemUi",
+      "community": 91,
+      "community_name": ".invoke",
       "norm_label": ".`search matches title and username without case`()"
     },
     {
@@ -28199,8 +28309,8 @@
       "source_location": "L89",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_vault_vaultliststoretest_vaultliststoretest_item_click_emits_open_effect",
-      "community": 212,
-      "community_name": "ItemUi",
+      "community": 91,
+      "community_name": ".invoke",
       "norm_label": ".`item click emits open effect`()"
     },
     {
@@ -28210,8 +28320,8 @@
       "source_location": "L98",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_vault_vaultliststoretest_vaultliststoretest_lock_locks_the_vault",
-      "community": 212,
-      "community_name": "ItemUi",
+      "community": 91,
+      "community_name": ".invoke",
       "norm_label": ".`lock locks the vault`()"
     },
     {
@@ -28221,8 +28331,8 @@
       "source_location": "L107",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_vault_vaultliststoretest_vaultliststoretest_lock_clears_the_in_memory_list_and_unlock_observes_the_vault_again",
-      "community": 212,
-      "community_name": "ItemUi",
+      "community": 91,
+      "community_name": ".invoke",
       "norm_label": ".`lock clears the in-memory list and unlock observes the vault again`()"
     },
     {
@@ -28232,8 +28342,8 @@
       "source_location": "L126",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_vault_vaultliststoretest_vaultliststoretest_reveal_emits_secret_without_storing_it_in_state",
-      "community": 212,
-      "community_name": "ItemUi",
+      "community": 91,
+      "community_name": ".invoke",
       "norm_label": ".`reveal emits secret without storing it in state`()"
     },
     {
@@ -28243,8 +28353,8 @@
       "source_location": "L144",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_vault_vaultliststoretest_vaultliststoretest_copy_records_secret_and_emits_copied_effect",
-      "community": 212,
-      "community_name": "ItemUi",
+      "community": 91,
+      "community_name": ".invoke",
       "norm_label": ".`copy records secret and emits copied effect`()"
     },
     {
@@ -28254,8 +28364,8 @@
       "source_location": "L159",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_vault_vaultliststoretest_vaultliststoretest_reveal_for_a_missing_item_emits_no_effect",
-      "community": 212,
-      "community_name": "ItemUi",
+      "community": 91,
+      "community_name": ".invoke",
       "norm_label": ".`reveal for a missing item emits no effect`()"
     },
     {
@@ -28265,8 +28375,8 @@
       "source_location": "L172",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_vault_vaultliststoretest_vaultliststoretest_secret_effect_is_not_replayed_to_a_new_collector",
-      "community": 212,
-      "community_name": "ItemUi",
+      "community": 91,
+      "community_name": ".invoke",
       "norm_label": ".`secret effect is not replayed to a new collector`()"
     },
     {
@@ -28276,8 +28386,8 @@
       "source_location": "L191",
       "_origin": "ast",
       "id": "shared_presentation_src_commontest_kotlin_com_kwazzar_lockruna_presentation_vault_vaultliststoretest_vaultliststoretest_createitem",
-      "community": 212,
-      "community_name": "ItemUi",
+      "community": 91,
+      "community_name": ".invoke",
       "norm_label": ".createitem()"
     },
     {
@@ -28342,8 +28452,8 @@
       "source_location": "L84",
       "_origin": "ast",
       "id": "shared_umbrella_src_commonmain_kotlin_com_kwazzar_lockruna_umbrella_lockrunaios_lockrunaios_sessionstore",
-      "community": 154,
-      "community_name": "DevicePlatform",
+      "community": 164,
+      "community_name": "SessionStore",
       "norm_label": ".sessionstore()"
     },
     {
@@ -28353,8 +28463,8 @@
       "source_location": "L85",
       "_origin": "ast",
       "id": "shared_umbrella_src_commonmain_kotlin_com_kwazzar_lockruna_umbrella_lockrunaios_lockrunaios_loginstore",
-      "community": 154,
-      "community_name": "DevicePlatform",
+      "community": 94,
+      "community_name": "LockVault",
       "norm_label": ".loginstore()"
     },
     {
@@ -28364,8 +28474,8 @@
       "source_location": "L86",
       "_origin": "ast",
       "id": "shared_umbrella_src_commonmain_kotlin_com_kwazzar_lockruna_umbrella_lockrunaios_lockrunaios_unlockstore",
-      "community": 154,
-      "community_name": "DevicePlatform",
+      "community": 86,
+      "community_name": "ItemId.kt",
       "norm_label": ".unlockstore()"
     },
     {
@@ -28430,8 +28540,8 @@
       "source_location": "L92",
       "_origin": "ast",
       "id": "shared_umbrella_src_commonmain_kotlin_com_kwazzar_lockruna_umbrella_lockrunaios_lockrunaios_devicesstore",
-      "community": 154,
-      "community_name": "DevicePlatform",
+      "community": 183,
+      "community_name": "DevicesStore",
       "norm_label": ".devicesstore()"
     },
     {
@@ -28441,8 +28551,8 @@
       "source_location": "L93",
       "_origin": "ast",
       "id": "shared_umbrella_src_commonmain_kotlin_com_kwazzar_lockruna_umbrella_lockrunaios_lockrunaios_settingsstore",
-      "community": 154,
-      "community_name": "DevicePlatform",
+      "community": 147,
+      "community_name": "AuthDtos.kt",
       "norm_label": ".settingsstore()"
     },
     {
@@ -40029,7 +40139,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "server/src/main/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepository.kt",
-      "source_location": "L60",
+      "source_location": "L61",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -40151,7 +40261,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepositoryTest.kt",
-      "source_location": "L39",
+      "source_location": "L62",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepositorytest_mongoauditeventrepositorytest_failure_counter_increments_on_error",
@@ -40163,7 +40273,19 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepositoryTest.kt",
-      "source_location": "L20",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepositorytest_mongoauditeventrepositorytest_overflowing_the_queue_increments_the_failure_counter",
+      "target": "server_src_main_kotlin_com_kwazzar_lockruna_server_audit_domain_auditevent_auditevent"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepositoryTest.kt",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepositorytest_mongoauditeventrepositorytest_record_failure_does_not_throw",
@@ -40252,7 +40374,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/src/main/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepository.kt",
-      "source_location": "L79",
+      "source_location": "L80",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_src_main_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepository",
@@ -40287,7 +40409,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "server/src/main/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepository.kt",
-      "source_location": "L60",
+      "source_location": "L61",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_src_main_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepository_mongoauditeventrepository",
@@ -40298,7 +40420,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "server/src/main/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepository.kt",
-      "source_location": "L47",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_src_main_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepository_mongoauditeventrepository",
@@ -40334,7 +40456,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepositoryTest.kt",
-      "source_location": "L37",
+      "source_location": "L60",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepositorytest_mongoauditeventrepositorytest_failure_counter_increments_on_error",
@@ -40346,7 +40468,19 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepositoryTest.kt",
-      "source_location": "L18",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepositorytest_mongoauditeventrepositorytest_overflowing_the_queue_increments_the_failure_counter",
+      "target": "server_src_main_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepository_mongoauditeventrepository"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepositoryTest.kt",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepositorytest_mongoauditeventrepositorytest_record_failure_does_not_throw",
@@ -40357,7 +40491,7 @@
       "context": "return_type",
       "confidence": "EXTRACTED",
       "source_file": "server/src/main/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepository.kt",
-      "source_location": "L60",
+      "source_location": "L61",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_src_main_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepository_mongoauditeventrepository_eventtodoc",
@@ -40369,7 +40503,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "server/src/main/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepository.kt",
-      "source_location": "L50",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_src_main_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepository_mongoauditeventrepository_processqueue",
@@ -40380,7 +40514,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "server/src/main/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepository.kt",
-      "source_location": "L79",
+      "source_location": "L80",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -42534,7 +42668,7 @@
       "relation": "implements",
       "confidence": "EXTRACTED",
       "source_file": "server/src/main/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiter.kt",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimiter_redisratelimiter",
@@ -42590,7 +42724,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "server/src/main/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiter.kt",
-      "source_location": "L19",
+      "source_location": "L32",
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast",
@@ -44784,7 +44918,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/src/main/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiter.kt",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimiter",
@@ -44795,7 +44929,7 @@
       "relation": "implements",
       "confidence": "EXTRACTED",
       "source_file": "server/src/main/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiter.kt",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimiter_redisratelimiter",
@@ -44806,7 +44940,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "server/src/main/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiter.kt",
-      "source_location": "L19",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimiter_redisratelimiter",
@@ -44817,7 +44951,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "server/src/main/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiter.kt",
-      "source_location": "L38",
+      "source_location": "L55",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimiter_redisratelimiter",
@@ -44828,12 +44962,36 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "server/src/main/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiter.kt",
-      "source_location": "L32",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimiter_redisratelimiter",
       "target": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimiter_redisratelimiter_resetforuser",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiterTest.kt",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "server_src_test_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimitertest_redisratelimitertest_a_counter_left_without_an_expiry_gets_one_on_the_next_check",
+      "target": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimiter_redisratelimiter"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiterTest.kt",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "server_src_test_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimitertest_redisratelimitertest_requests_beyond_the_limit_are_blocked_with_a_retry_after",
+      "target": "server_src_main_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimiter_redisratelimiter"
     },
     {
       "relation": "contains",
@@ -46440,7 +46598,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepositoryTest.kt",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepositorytest",
@@ -46451,7 +46609,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepositoryTest.kt",
-      "source_location": "L33",
+      "source_location": "L56",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepositorytest_mongoauditeventrepositorytest",
@@ -46462,7 +46620,18 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepositoryTest.kt",
-      "source_location": "L14",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepositorytest_mongoauditeventrepositorytest",
+      "target": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepositorytest_mongoauditeventrepositorytest_overflowing_the_queue_increments_the_failure_counter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepositoryTest.kt",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepositorytest_mongoauditeventrepositorytest",
@@ -46475,7 +46644,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepositoryTest.kt",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepositorytest_mongoauditeventrepositorytest_record_failure_does_not_throw",
@@ -46487,7 +46656,19 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepositoryTest.kt",
-      "source_location": "L37",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepositorytest_mongoauditeventrepositorytest_overflowing_the_queue_increments_the_failure_counter",
+      "target": "server_src_test_kotlin_com_kwazzar_lockruna_server_support_testsettings_testsettings"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/audit/infrastructure/MongoAuditEventRepositoryTest.kt",
+      "source_location": "L60",
       "weight": 1.0,
       "_origin": "ast",
       "source": "server_src_test_kotlin_com_kwazzar_lockruna_server_audit_infrastructure_mongoauditeventrepositorytest_mongoauditeventrepositorytest_failure_counter_increments_on_error",
@@ -50242,6 +50423,39 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiterTest.kt",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "server_src_test_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimitertest",
+      "target": "server_src_test_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimitertest_redisratelimitertest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiterTest.kt",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "server_src_test_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimitertest_redisratelimitertest",
+      "target": "server_src_test_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimitertest_redisratelimitertest_a_counter_left_without_an_expiry_gets_one_on_the_next_check",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/platform/redis/RedisRateLimiterTest.kt",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "server_src_test_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimitertest_redisratelimitertest",
+      "target": "server_src_test_kotlin_com_kwazzar_lockruna_server_platform_redis_redisratelimitertest_redisratelimitertest_requests_beyond_the_limit_are_blocked_with_a_retry_after",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/support/IdentityClient.kt",
       "source_location": "L84",
       "weight": 1.0,
@@ -51428,6 +51642,17 @@
       "_origin": "ast",
       "source": "server_src_test_kotlin_com_kwazzar_lockruna_server_support_postgrestest_postgrestest_connect",
       "target": "server_src_test_kotlin_com_kwazzar_lockruna_server_support_postgrestest_kt_database",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server/src/test/kotlin/com/kwazzar/lockruna/server/support/RedisTest.kt",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "server_src_test_kotlin_com_kwazzar_lockruna_server_support_redistest",
+      "target": "server_src_test_kotlin_com_kwazzar_lockruna_server_support_redistest_redistest",
       "confidence_score": 1.0
     },
     {
@@ -70039,6 +70264,18 @@
       "target": "shared_data_src_commontest_kotlin_com_kwazzar_lockruna_data_platform_inmemorysecurestorage_inmemorysecurestorage"
     },
     {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "shared/data/src/iosTest/kotlin/com/kwazzar/lockruna/data/platform/IosBiometricVaultTest.kt",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_data_src_iostest_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvaulttest_iosbiometricvaulttest_loading_a_missing_key_before_biometric_authentication_does_not_crash",
+      "target": "shared_data_src_commontest_kotlin_com_kwazzar_lockruna_data_platform_inmemorysecurestorage_inmemorysecurestorage"
+    },
+    {
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "shared/data/src/commonTest/kotlin/com/kwazzar/lockruna/data/platform/InMemorySecureStorage.kt",
@@ -71406,7 +71643,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "shared/data/src/iosMain/kotlin/com/kwazzar/lockruna/data/platform/IosBiometricVault.kt",
-      "source_location": "L130",
+      "source_location": "L132",
       "weight": 1.0,
       "_origin": "ast",
       "source": "shared_data_src_iosmain_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvault_iosbiometricvault",
@@ -71450,7 +71687,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "shared/data/src/iosMain/kotlin/com/kwazzar/lockruna/data/platform/IosBiometricVault.kt",
-      "source_location": "L151",
+      "source_location": "L153",
       "weight": 1.0,
       "_origin": "ast",
       "source": "shared_data_src_iosmain_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvault_iosbiometricvault",
@@ -71461,7 +71698,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "shared/data/src/iosMain/kotlin/com/kwazzar/lockruna/data/platform/IosBiometricVault.kt",
-      "source_location": "L147",
+      "source_location": "L149",
       "weight": 1.0,
       "_origin": "ast",
       "source": "shared_data_src_iosmain_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvault_iosbiometricvault",
@@ -71489,6 +71726,18 @@
       "source": "shared_data_src_iosmain_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvault_iosbiometricvault",
       "target": "shared_domain_src_commonmain_kotlin_com_kwazzar_lockruna_domain_session_sessionports_securekeystore",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "shared/data/src/iosTest/kotlin/com/kwazzar/lockruna/data/platform/IosBiometricVaultTest.kt",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_data_src_iostest_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvaulttest_iosbiometricvaulttest_loading_a_missing_key_before_biometric_authentication_does_not_crash",
+      "target": "shared_data_src_iosmain_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvault_iosbiometricvault"
     },
     {
       "relation": "calls",
@@ -71579,7 +71828,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "shared/data/src/iosMain/kotlin/com/kwazzar/lockruna/data/platform/IosBiometricVault.kt",
-      "source_location": "L131",
+      "source_location": "L133",
       "weight": 1.0,
       "_origin": "ast",
       "source": "shared_data_src_iosmain_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvault_iosbiometricvault_clear",
@@ -71590,7 +71839,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "shared/data/src/iosMain/kotlin/com/kwazzar/lockruna/data/platform/IosBiometricVault.kt",
-      "source_location": "L147",
+      "source_location": "L149",
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast",
@@ -71602,7 +71851,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "shared/data/src/iosMain/kotlin/com/kwazzar/lockruna/data/platform/IosBiometricVault.kt",
-      "source_location": "L151",
+      "source_location": "L153",
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast",
@@ -72013,6 +72262,28 @@
       "_origin": "ast",
       "source": "shared_data_src_iostest_kotlin_com_kwazzar_lockruna_data_di_iosplatformgraphtest_iosplatformgraphtest_graph",
       "target": "shared_data_src_iostest_kotlin_com_kwazzar_lockruna_data_di_iosplatformgraphtest_kt_koinapplication",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/data/src/iosTest/kotlin/com/kwazzar/lockruna/data/platform/IosBiometricVaultTest.kt",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_data_src_iostest_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvaulttest",
+      "target": "shared_data_src_iostest_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvaulttest_iosbiometricvaulttest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "shared/data/src/iosTest/kotlin/com/kwazzar/lockruna/data/platform/IosBiometricVaultTest.kt",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "shared_data_src_iostest_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvaulttest_iosbiometricvaulttest",
+      "target": "shared_data_src_iostest_kotlin_com_kwazzar_lockruna_data_platform_iosbiometricvaulttest_iosbiometricvaulttest_loading_a_missing_key_before_biometric_authentication_does_not_crash",
       "confidence_score": 1.0
     },
     {
@@ -92943,5 +93214,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "131b85d62ffbcf6631c3872fddcbb7969e518ad8"
+  "built_at_commit": "e4b9fc09f0f76e2794db70a797ca8c84ac95cda6"
 }

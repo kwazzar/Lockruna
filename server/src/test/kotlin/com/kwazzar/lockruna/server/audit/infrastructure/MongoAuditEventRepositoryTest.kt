@@ -8,6 +8,7 @@ import io.micrometer.core.instrument.simple.SimpleMeterRegistry
 import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 class MongoAuditEventRepositoryTest {
 
@@ -27,6 +28,28 @@ class MongoAuditEventRepositoryTest {
 
         // Should not throw even though MongoDB is unreachable
         repo.record(event)
+        failingClient.close()
+    }
+
+    @Test
+    fun `overflowing the queue increments the failure counter`() = runBlocking {
+        val registry = SimpleMeterRegistry()
+        // An unreachable MongoDB keeps the single consumer busy in server selection,
+        // so the bounded queue (1000) fills up while we record.
+        val failingClient = com.mongodb.kotlin.client.coroutine.MongoClient.create("mongodb://invalid:27017")
+        val repo = MongoAuditEventRepository(failingClient, testSettings(), registry)
+
+        val event = AuditEvent(
+            userId = "user-1",
+            deviceId = "device-1",
+            action = AuditAction.LOGIN,
+            ip = "1.2.3.4",
+            ts = System.currentTimeMillis(),
+        )
+        repeat(1002) { repo.record(event) }
+
+        val counter = registry.get("lockruna.audit.write.failures").counter()
+        assertTrue(counter.count() >= 1.0, "dropped events must be counted, got ${counter.count()}")
         failingClient.close()
     }
 
