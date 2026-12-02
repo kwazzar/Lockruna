@@ -2,29 +2,23 @@
 
 package com.kwazzar.lockruna.ui
 
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.RadioButtonDefaults
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -39,9 +33,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.kwazzar.lockruna.R
 import com.kwazzar.lockruna.domain.session.AutoLockPolicy
 import com.kwazzar.lockruna.presentation.vault.DevicesIntent
 import com.kwazzar.lockruna.presentation.vault.DevicesStore
@@ -63,44 +59,42 @@ fun DevicesScreen(store: DevicesStore, onBack: () -> Unit) {
     Column(
         Modifier
             .fillMaxSize()
-            .safeDrawingPadding()
-            .padding(16.dp),
+            .statusBarsPadding()
+            .padding(horizontal = 20.dp, vertical = 12.dp),
     ) {
-        DarkZenBackRow(onBack = onBack)
         Text(
             text = "Devices",
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
+            style = DarkZenType.SectionTitle,
+            modifier = Modifier.padding(bottom = 12.dp),
         )
-        Spacer(Modifier.height(12.dp))
         if (state.isLoading) {
             CircularProgressIndicator(color = DarkZenPalette.Accent)
         } else {
-            LazyColumn {
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(state.devices) { device ->
                     DarkZenCard(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 6.dp),
+                        modifier = Modifier.fillMaxWidth(),
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
                                 Text(
                                     text = device.name,
-                                    color = DarkZenPalette.TextPrimary,
+                                    style = DarkZenType.Body,
                                     fontWeight = FontWeight.SemiBold,
                                 )
-                                Text(
-                                    text = device.platform,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = DarkZenPalette.TextSecondary,
-                                )
-                                if (device.current) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Text(
-                                        text = "This device",
-                                        style = MaterialTheme.typography.bodySmall,
+                                        text = device.platform,
+                                        style = DarkZenType.Caption,
                                         color = DarkZenPalette.TextSecondary,
                                     )
+                                    if (device.current) {
+                                        Text(
+                                            text = "This device",
+                                            style = DarkZenType.Caption,
+                                            color = DarkZenPalette.TextSecondary,
+                                        )
+                                    }
                                 }
                             }
                             if (!device.current) {
@@ -157,19 +151,19 @@ fun DevicesScreen(store: DevicesStore, onBack: () -> Unit) {
 
 /** Auto-lock timeout (US-08), biometric unlock (US-07) and account deletion (US-11). */
 @Composable
-fun SettingsScreen(store: SettingsStore, onAccountDeleted: () -> Unit, onBack: () -> Unit) {
+fun SettingsScreen(store: SettingsStore, onAccountDeleted: () -> Unit, onBack: () -> Unit, onLockNow: () -> Unit) {
     val state by store.state.collectAsState()
     val scope = rememberCoroutineScope()
     DarkZenBackHandler(onBack = onBack)
     var deletionPassword by remember { mutableStateOf("") }
-    var confirmDelete by remember { mutableStateOf(false) }
+    var showDeleteForm by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) { store.dispatch(SettingsIntent.Load) }
     LaunchedEffect(Unit) {
         store.effects.collect { effect ->
             if (effect is SettingsEffect.AccountDeleted) {
                 deletionPassword = ""
-                confirmDelete = false
+                showDeleteForm = false
                 onAccountDeleted()
             }
         }
@@ -178,48 +172,68 @@ fun SettingsScreen(store: SettingsStore, onAccountDeleted: () -> Unit, onBack: (
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .statusBarsPadding()
             .verticalScroll(rememberScrollState())
-            .safeDrawingPadding()
-            .padding(16.dp),
+            .padding(horizontal = 20.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        DarkZenBackRow(onBack = onBack)
-        Text(
-            text = "Settings",
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-        )
+        // Lock now
+        DarkZenPanel(modifier = Modifier.fillMaxWidth()) {
+            Row(
+                modifier = Modifier.clickable { onLockNow() },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("Lock now", color = DarkZenPalette.TextPrimary, style = DarkZenType.SectionTitle)
+                Spacer(Modifier.weight(1f))
+                androidx.compose.material3.Icon(
+                    painter = painterResource(R.drawable.ic_tab_lock),
+                    contentDescription = null,
+                    tint = DarkZenPalette.Accent,
+                    modifier = Modifier.padding(start = 8.dp),
+                )
+            }
+        }
 
-        SettingsSection {
-            Text(
-                text = "Auto-lock",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-            )
+        DarkZenPanel {
+            Text("Auto-lock", style = DarkZenType.SectionTitle)
             Spacer(Modifier.height(8.dp))
             state.choices.forEach { policy ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    RadioButton(
-                        selected = state.policy == policy,
-                        onClick = { scope.launch { store.dispatch(SettingsIntent.PolicyChanged(policy)) } },
-                        colors = RadioButtonDefaults.colors(
-                            selectedColor = DarkZenPalette.Accent,
-                            unselectedColor = DarkZenPalette.TextSecondary,
-                        ),
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = autoLockLabel(policy),
+                        color = DarkZenPalette.TextPrimary,
+                        style = DarkZenType.Body,
+                        modifier = Modifier
+                            .weight(1f)
+                            .clickable { scope.launch { store.dispatch(SettingsIntent.PolicyChanged(policy)) } },
                     )
-                    Text(autoLockLabel(policy))
+                    if (state.policy == policy) {
+                        androidx.compose.material3.Icon(
+                            painter = painterResource(R.drawable.ic_check),
+                            contentDescription = null,
+                            tint = DarkZenPalette.Accent,
+                            modifier = Modifier.padding(start = 8.dp),
+                        )
+                    }
                 }
             }
         }
 
-        SettingsSection {
-            Text(
-                text = "Biometric unlock",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-            )
+        DarkZenPanel {
+            Text("Biometric unlock", style = DarkZenType.SectionTitle)
             Spacer(Modifier.height(8.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = "Unlock with biometrics",
+                    color = if (state.biometricsAvailable) DarkZenPalette.TextPrimary else DarkZenPalette.TextSecondary,
+                    style = DarkZenType.Body,
+                    modifier = Modifier.weight(1f),
+                )
                 Switch(
                     checked = state.biometricsEnabled,
                     enabled = state.biometricsAvailable,
@@ -235,92 +249,55 @@ fun SettingsScreen(store: SettingsStore, onAccountDeleted: () -> Unit, onBack: (
                         uncheckedBorderColor = DarkZenPalette.TextSecondary,
                     ),
                 )
+            }
+            if (!state.biometricsAvailable) {
                 Text(
-                    text = if (state.biometricsAvailable) {
-                        "Unlock with biometrics"
-                    } else {
-                        "Not available on this device"
-                    },
+                    "Not available on this device",
                     color = DarkZenPalette.TextSecondary,
+                    style = DarkZenType.Caption,
+                    modifier = Modifier.padding(top = 4.dp),
                 )
             }
         }
 
-        SettingsSection {
-            Text(
-                text = "Delete account",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = DarkZenPalette.Danger,
-            )
+        DarkZenPanel {
+            Text("Delete account", style = DarkZenType.SectionTitle)
             Spacer(Modifier.height(8.dp))
             Text(
                 text = "The account and every record are erased. This cannot be undone.",
-                color = DarkZenPalette.Danger,
+                color = DarkZenPalette.TextSecondary,
+                style = DarkZenType.Caption,
             )
-            Spacer(Modifier.height(12.dp))
-            DarkZenDangerButton(onClick = { confirmDelete = true }) { Text("Delete account") }
-            if (state.error != null) {
-                Text("Something went wrong", color = DarkZenPalette.Danger)
-            }
-        }
-    }
-
-    if (confirmDelete) {
-        AlertDialog(
-            onDismissRequest = { confirmDelete = false },
-            containerColor = DarkZenPalette.Background,
-            title = { Text("Delete this account?", color = DarkZenPalette.TextPrimary) },
-            text = {
-                Column {
-                    Text(
-                        "Type your master password to confirm.",
-                        color = DarkZenPalette.TextSecondary,
-                    )
+            if (showDeleteForm) {
+                Spacer(Modifier.height(12.dp))
+                DarkZenTextField(
+                    value = deletionPassword,
+                    onValueChange = { deletionPassword = it },
+                    label = "Master password",
+                    visualTransformation = PasswordVisualTransformation(),
+                )
+                if (state.error != null) {
                     Spacer(Modifier.height(8.dp))
-                    DarkZenTextField(
-                        value = deletionPassword,
-                        onValueChange = { deletionPassword = it },
-                        label = "Master password",
-                        visualTransformation = PasswordVisualTransformation(),
-                    )
+                    Text("Something went wrong", color = DarkZenPalette.Danger)
                 }
-            },
-            confirmButton = {
                 TextButton(
                     onClick = {
                         val password = deletionPassword
-                        confirmDelete = false
                         deletionPassword = ""
+                        showDeleteForm = false
                         scope.launch {
                             store.dispatch(SettingsIntent.DeletionPasswordChanged(password))
                             store.dispatch(SettingsIntent.DeleteAccount)
                         }
                     },
+                    enabled = deletionPassword.isNotEmpty(),
                     colors = ButtonDefaults.textButtonColors(contentColor = DarkZenPalette.Danger),
                 ) { Text("Delete forever") }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = { confirmDelete = false },
-                    colors = ButtonDefaults.textButtonColors(contentColor = DarkZenPalette.TextSecondary),
-                ) { Text("Cancel") }
-            },
-        )
-    }
-}
-
-@Composable
-private fun SettingsSection(content: @Composable ColumnScope.() -> Unit) {
-    Surface(
-        shape = RoundedCornerShape(16.dp),
-        color = DarkZenPalette.Panel,
-        contentColor = DarkZenPalette.TextPrimary,
-        border = BorderStroke(1.dp, DarkZenPalette.Divider),
-        tonalElevation = 0.dp,
-        shadowElevation = 0.dp,
-    ) {
-        Column(modifier = Modifier.padding(20.dp), content = content)
+            } else {
+                Spacer(Modifier.height(12.dp))
+                DarkZenDangerButton(onClick = { showDeleteForm = true }) { Text("Delete account") }
+            }
+        }
     }
 }
 

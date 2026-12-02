@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -26,7 +25,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.kwazzar.lockruna.presentation.auth.LoginIntent
@@ -57,8 +55,7 @@ fun LoginScreen(store: LoginStore, onLoggedIn: () -> Unit, onRegister: () -> Uni
     ) {
         Text(
             text = "Sign in",
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
+            style = DarkZenType.ScreenTitle,
         )
         Spacer(Modifier.height(12.dp))
         DarkZenTextField(
@@ -69,7 +66,7 @@ fun LoginScreen(store: LoginStore, onLoggedIn: () -> Unit, onRegister: () -> Uni
             label = "Email",
             modifier = Modifier.fillMaxWidth(),
         )
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(12.dp))
         DarkZenTextField(
             value = password,
             onValueChange = {
@@ -82,7 +79,7 @@ fun LoginScreen(store: LoginStore, onLoggedIn: () -> Unit, onRegister: () -> Uni
             modifier = Modifier.fillMaxWidth(),
             visualTransformation = PasswordVisualTransformation(),
         )
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(12.dp))
         DarkZenTextField(
             value = state.deviceName,
             onValueChange = {
@@ -91,11 +88,11 @@ fun LoginScreen(store: LoginStore, onLoggedIn: () -> Unit, onRegister: () -> Uni
             label = "Device name",
             modifier = Modifier.fillMaxWidth(),
         )
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(12.dp))
         if (state.error != null) {
             Text("Login failed", color = DarkZenPalette.Danger)
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(12.dp))
         if (state.isSubmitting) {
             CircularProgressIndicator(color = DarkZenPalette.Accent)
         } else {
@@ -103,6 +100,7 @@ fun LoginScreen(store: LoginStore, onLoggedIn: () -> Unit, onRegister: () -> Uni
                 onClick = {
                     scope.launch { store.dispatch(LoginIntent.Submit) }
                 },
+                cornerRadius = 999.dp,
             ) {
                 Text("Sign in")
             }

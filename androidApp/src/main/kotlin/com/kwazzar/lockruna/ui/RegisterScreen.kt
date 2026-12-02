@@ -12,9 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -28,7 +26,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.kwazzar.lockruna.BuildConfig
@@ -112,14 +109,8 @@ fun RegisterScreen(store: RegisterStore, onRegistered: () -> Unit, onBack: () ->
             DarkZenBackRow(onBack = onBack)
             Text(
                 text = "Create account",
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
+                style = DarkZenType.ScreenTitle,
             )
-            if (BuildConfig.DEBUG) {
-                DarkZenSecondaryButton(onClick = quickAccount) {
-                    Text("Dev: quick account")
-                }
-            }
             Spacer(Modifier.height(12.dp))
             DarkZenTextField(
                 value = state.email,
@@ -129,7 +120,7 @@ fun RegisterScreen(store: RegisterStore, onRegistered: () -> Unit, onBack: () ->
                 label = "Email",
                 modifier = Modifier.fillMaxWidth(),
             )
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(12.dp))
             DarkZenTextField(
                 value = password,
                 onValueChange = {
@@ -143,7 +134,7 @@ fun RegisterScreen(store: RegisterStore, onRegistered: () -> Unit, onBack: () ->
                 supportingText = {
                     Text(
                         text = "At least 12 characters",
-                        style = MaterialTheme.typography.bodySmall,
+                        style = DarkZenType.Caption,
                         color = DarkZenPalette.TextSecondary,
                     )
                 },
@@ -153,18 +144,18 @@ fun RegisterScreen(store: RegisterStore, onRegistered: () -> Unit, onBack: () ->
             if (strength != null && password.isNotEmpty()) {
                 Text(
                     text = "Strength: ${strength.level}/4",
-                    style = MaterialTheme.typography.bodySmall,
+                    style = DarkZenType.Caption,
                     color = DarkZenPalette.TextSecondary,
                 )
                 if (strength.warnings.isNotEmpty()) {
                     Text(
                         text = strength.warnings.joinToString(", "),
-                        style = MaterialTheme.typography.bodySmall,
+                        style = DarkZenType.Caption,
                         color = DarkZenPalette.Warning,
                     )
                 }
             }
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(12.dp))
             DarkZenTextField(
                 value = state.deviceName,
                 onValueChange = {
@@ -173,73 +164,86 @@ fun RegisterScreen(store: RegisterStore, onRegistered: () -> Unit, onBack: () ->
                 label = "Device name",
                 modifier = Modifier.fillMaxWidth(),
             )
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(12.dp))
             if (state.error != null) {
                 Text("Registration failed", color = DarkZenPalette.Danger)
             }
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(12.dp))
             if (state.isSubmitting) {
                 CircularProgressIndicator(color = DarkZenPalette.Accent)
             } else {
                 DarkZenPrimaryButton(
                     onClick = { scope.launch { store.dispatch(RegisterIntent.Submit) } },
+                    cornerRadius = 999.dp,
                 ) {
                     Text("Create account")
+                }
+            }
+            if (BuildConfig.DEBUG) {
+                TextButton(onClick = quickAccount) {
+                    Text("Dev: quick account", color = DarkZenPalette.TextSecondary)
                 }
             }
         }
         return
     }
 
-    AlertDialog(
-        onDismissRequest = onBack,
-        containerColor = DarkZenPalette.Background,
-        titleContentColor = DarkZenPalette.TextPrimary,
-        textContentColor = DarkZenPalette.TextSecondary,
-        title = { Text("Your recovery key") },
-        text = {
-            Column(
-                modifier = Modifier
-                    .verticalScroll(rememberScrollState())
-                    .imePadding(),
-            ) {
-                Text("Write these 12 words down. Without them a forgotten password cannot be restored.")
-                Spacer(Modifier.height(12.dp))
-                words.forEachIndexed { index, word ->
-                    DarkZenCard(modifier = Modifier.fillMaxWidth()) {
-                        Text(
-                            text = "${index + 1}. $word",
-                            color = DarkZenPalette.TextPrimary,
-                        )
-                    }
-                }
-                Spacer(Modifier.height(12.dp))
-                DarkZenTextField(
-                    value = confirmation,
-                    onValueChange = { confirmation = it },
-                    label = "Type the 12 words back",
-                    modifier = Modifier.fillMaxWidth(),
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .imePadding()
+            .safeDrawingPadding()
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        DarkZenBackRow(onBack = onBack)
+        Text(
+            text = "Your recovery key",
+            style = DarkZenType.ScreenTitle,
+        )
+        Spacer(Modifier.height(12.dp))
+        DarkZenPanel(modifier = Modifier.fillMaxWidth()) {
+            Text(
+                text = "Write these 12 words down. Without them a forgotten password cannot be restored.",
+                style = DarkZenType.Caption,
+                color = DarkZenPalette.TextSecondary,
+            )
+            Spacer(Modifier.height(12.dp))
+            words.forEachIndexed { index, word ->
+                Text(
+                    text = "${index + 1}. $word",
+                    style = DarkZenType.Body,
+                    color = DarkZenPalette.TextPrimary,
                 )
-                if (state.error != null) {
-                    Text(
-                        text = "The words do not match",
-                        color = DarkZenPalette.Danger,
-                    )
-                }
             }
-        },
-        confirmButton = {
-            TextButton(onClick = {
+        }
+        Spacer(Modifier.height(12.dp))
+        DarkZenTextField(
+            value = confirmation,
+            onValueChange = { confirmation = it },
+            label = "Type the 12 words back",
+            modifier = Modifier.fillMaxWidth(),
+        )
+        if (state.error != null) {
+            Text(
+                text = "The words do not match",
+                color = DarkZenPalette.Danger,
+            )
+        }
+        Spacer(Modifier.height(12.dp))
+        DarkZenPrimaryButton(
+            onClick = {
                 scope.launch {
                     store.dispatch(RegisterIntent.ConfirmationChanged(confirmation))
                     store.dispatch(RegisterIntent.ConfirmRecoveryWords)
                 }
-            }) {
-                Text("I saved them", color = DarkZenPalette.Accent)
-            }
-        },
-        dismissButton = { DarkZenBackRow(onBack = onBack) },
-    )
+            },
+            cornerRadius = 999.dp,
+        ) {
+            Text("I saved them")
+        }
+    }
 }
 
 /** Restoring access with the recovery key and a new master password (US-03). */
@@ -282,8 +286,7 @@ fun RecoveryScreen(store: RecoveryStore, onRecovered: () -> Unit, onBack: () -> 
         DarkZenBackRow(onBack = onBack)
         Text(
             text = "Recover access",
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
+            style = DarkZenType.ScreenTitle,
         )
         Spacer(Modifier.height(12.dp))
         DarkZenTextField(
@@ -294,7 +297,7 @@ fun RecoveryScreen(store: RecoveryStore, onRecovered: () -> Unit, onBack: () -> 
             label = "Email",
             modifier = Modifier.fillMaxWidth(),
         )
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(12.dp))
         DarkZenTextField(
             value = words,
             onValueChange = {
@@ -311,7 +314,7 @@ fun RecoveryScreen(store: RecoveryStore, onRecovered: () -> Unit, onBack: () -> 
             modifier = Modifier.fillMaxWidth(),
             minLines = 3,
         )
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(12.dp))
         DarkZenTextField(
             value = password,
             onValueChange = {
@@ -328,18 +331,18 @@ fun RecoveryScreen(store: RecoveryStore, onRecovered: () -> Unit, onBack: () -> 
         if (recoveryStrength != null && password.isNotEmpty()) {
             Text(
                 text = "Strength: ${recoveryStrength.level}/4",
-                style = MaterialTheme.typography.bodySmall,
+                style = DarkZenType.Caption,
                 color = DarkZenPalette.TextSecondary,
             )
             if (recoveryStrength.warnings.isNotEmpty()) {
                 Text(
                     text = recoveryStrength.warnings.joinToString(", "),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = DarkZenType.Caption,
                     color = DarkZenPalette.Warning,
                 )
             }
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(12.dp))
         DarkZenTextField(
             value = state.deviceName,
             onValueChange = {
@@ -350,16 +353,17 @@ fun RecoveryScreen(store: RecoveryStore, onRecovered: () -> Unit, onBack: () -> 
             label = "Device name",
             modifier = Modifier.fillMaxWidth(),
         )
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(12.dp))
         if (state.error != null) {
             Text("Recovery failed", color = DarkZenPalette.Danger)
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(12.dp))
         if (state.isSubmitting) {
             CircularProgressIndicator(color = DarkZenPalette.Accent)
         } else {
             DarkZenPrimaryButton(
                 onClick = { scope.launch { store.dispatch(RecoveryIntent.Submit) } },
+                cornerRadius = 999.dp,
             ) {
                 Text("Restore access")
             }
