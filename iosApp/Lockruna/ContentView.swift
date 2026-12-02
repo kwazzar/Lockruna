@@ -402,7 +402,7 @@ struct ItemEditView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Edit").font(.title).bold()
+            header
 
             Picker("Type", selection: $typeIndex) {
                 ForEach(types.indices, id: \.self) { index in
@@ -536,6 +536,39 @@ struct ItemEditView: View {
             }
             .padding(20)
         }
+        .task {
+            for await effect in model.itemEditStore.effects {
+                if let filled = effect as? PresentationItemEditEffectClipboardFilled {
+                    applyClipboard(filled)
+                }
+            }
+        }
+    }
+
+    private var header: some View {
+        HStack {
+            Text("Edit").font(.title).bold()
+            Spacer()
+            if type == .login {
+                Button("Paste") {
+                    Task { try? await model.itemEditStore.dispatch(intent: PresentationItemEditIntentPasteFromClipboard()) }
+                }
+                .buttonStyle(.plain)
+                .foregroundColor(DarkZen.accent)
+            }
+        }
+    }
+
+    /// Only blank inputs are filled, so a paste never overwrites typed text.
+    private func applyClipboard(_ filled: PresentationItemEditEffectClipboardFilled) {
+        if isBlank(title), !filled.title.isEmpty { title = filled.title }
+        if isBlank(username), !filled.username.isEmpty { username = filled.username }
+        if secret.isEmpty, !filled.secret.isEmpty { secret = filled.secret }
+        if isBlank(url), !filled.url.isEmpty { url = filled.url }
+    }
+
+    private func isBlank(_ text: String) -> Bool {
+        text.trimmingCharacters(in: .whitespaces).isEmpty
     }
 }
 
@@ -609,6 +642,9 @@ enum PreviewStubs {
 private func saveFailedMessage(_ error: DomainAppError) -> String {
     if error is DomainAppErrorVaultLocked {
         return "The vault is locked. Unlock it and save again."
+    }
+    if error is DomainAppErrorClipboardEmpty {
+        return "Nothing to paste. Copy a login or password first."
     }
     return "Save failed. Check the fields."
 }
