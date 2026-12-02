@@ -134,12 +134,12 @@ struct RegisterView: View {
         }
     }
 
-    private func submit() {
+    private func submit(emailOverride: String? = nil, passwordOverride: String? = nil) {
         task?.cancel()
         task = Task {
             do {
-                try await store.dispatch(intent: PresentationRegisterIntentEmailChanged(value: email))
-                try await store.dispatch(intent: PresentationRegisterIntentPasswordChanged(value: password))
+                try await store.dispatch(intent: PresentationRegisterIntentEmailChanged(value: emailOverride ?? email))
+                try await store.dispatch(intent: PresentationRegisterIntentPasswordChanged(value: passwordOverride ?? password))
                 try await store.dispatch(intent: PresentationRegisterIntentDeviceNameChanged(value: deviceName))
                 try await store.dispatch(intent: PresentationRegisterIntentSubmit())
             } catch {
@@ -165,7 +165,9 @@ struct RegisterView: View {
         email = credentials.email
         password = credentials.password
         autoConfirmKey = true
-        submit()
+        // Pass the credentials explicitly so submit() never depends on when SwiftUI
+        // publishes the @State writes.
+        submit(emailOverride: credentials.email, passwordOverride: credentials.password)
     }
 #endif
 
@@ -306,22 +308,13 @@ struct DevicesView: View {
     private var devices: [DomainDeviceInfo] { previewDevices ?? store.state.value.devices }
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack {
-                Button("Back") { model.screen = "vault" }
-                    .buttonStyle(.plain)
-                    .foregroundColor(DarkZen.textSecondary)
-                Spacer()
-            }
-            .padding(.horizontal, 20)
-            .padding(.top, 12)
-            ScrollView {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Devices")
-                    .font(.headline)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Devices")
+                    .font(.body)
+                    .bold()
                     .foregroundColor(DarkZen.textPrimary)
-                    .padding(.horizontal, 20)
-
+ 
                 if store.state.value.isLoading {
                     VStack(alignment: .center, spacing: 4) {
                         ProgressView()
@@ -385,7 +378,6 @@ struct DevicesView: View {
         } message: {
             Text("Its tokens stop working right away.")
         }
-        }
         .onAppear {
             guard previewDevices == nil else { return }
             Task {
@@ -416,21 +408,32 @@ struct SettingsView: View {
     private var biometricsAvailable: Bool { previewBiometricsAvailable ?? state.biometricsAvailable }
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack {
-                Button("Back") { model.screen = "vault" }
-                    .buttonStyle(.plain)
-                    .foregroundColor(DarkZen.textSecondary)
-                Spacer()
-            }
-            .padding(.horizontal, 20)
-            .padding(.top, 12)
-            ScrollView {
-                VStack(spacing: 20) {
-                    // Auto-lock panel
+        ScrollView {
+            VStack(spacing: 20) {
+                Button {
+                    Task {
+                        try await model.sessionStore.dispatch(intent: PresentationSessionIntentLock())
+                        model.screen = "unlock"
+                    }
+                } label: {
+                    HStack {
+                        Text("Lock now")
+                            .font(.body)
+                            .foregroundColor(DarkZen.textPrimary)
+                        Spacer()
+                        Image(systemName: "lock.fill")
+                            .foregroundColor(DarkZen.accent)
+                    }
+                }
+                .padding(20)
+                .background(DarkZen.panel)
+                .cornerRadius(DarkZen.panelRadius)
+
+                // Auto-lock panel
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Auto-lock")
-                        .font(.headline)
+                        .font(.body)
+                        .bold()
                         .foregroundColor(DarkZen.textPrimary)
                     ForEach(Array(DomainAutoLockPolicy.companion.ALL.enumerated()), id: \.offset) { _, option in
                         Button {
@@ -438,6 +441,8 @@ struct SettingsView: View {
                         } label: {
                             HStack {
                                 Text(label(for: option))
+                                    .font(.subheadline)
+                                    .foregroundColor(DarkZen.textPrimary)
                                 Spacer()
                                 if policy == option {
                                     Image(systemName: "checkmark")
@@ -454,7 +459,8 @@ struct SettingsView: View {
                 // Biometric unlock panel
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Biometric unlock")
-                        .font(.headline)
+                        .font(.body)
+                        .bold()
                         .foregroundColor(DarkZen.textPrimary)
                     Toggle("Unlock with biometrics", isOn: Binding(
                         get: { biometricsEnabled },
@@ -475,7 +481,8 @@ struct SettingsView: View {
                 // Delete account panel
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Delete account")
-                        .font(.headline)
+                        .font(.body)
+                        .bold()
                         .foregroundColor(DarkZen.textPrimary)
                     Text("The account and every record are erased. This cannot be undone.")
                         .font(.caption)
@@ -499,7 +506,6 @@ struct SettingsView: View {
                 .cornerRadius(DarkZen.panelRadius)
             }
             .padding(.horizontal, 20)
-        }
         }
         .onAppear {
             Task { try await store.dispatch(intent: PresentationSettingsIntentLoad()) }

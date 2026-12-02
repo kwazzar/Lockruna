@@ -9,27 +9,53 @@ struct ContentView: View {
     @State private var selectedId: String? = nil
     @State private var revealed: String? = nil
 
+    private var isAuthenticated: Bool {
+        ["vault", "devices", "settings"].contains(model.screen)
+    }
+
     var body: some View {
         ZStack {
             DarkZenBackground()
-            Group {
-                switch model.screen {
-                case "":
-                    ProgressView()
-                case "unlock":
-                    UnlockView(model: model)
-                case "login":
-                    LoginView(model: model)
-                case "register":
-                    RegisterView(model: model)
-                case "recovery":
-                    RecoveryView(model: model)
-                case "devices":
-                    DevicesView(model: model)
-                case "settings":
-                    SettingsView(model: model)
-                default:
+            if isAuthenticated {
+                // All three screens stay mounted like TabView pages; the
+                // liquid-glass bar lives in the bottom safe-area inset.
+                ZStack {
                     VaultContainer(model: model, route: $route, selectedId: $selectedId)
+                        .opacity(model.screen == "vault" ? 1 : 0)
+                        .allowsHitTesting(model.screen == "vault")
+                        .accessibilityHidden(model.screen != "vault")
+                    DevicesView(model: model)
+                        .opacity(model.screen == "devices" ? 1 : 0)
+                        .allowsHitTesting(model.screen == "devices")
+                        .accessibilityHidden(model.screen != "devices")
+                    SettingsView(model: model)
+                        .opacity(model.screen == "settings" ? 1 : 0)
+                        .allowsHitTesting(model.screen == "settings")
+                        .accessibilityHidden(model.screen != "settings")
+                }
+                .tint(DarkZen.accent)
+                .safeAreaInset(edge: .bottom, spacing: 0) {
+                    DarkZenTabBar(screen: Binding(
+                        get: { model.screen },
+                        set: { model.screen = $0 }
+                    ))
+                }
+            } else {
+                Group {
+                    switch model.screen {
+                    case "":
+                        ProgressView()
+                    case "unlock":
+                        UnlockView(model: model)
+                    case "login":
+                        LoginView(model: model)
+                    case "register":
+                        RegisterView(model: model)
+                    case "recovery":
+                        RecoveryView(model: model)
+                    default:
+                        VaultContainer(model: model, route: $route, selectedId: $selectedId)
+                    }
                 }
             }
             if model.showBlur {
@@ -174,7 +200,7 @@ struct VaultContainer: View {
         if route == "list" {
             VaultListView(model: model, route: $route, selectedId: $selectedId)
         } else if route == "detail" {
-            ItemDetailView(model: model, route: $route)
+            ItemDetailView(model: model, route: $route, selectedId: selectedId)
         } else {
             ItemEditView(model: model, route: $route)
         }
@@ -186,6 +212,7 @@ struct VaultListView: View {
     @Binding var route: String
     @Binding var selectedId: String?
     var previewItems: [PresentationItemUi]? = nil
+    @State private var search: String = ""
 
     private var items: [PresentationItemUi] { previewItems ?? model.vaultListStore.state.value.items }
 
@@ -193,6 +220,13 @@ struct VaultListView: View {
         ZStack(alignment: .topLeading) {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Vault").font(.title).bold()
+                    .padding(.horizontal, 14)
+                TextField("Search", text: $search)
+                    .textFieldStyle(DarkZenTextFieldStyle())
+                    .padding(.horizontal, 14)
+                    .onChange(of: search) { _, value in
+                        Task { try? await model.vaultListStore.dispatch(intent: PresentationVaultListIntentSearch(query: value.isEmpty ? nil : value)) }
+                    }
                 ScrollView {
                     LazyVStack(spacing: 12) {
                         ForEach(items, id: \.id) { item in
@@ -207,6 +241,7 @@ struct VaultListView: View {
                                     VStack(alignment: .leading, spacing: 8) {
                                         Text(item.title)
                                             .font(.subheadline)
+                                            .fontWeight(.semibold)
                                             .foregroundColor(DarkZen.textPrimary)
                                         if let username = item.username {
                                             Text(username)
@@ -231,39 +266,14 @@ struct VaultListView: View {
                 }
             }
 
-            VStack(alignment: .trailing, spacing: 16) {
-                HStack {
-                    Button("Lock") {
-                        Task {
-                            try await model.sessionStore.dispatch(intent: PresentationSessionIntentLock())
-                            model.screen = "unlock"
-                        }
-                    }
-                    .buttonStyle(.plain)
-                    .foregroundColor(DarkZen.textSecondary)
-
-                    Button("Sync") { Task { await model.sync() } }
-                    .buttonStyle(.plain)
-                    .foregroundColor(DarkZen.textSecondary)
-
-                    Button("Devices") { model.screen = "devices" }
-                    .buttonStyle(.plain)
-                    .foregroundColor(DarkZen.textSecondary)
-
-                    Button("Settings") { model.screen = "settings" }
-                    .buttonStyle(.plain)
-                    .foregroundColor(DarkZen.textSecondary)
-                }
-
+            VStack {
                 Spacer(minLength: 0)
-
                 Button("New item") { route = "edit" }
                     .buttonStyle(DarkZenPrimaryButtonStyle())
                     .frame(maxWidth: .infinity, minHeight: 50)
+                    .padding(.horizontal, 14)
+                    .padding(.bottom, 14)
             }
-            .padding(.horizontal, 14)
-            .padding(.trailing, 4)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
         }
     }
 }
@@ -272,66 +282,100 @@ struct ItemDetailView: View {
     @ObservedObject var model: AppModel
     @Binding var route: String
     var previewItem: PresentationItemUi? = nil
+    let selectedId: String?
+    @State private var revealed: String? = nil
 
     private var item: PresentationItemUi? { previewItem ?? model.itemDetailStore.state.value.item }
 
-    var body: some View {
-        VStack(spacing: 20) {
-            VStack(alignment: .leading, spacing: 8) {
-                Text(item?.title ?? "")
-                    .font(.title)
-                    .bold()
-                    .foregroundColor(DarkZen.textPrimary)
-                Text(item?.username ?? "")
-                    .font(.subheadline)
-                    .foregroundColor(DarkZen.textSecondary)
-            }
-            .padding(20)
-            .background(DarkZen.panel)
-            .cornerRadius(DarkZen.panelRadius)
+    private func openItem() async {
+        guard previewItem == nil, let id = selectedId else { return }
+        try? await model.itemDetailStore.open(id: id)
+    }
 
-            HStack(spacing: 16) {
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                Button("Back") {
+                    withAnimation { route = "list" }
+                }
+                .buttonStyle(.plain)
+                .foregroundColor(DarkZen.textSecondary)
+                .frame(width: 44, height: 44)
+                .accessibilityLabel("Back")
+
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(item?.title ?? "")
+                        .font(.title)
+                        .bold()
+                        .foregroundColor(DarkZen.textPrimary)
+                    Text(item?.username ?? "")
+                        .font(.body)
+                        .foregroundColor(DarkZen.textSecondary)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(20)
+                .background(DarkZen.panel)
+                .cornerRadius(DarkZen.panelRadius)
+
+                if let secret = revealed {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Secret:")
+                            .font(.caption)
+                            .foregroundColor(DarkZen.textSecondary)
+                        Text(secret)
+                            .font(.body.monospaced())
+                            .foregroundColor(DarkZen.textPrimary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(14)
+                    .background(DarkZen.card)
+                    .cornerRadius(DarkZen.cardRadius)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: DarkZen.cardRadius)
+                            .stroke(DarkZen.divider, lineWidth: 1)
+                    )
+                }
+
                 Button("Reveal") {
                     Task { try await model.itemDetailStore.dispatch(intent: PresentationItemDetailIntentReveal()) }
                 }
                 .buttonStyle(DarkZenPrimaryButtonStyle())
-                .foregroundColor(DarkZen.textPrimary)
+
+                Button("Hide") {
+                    revealed = nil
+                    Task { try await model.itemDetailStore.dispatch(intent: PresentationItemDetailIntentHide()) }
+                }
+                .buttonStyle(DarkZenSecondaryButtonStyle())
 
                 Button("Copy") {
                     Task { try await model.itemDetailStore.dispatch(intent: PresentationItemDetailIntentCopy()) }
                 }
-                .buttonStyle(.bordered)
-                .tint(.clear)
-                .foregroundColor(DarkZen.textSecondary)
+                .buttonStyle(DarkZenPrimaryButtonStyle())
 
                 Button("Edit") {
                     Task { try await model.itemDetailStore.dispatch(intent: PresentationItemDetailIntentEdit()) }
                 }
-                .buttonStyle(.bordered)
-                .tint(.clear)
-                .foregroundColor(DarkZen.textSecondary)
-
-                Button("Hide") {
-                    Task { try await model.itemDetailStore.dispatch(intent: PresentationItemDetailIntentHide()) }
-                }
-                .buttonStyle(.plain)
-                .foregroundColor(DarkZen.textSecondary)
+                .buttonStyle(DarkZenSecondaryButtonStyle())
 
                 Button("Delete") {
                     Task { try await model.itemDetailStore.dispatch(intent: PresentationItemDetailIntentDeleteConfirmed()) }
                 }
-                .buttonStyle(.bordered)
-                .tint(DarkZen.danger)
+                .buttonStyle(DarkZenDangerButtonStyle())
             }
-
-            Button("Back") {
-                withAnimation { route = "list" }
+            .padding(20)
+        }
+        .task { await openItem() }
+        .onDisappear { revealed = nil }
+        .onChange(of: model.itemDetailStore.state.value.secretVisible) { _, visible in
+            if !visible { revealed = nil }
+        }
+        .task {
+            for await effect in model.itemDetailStore.effects {
+                if let revealed = effect as? PresentationItemDetailEffectSecretRevealed {
+                    self.revealed = revealed.value
+                }
             }
-            .buttonStyle(.plain)
-            .foregroundColor(DarkZen.textSecondary)
-            .frame(width: 44, height: 44)
-            .accessibilityLabel("Back")
-        }.padding(20)
+        }
     }
 }
 
@@ -357,7 +401,7 @@ struct ItemEditView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 24) {
+            VStack(alignment: .leading, spacing: 12) {
                 Text("Edit").font(.title).bold()
 
             Picker("Type", selection: $typeIndex) {
@@ -407,7 +451,7 @@ struct ItemEditView: View {
             }
 
             VStack(alignment: .leading, spacing: 8) {
-                Text("Folder").font(.headline)
+                Text("Folder").font(.body).bold()
                 if folders.isEmpty {
                     Text("No folder").font(.caption).foregroundColor(DarkZen.textSecondary)
                 } else {
@@ -548,7 +592,8 @@ enum PreviewStubs {
     previewShell(ItemDetailView(
         model: AppModel(startScreen: "vault"),
         route: .constant("detail"),
-        previewItem: PreviewStubs.vaultItems[0]
+        previewItem: PreviewStubs.vaultItems[0],
+        selectedId: nil
     ))
 }
 
