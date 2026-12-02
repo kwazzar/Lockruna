@@ -1,8 +1,9 @@
-@file:Suppress("FunctionNaming", "LongMethod")
+@file:Suppress("FunctionNaming", "LongMethod", "CyclomaticComplexMethod")
 
 package com.kwazzar.lockruna.ui
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,6 +22,7 @@ import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -67,6 +69,25 @@ fun ItemEditScreen(
             when (effect) {
                 is com.kwazzar.lockruna.presentation.vault.ItemEditEffect.Saved -> onSaved()
                 is com.kwazzar.lockruna.presentation.vault.ItemEditEffect.ValidationError -> {}
+                is com.kwazzar.lockruna.presentation.vault.ItemEditEffect.ClipboardFilled -> {
+                    // Only blank inputs are filled, so a paste never overwrites typed text.
+                    if (title.isBlank() && effect.title.isNotEmpty()) {
+                        title = effect.title
+                        store.dispatch(ItemEditIntent.TitleChanged(effect.title))
+                    }
+                    if (username.isBlank() && effect.username.isNotEmpty()) {
+                        username = effect.username
+                        store.dispatch(ItemEditIntent.UsernameChanged(effect.username))
+                    }
+                    if (secret.isEmpty() && effect.secret.isNotEmpty()) {
+                        secret = effect.secret
+                        store.dispatch(ItemEditIntent.SecretChanged(effect.secret))
+                    }
+                    if (url.isBlank() && effect.url.isNotEmpty()) {
+                        url = effect.url
+                        store.dispatch(ItemEditIntent.UrlChanged(effect.url))
+                    }
+                }
             }
         }
     }
@@ -78,7 +99,18 @@ fun ItemEditScreen(
             .verticalScroll(rememberScrollState())
             .padding(20.dp),
     ) {
-        Text("Edit", style = DarkZenType.ScreenTitle)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("Edit", style = DarkZenType.ScreenTitle)
+            if (state.type == VaultItemType.LOGIN) {
+                TextButton(onClick = { scope.launch { store.dispatch(ItemEditIntent.PasteFromClipboard) } }) {
+                    Text("Paste", color = DarkZenPalette.Accent)
+                }
+            }
+        }
         Spacer(Modifier.height(12.dp))
 
         if (!editing) {
@@ -272,5 +304,7 @@ private fun secretLabel(type: VaultItemType): String = when (type) {
 private fun saveFailedMessage(error: com.kwazzar.lockruna.domain.error.AppError): String = when (error) {
     is com.kwazzar.lockruna.domain.error.AppError.VaultLocked ->
         "The vault is locked. Unlock it and save again."
+    is com.kwazzar.lockruna.domain.error.AppError.ClipboardEmpty ->
+        "Nothing to paste. Copy a login or password first."
     else -> "Save failed. Check the fields."
 }
