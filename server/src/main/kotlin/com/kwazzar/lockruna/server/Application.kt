@@ -43,7 +43,11 @@ fun Application.module(
     rateLimiter: RateLimiter? = null,
     denylist: DeviceDenylist? = null,
 ) {
-    val source = dataSource ?: DatabaseFactory.createDataSource(settings.databaseUrl).also { owned ->
+    val source = dataSource ?: DatabaseFactory.createDataSource(
+        settings.databaseUrl,
+        settings.databaseUser,
+        settings.databasePassword,
+    ).also { owned ->
         monitor.subscribe(ApplicationStopped) { owned.close() }
     }
     val limiter = rateLimiter ?: RedisRateLimiter(settings.redisUrl).also { owned ->

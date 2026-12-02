@@ -12,6 +12,8 @@ fun testSettings(
     host = "127.0.0.1",
     port = 0,
     databaseUrl = databaseUrl,
+    databaseUser = "lockruna",
+    databasePassword = "lockruna_password",
     redisUrl = "redis://localhost:6379",
     mongodbUri = mongodbUri,
     jwtIssuer = "passkeeper-test",

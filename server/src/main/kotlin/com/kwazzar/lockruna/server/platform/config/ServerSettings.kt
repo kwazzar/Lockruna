@@ -8,6 +8,8 @@ data class ServerSettings(
     val host: String,
     val port: Int,
     val databaseUrl: String,
+    val databaseUser: String,
+    val databasePassword: String,
     val redisUrl: String,
     val mongodbUri: String,
     val jwtIssuer: String,
@@ -24,11 +26,15 @@ data class ServerSettings(
         private const val FAKE_SECRET_MIN_BYTES = 32
         private const val DEFAULT_HOST = "0.0.0.0"
         private const val DEFAULT_PORT = 8080
+        private const val DEFAULT_DB_USER = "lockruna"
+        private const val DEFAULT_DB_PASSWORD = "lockruna_password"
 
         fun fromEnv(env: Map<String, String> = System.getenv()): ServerSettings = ServerSettings(
             host = env["HOST"] ?: DEFAULT_HOST,
             port = env["PORT"]?.toIntOrNull() ?: DEFAULT_PORT,
             databaseUrl = env.required("DATABASE_URL"),
+            databaseUser = env["DATABASE_USER"] ?: DEFAULT_DB_USER,
+            databasePassword = env["DATABASE_PASSWORD"] ?: DEFAULT_DB_PASSWORD,
             redisUrl = env.required("REDIS_URL"),
             mongodbUri = env.required("MONGODB_URI"),
             jwtIssuer = env.required("JWT_ISSUER"),
