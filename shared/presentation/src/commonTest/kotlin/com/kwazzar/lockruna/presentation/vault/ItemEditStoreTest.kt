@@ -2,6 +2,7 @@ package com.kwazzar.lockruna.presentation.vault
 
 import com.kwazzar.lockruna.application.vault.CreateItem
 import com.kwazzar.lockruna.application.vault.GetItem
+import com.kwazzar.lockruna.application.vault.ReadClipboardCredentials
 import com.kwazzar.lockruna.application.vault.UpdateItem
 import com.kwazzar.lockruna.domain.core.Result
 import com.kwazzar.lockruna.domain.error.AppError
@@ -14,6 +15,7 @@ import com.kwazzar.lockruna.domain.vault.VaultItem
 import com.kwazzar.lockruna.domain.vault.VaultItemRepository
 import com.kwazzar.lockruna.domain.vault.VaultItemType
 import com.kwazzar.lockruna.presentation.support.FakeClock
+import com.kwazzar.lockruna.presentation.support.RecordingClipboard
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
@@ -36,6 +38,7 @@ class ItemEditStoreTest {
         createItem = CreateItem(repository, FixedIdGenerator(itemId), FakeClock(wallMillis = 1_000)),
         updateItem = UpdateItem(repository, FakeClock(wallMillis = 2_000)),
         getItem = GetItem(repository),
+        readClipboardCredentials = ReadClipboardCredentials(RecordingClipboard()),
     )
 
     @Test
@@ -205,6 +208,7 @@ class ItemEditStoreTest {
             createItem = CreateItem(blockingRepository, FixedIdGenerator(itemId), FakeClock()),
             updateItem = UpdateItem(blockingRepository, FakeClock()),
             getItem = GetItem(blockingRepository),
+            readClipboardCredentials = ReadClipboardCredentials(RecordingClipboard()),
         )
         blockingStore.dispatch(ItemEditIntent.TitleChanged("GitHub"))
         blockingStore.dispatch(ItemEditIntent.SecretChanged("secret-value"))
@@ -219,6 +223,32 @@ class ItemEditStoreTest {
 
         assertEquals(1, blockingRepository.saveCount)
         assertEquals(ItemEditEffect.Saved(itemId.value), effect.await())
+    }
+
+    @Test
+    fun `paste fills empty login fields from the clipboard`() = runTest {
+        val clipboard = RecordingClipboard().apply { text = "alice:s3cret" }
+        val pasteStore = ItemEditStore(
+            createItem = CreateItem(repository, FixedIdGenerator(itemId), FakeClock()),
+            updateItem = UpdateItem(repository, FakeClock()),
+            getItem = GetItem(repository),
+            readClipboardCredentials = ReadClipboardCredentials(clipboard),
+        )
+        val effect = async(start = CoroutineStart.UNDISPATCHED) { pasteStore.effects.first() }
+
+        pasteStore.dispatch(ItemEditIntent.PasteFromClipboard)
+
+        val filled = assertIs<ItemEditEffect.ClipboardFilled>(effect.await())
+        assertEquals("alice", filled.username)
+        assertEquals("s3cret", filled.secret)
+        assertNull(pasteStore.state.value.error)
+    }
+
+    @Test
+    fun `paste with an empty clipboard shows the error`() = runTest {
+        store.dispatch(ItemEditIntent.PasteFromClipboard)
+
+        assertIs<AppError.ClipboardEmpty>(store.state.value.error)
     }
 
     private fun createExistingItem(): VaultItem {
@@ -268,6 +298,7 @@ class ItemEditTypeTest {
         createItem = CreateItem(repository, FixedItemIdGenerator(), FakeClock(wallMillis = 1_000)),
         updateItem = UpdateItem(repository, FakeClock(wallMillis = 2_000)),
         getItem = GetItem(repository),
+        readClipboardCredentials = ReadClipboardCredentials(RecordingClipboard()),
     )
 
     @Test

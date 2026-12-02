@@ -3,6 +3,7 @@ package com.kwazzar.lockruna.presentation.vault
 import com.kwazzar.lockruna.application.vault.CreateItem
 import com.kwazzar.lockruna.application.vault.CreateItemCommand
 import com.kwazzar.lockruna.application.vault.GetItem
+import com.kwazzar.lockruna.application.vault.ReadClipboardCredentials
 import com.kwazzar.lockruna.application.vault.UpdateItem
 import com.kwazzar.lockruna.domain.core.Result
 import com.kwazzar.lockruna.domain.error.AppError
@@ -18,6 +19,7 @@ class ItemEditStore(
     private val createItem: CreateItem,
     private val updateItem: UpdateItem,
     private val getItem: GetItem,
+    private val readClipboardCredentials: ReadClipboardCredentials,
 ) {
     private val _state = MutableStateFlow(ItemEditState())
     private val _effects = MutableSharedFlow<ItemEditEffect>(extraBufferCapacity = 0, replay = 0)
@@ -105,7 +107,27 @@ class ItemEditStore(
             }
             is ItemEditIntent.UrlChanged -> updateState { copy(url = intent.value) }
             is ItemEditIntent.FolderSelected -> updateState { copy(folderId = intent.folderId) }
+            ItemEditIntent.PasteFromClipboard -> paste()
             ItemEditIntent.Save -> save()
+        }
+    }
+
+    /** Hands the parsed clipboard text to the screen, which owns the field values. */
+    private suspend fun paste() {
+        when (val result = readClipboardCredentials()) {
+            is Result.Success -> {
+                updateState { copy(error = null) }
+                val parsed = result.value
+                _effects.emit(
+                    ItemEditEffect.ClipboardFilled(
+                        title = parsed.title,
+                        username = parsed.username,
+                        secret = parsed.secret,
+                        url = parsed.url,
+                    ),
+                )
+            }
+            is Result.Failure -> updateState { copy(error = result.error) }
         }
     }
 
@@ -282,6 +304,8 @@ sealed interface ItemEditIntent {
 
     data class FolderSelected(val folderId: String?) : ItemEditIntent
 
+    data object PasteFromClipboard : ItemEditIntent
+
     data object Save : ItemEditIntent
 }
 
@@ -289,4 +313,8 @@ sealed interface ItemEditEffect {
     data class Saved(val id: String) : ItemEditEffect
 
     data class ValidationError(val error: AppError) : ItemEditEffect
+
+    /** Parsed clipboard fields for the screen to place in its empty inputs. */
+    data class ClipboardFilled(val title: String, val username: String, val secret: String, val url: String) :
+        ItemEditEffect
 }

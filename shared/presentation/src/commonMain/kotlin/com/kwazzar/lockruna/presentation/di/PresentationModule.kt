@@ -11,6 +11,7 @@ import com.kwazzar.lockruna.application.vault.CreateItem
 import com.kwazzar.lockruna.application.vault.DeleteItem
 import com.kwazzar.lockruna.application.vault.GetItem
 import com.kwazzar.lockruna.application.vault.ObserveItems
+import com.kwazzar.lockruna.application.vault.ReadClipboardCredentials
 import com.kwazzar.lockruna.application.vault.RevealSecret
 import com.kwazzar.lockruna.application.vault.UpdateItem
 import com.kwazzar.lockruna.domain.auth.DevicePlatform
@@ -37,7 +38,14 @@ val presentationModule = module {
         )
     }
     factory { ItemDetailStore(GetItem(get()), RevealSecret(get()), CopySecret(get(), get()), DeleteItem(get(), get())) }
-    factory { ItemEditStore(CreateItem(get(), get(), get()), UpdateItem(get(), get()), GetItem(get())) }
+    factory {
+        ItemEditStore(
+            CreateItem(get(), get(), get()),
+            UpdateItem(get(), get()),
+            GetItem(get()),
+            ReadClipboardCredentials(get()),
+        )
+    }
     factory { LoginStore(get(), get()) }
     factory { UnlockStore(get(), get(), get(), get()) }
     factory { SessionStore(get(), get(), get()) }

@@ -2,11 +2,13 @@ package com.kwazzar.lockruna.presentation.vault
 
 import com.kwazzar.lockruna.application.vault.CreateItem
 import com.kwazzar.lockruna.application.vault.GetItem
+import com.kwazzar.lockruna.application.vault.ReadClipboardCredentials
 import com.kwazzar.lockruna.application.vault.UpdateItem
 import com.kwazzar.lockruna.domain.error.AppError
 import com.kwazzar.lockruna.domain.vault.VaultItemType
 import com.kwazzar.lockruna.presentation.support.FakeClock
 import com.kwazzar.lockruna.presentation.support.FixedIdGenerator
+import com.kwazzar.lockruna.presentation.support.RecordingClipboard
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertFalse
@@ -25,6 +27,7 @@ class ItemEditSaveErrorTest {
         createItem = CreateItem(InMemoryVaultItemRepository(), FixedIdGenerator(), FakeClock(wallMillis = 1_000)),
         updateItem = UpdateItem(InMemoryVaultItemRepository(), FakeClock(wallMillis = 2_000)),
         getItem = GetItem(InMemoryVaultItemRepository()),
+        readClipboardCredentials = ReadClipboardCredentials(RecordingClipboard()),
     )
 
     @Test

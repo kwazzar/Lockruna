@@ -9,11 +9,15 @@ import com.kwazzar.lockruna.domain.vault.Clipboard
 
 class RecordingClipboard : Clipboard {
     val values = mutableListOf<String>()
+    var text: String = ""
 
     override suspend fun copySecret(value: String): Result<Unit, AppError> {
         values += value
         return Result.Success(Unit)
     }
+
+    override suspend fun readText(): Result<String, AppError> =
+        if (text.isBlank()) Result.Failure(AppError.ClipboardEmpty) else Result.Success(text)
 }
 
 class FakeClock(var wallMillis: Long = 0, var monotonicMillis: Long = 0) : Clock {
