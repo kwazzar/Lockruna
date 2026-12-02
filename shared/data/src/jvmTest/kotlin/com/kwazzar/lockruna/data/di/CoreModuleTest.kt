@@ -90,4 +90,6 @@ class CoreModuleTest {
 
 class FakeClipboard : Clipboard {
     override suspend fun copySecret(value: String): Result<Unit, AppError> = Result.Success(Unit)
+
+    override suspend fun readText(): Result<String, AppError> = Result.Success("")
 }

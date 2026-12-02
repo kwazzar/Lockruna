@@ -25,9 +25,18 @@ class AndroidClipboard(private val context: Context) : Clipboard {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var clearJob: Job? = null
 
+    private fun manager(): ClipboardManager? = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+
+    override suspend fun readText(): Result<String, AppError> {
+        val manager = manager() ?: return Result.Failure(AppError.ClipboardUnavailable)
+        val clip = manager.primaryClip ?: return Result.Failure(AppError.ClipboardEmpty)
+        if (clip.itemCount == 0) return Result.Failure(AppError.ClipboardEmpty)
+        val text = clip.getItemAt(0).coerceToText(context)?.toString().orEmpty()
+        return if (text.isBlank()) Result.Failure(AppError.ClipboardEmpty) else Result.Success(text)
+    }
+
     override suspend fun copySecret(value: String): Result<Unit, AppError> {
-        val manager = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-            ?: return Result.Failure(AppError.ClipboardUnavailable)
+        val manager = manager() ?: return Result.Failure(AppError.ClipboardUnavailable)
 
         val clip = ClipData.newPlainText(CLIP_LABEL, value)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

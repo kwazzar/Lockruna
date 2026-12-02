@@ -84,10 +84,14 @@ class CopySecretTest {
             values += value
             return Result.Success(Unit)
         }
+
+        override suspend fun readText(): Result<String, AppError> = Result.Success("")
     }
 
     private class FailingClipboard : Clipboard {
         override suspend fun copySecret(value: String): Result<Unit, AppError> =
             Result.Failure(AppError.ClipboardUnavailable)
+
+        override suspend fun readText(): Result<String, AppError> = Result.Failure(AppError.ClipboardUnavailable)
     }
 }

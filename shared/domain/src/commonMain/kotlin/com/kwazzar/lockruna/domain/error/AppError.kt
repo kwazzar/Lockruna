@@ -24,6 +24,9 @@ sealed interface AppError {
 
     data object ClipboardUnavailable : AppError
 
+    /** The clipboard holds no text, or nothing that looks like a login. */
+    data object ClipboardEmpty : AppError
+
     /** A recovery key does not decode: wrong word count, unknown word or bad checksum. */
     data class InvalidRecoveryKey(val reason: String) : AppError
 

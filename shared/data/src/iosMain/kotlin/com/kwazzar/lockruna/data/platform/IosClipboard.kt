@@ -14,6 +14,11 @@ import platform.UIKit.UIPasteboardTypeAutomatic
 
 class IosClipboard : Clipboard {
 
+    override suspend fun readText(): Result<String, AppError> {
+        val text = UIPasteboard.generalPasteboard.string.orEmpty()
+        return if (text.isBlank()) Result.Failure(AppError.ClipboardEmpty) else Result.Success(text)
+    }
+
     override suspend fun copySecret(value: String): Result<Unit, AppError> {
         val pasteboard = UIPasteboard.generalPasteboard
         val expiration = NSDate(
