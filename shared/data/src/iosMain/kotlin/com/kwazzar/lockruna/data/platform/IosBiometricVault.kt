@@ -51,7 +51,7 @@ class IosBiometricVault(private val storage: SecureStorage) :
         val account = VAULT_ACCOUNT.toCFString()
         val data = key.bytes.toCFData()
 
-        val dict = CFDictionaryCreateMutable(null, 0L, null, null)!!
+        val dict = mutableDictionary()
         CFDictionarySetValue(dict, kSecClass, kSecClassGenericPassword)
         CFDictionarySetValue(dict, kSecAttrService, service)
         CFDictionarySetValue(dict, kSecAttrAccount, account)
@@ -60,7 +60,7 @@ class IosBiometricVault(private val storage: SecureStorage) :
         CFDictionarySetValue(dict, kSecAttrSynchronizable, kCFBooleanFalse)
 
         // Replace any existing item first.
-        val deleteQuery = CFDictionaryCreateMutable(null, 0L, null, null)!!
+        val deleteQuery = mutableDictionary()
         CFDictionarySetValue(deleteQuery, kSecClass, kSecClassGenericPassword)
         CFDictionarySetValue(deleteQuery, kSecAttrService, service)
         CFDictionarySetValue(deleteQuery, kSecAttrAccount, account)
@@ -80,7 +80,7 @@ class IosBiometricVault(private val storage: SecureStorage) :
         val service = VAULT_SERVICE.toCFString()
         val account = VAULT_ACCOUNT.toCFString()
 
-        val query = CFDictionaryCreateMutable(null, 0L, null, null)!!
+        val query = mutableDictionary()
         CFDictionarySetValue(query, kSecClass, kSecClassGenericPassword)
         CFDictionarySetValue(query, kSecAttrService, service)
         CFDictionarySetValue(query, kSecAttrAccount, account)
@@ -131,7 +131,7 @@ class IosBiometricVault(private val storage: SecureStorage) :
         val service = VAULT_SERVICE.toCFString()
         val account = VAULT_ACCOUNT.toCFString()
 
-        val query = CFDictionaryCreateMutable(null, 0L, null, null)!!
+        val query = mutableDictionary()
         CFDictionarySetValue(query, kSecClass, kSecClassGenericPassword)
         CFDictionarySetValue(query, kSecAttrService, service)
         CFDictionarySetValue(query, kSecAttrAccount, account)
@@ -143,6 +143,17 @@ class IosBiometricVault(private val storage: SecureStorage) :
         CFRelease(service)
         authContext = null
     }
+
+    /**
+     * Query dictionaries must retain their entries: with null callbacks a released value
+     * (the operation prompt or the auth context) dangles and SecItemCopyMatching segfaults.
+     */
+    private fun mutableDictionary(): CFMutableDictionaryRef = CFDictionaryCreateMutable(
+        null,
+        0,
+        kCFTypeDictionaryKeyCallBacks.ptr,
+        kCFTypeDictionaryValueCallBacks.ptr,
+    )!!
 
     private fun String.toCFString(): CFStringRef = this.encodeToByteArray().usePinned { ptr ->
         CFStringCreateWithCString(null, ptr.addressOf(0), kCFStringEncodingUTF8)!!
