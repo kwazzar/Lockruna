@@ -3,6 +3,26 @@
 package com.kwazzar.lockruna.ui
 
 import android.os.SystemClock
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -11,9 +31,20 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import com.kwazzar.lockruna.R
 import com.kwazzar.lockruna.application.sync.SyncNow
 import com.kwazzar.lockruna.domain.auth.AuthStateStore
 import com.kwazzar.lockruna.domain.core.Result
@@ -143,7 +174,7 @@ fun AppRoot() {
         onNewItem = { route = "edit" },
         onDevices = { screen = AppScreen.DEVICES },
         onSettings = { screen = AppScreen.SETTINGS },
-        onSync = { runSync() },
+        onLockNow = { scope.launch { sessionStore.dispatch(SessionIntent.Lock) } },
         onSaved = {
             route = "list"
             scheduleSync()
@@ -180,7 +211,7 @@ private fun AppScreens(
     onNewItem: () -> Unit,
     onDevices: () -> Unit,
     onSettings: () -> Unit,
-    onSync: () -> Unit,
+    onLockNow: () -> Unit,
     onSaved: () -> Unit,
     onBack: () -> Unit,
 ) {
@@ -194,25 +225,123 @@ private fun AppScreens(
         )
         AppScreen.REGISTER -> RegisterScreen(registerStore, onRegistered, onBackToLogin)
         AppScreen.RECOVERY -> RecoveryScreen(recoveryStore, onRecovered, onBackToLogin)
-        AppScreen.DEVICES -> DevicesScreen(devicesStore, onBackToVault)
-        AppScreen.SETTINGS -> SettingsScreen(settingsStore, onAccountDeleted, onBackToVault)
-        AppScreen.VAULT -> VaultRoutes(
-            route = route,
-            selectedId = selectedId,
-            vaultListStore = vaultListStore,
-            itemDetailStore = itemDetailStore,
-            itemEditStore = itemEditStore,
-            onOpenItem = onOpenItem,
-            onNewItem = onNewItem,
-            onDevices = onDevices,
-            onSettings = onSettings,
-            onSync = onSync,
-            syncMessage = syncMessage,
-            onSaved = onSaved,
-            onBack = onBack,
-        )
+        AppScreen.VAULT, AppScreen.DEVICES, AppScreen.SETTINGS -> {
+            Column(Modifier.fillMaxSize()) {
+                Box(Modifier.weight(1f)) {
+                    when (screen) {
+                        AppScreen.DEVICES -> DevicesScreen(devicesStore, onBackToVault)
+                        AppScreen.SETTINGS -> SettingsScreen(settingsStore, onAccountDeleted, onBackToVault, onLockNow)
+                        else -> VaultRoutes(
+                            route = route,
+                            selectedId = selectedId,
+                            vaultListStore = vaultListStore,
+                            itemDetailStore = itemDetailStore,
+                            itemEditStore = itemEditStore,
+                            onOpenItem = onOpenItem,
+                            onNewItem = onNewItem,
+                            syncMessage = syncMessage,
+                            onSaved = onSaved,
+                            onBack = onBack,
+                        )
+                    }
+                }
+                DarkZenTabBar(current = screen, onSelect = { tab ->
+                    when (tab) {
+                        AppScreen.VAULT -> onBackToVault()
+                        AppScreen.DEVICES -> onDevices()
+                        else -> onSettings()
+                    }
+                })
+            }
+        }
     }
 }
+
+private data class TabSpec(val screen: AppScreen, val label: String, val icon: Int)
+
+private val Tabs = listOf(
+    TabSpec(AppScreen.VAULT, "Vault", R.drawable.ic_tab_lock),
+    TabSpec(AppScreen.DEVICES, "Devices", R.drawable.ic_tab_devices),
+    TabSpec(AppScreen.SETTINGS, "Settings", R.drawable.ic_tab_settings),
+)
+
+/**
+ * iOS 26 tab bar: a floating glass capsule with a lighter capsule behind the
+ * selected item, thin line icons and a small label. No Material indicator.
+ */
+@Composable
+private fun DarkZenTabBar(current: AppScreen, onSelect: (AppScreen) -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .windowInsetsPadding(WindowInsets.navigationBars)
+            .padding(horizontal = 10.dp)
+            .padding(bottom = 6.dp),
+    ) {
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(24.dp),
+            color = TabBarSurface,
+            border = BorderStroke(1.dp, TabBarEdge),
+        ) {
+            Row(
+                modifier = Modifier.padding(4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Tabs.forEach { spec ->
+                    TabCell(spec, selected = spec.screen == current, onSelect = onSelect)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RowScope.TabCell(spec: TabSpec, selected: Boolean, onSelect: (AppScreen) -> Unit) {
+    val color = if (selected) DarkZenPalette.Accent else DarkZenPalette.TextSecondary
+    Box(
+        modifier = Modifier
+            .weight(1f)
+            .then(
+                if (selected) {
+                    Modifier.background(TabBarCapsule, RoundedCornerShape(16.dp))
+                } else {
+                    Modifier
+                },
+            )
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = { onSelect(spec.screen) },
+            )
+            .semantics { role = Role.Tab }
+            .padding(vertical = 5.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            Icon(
+                painter = painterResource(spec.icon),
+                contentDescription = null,
+                tint = color,
+                modifier = Modifier.size(22.dp),
+            )
+            Text(
+                text = spec.label,
+                color = color,
+                fontSize = 10.sp,
+                fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal,
+            )
+        }
+    }
+}
+
+/** Glass the floating capsule is made of, and the highlight behind the selected tab. */
+private val TabBarSurface = Color(0xB31C2029)
+private val TabBarEdge = Color(0x14FFFFFF)
+private val TabBarCapsule = Color(0xCC3A3D47)
 
 /** Sync when the network comes back (US-09, foreground only in this wave). */
 @Composable
@@ -272,9 +401,6 @@ private fun VaultRoutes(
     itemEditStore: ItemEditStore,
     onOpenItem: (String) -> Unit,
     onNewItem: () -> Unit,
-    onDevices: () -> Unit,
-    onSettings: () -> Unit,
-    onSync: () -> Unit,
     syncMessage: String?,
     onSaved: () -> Unit,
     onBack: () -> Unit,
@@ -284,10 +410,6 @@ private fun VaultRoutes(
             store = vaultListStore,
             onOpenItem = onOpenItem,
             onNewItem = onNewItem,
-            onLock = { },
-            onDevices = onDevices,
-            onSettings = onSettings,
-            onSync = onSync,
             syncMessage = syncMessage,
         )
         "detail" -> {

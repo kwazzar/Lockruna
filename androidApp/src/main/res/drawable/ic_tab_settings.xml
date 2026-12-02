@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- gearshape.fill, one polygon: rotated <group>s break the ring on some APIs. -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M9.44,1.71L14.56,1.71L15.94,4.58L19.63,4.64L22.19,9.08L20.39,11.71L22.19,14.92L19.63,19.36L16.45,19.12L14.56,22.29L9.44,22.29L8.06,19.42L4.37,19.36L1.81,14.92L3.61,12.29L1.81,9.08L4.37,4.64L7.55,4.88Z M5.6,12a6.4,6.4 0 1 0 12.8,0a6.4,6.4 0 1 0 -12.8,0Z" />
+</vector>
