@@ -496,6 +496,7 @@ struct SettingsView: View {
                         Button("Delete forever", role: .destructive) { deleteAccount() }
                             .foregroundColor(DarkZen.danger)
                             .disabled(deletionPassword.isEmpty)
+                            .opacity(deletionPassword.isEmpty ? 0.4 : 1)
                     } else {
                         Button("Delete account", role: .destructive) { showDeleteForm = true }
                             .foregroundColor(DarkZen.danger)
