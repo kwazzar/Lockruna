@@ -31,7 +31,7 @@ final class AppModel: ObservableObject {
 
     /// `startScreen` pins the first screen (SwiftUI previews); `nil` keeps the stored-session route.
     init(startScreen: String? = nil) {
-        LockrunaIos.shared.start(baseUrl: "http://localhost:8080")
+        LockrunaIos.shared.start(baseUrl: Self.apiBaseUrl().absoluteString)
         sessionStore = LockrunaIos.shared.sessionStore()
         loginStore = LockrunaIos.shared.loginStore()
         unlockStore = LockrunaIos.shared.unlockStore()
@@ -73,6 +73,24 @@ final class AppModel: ObservableObject {
 
     @MainActor private func sample() {
         vaultUnlocked = sessionStore.state.value.isLocked == false
+    }
+
+    /// The API endpoint comes from the `API_BASE_URL` build setting through Info.plist.
+    /// Debug allows http only for local development; Release requires https.
+    private static func apiBaseUrl() -> URL {
+        let raw = Bundle.main.object(forInfoDictionaryKey: "API_BASE_URL") as? String ?? ""
+        guard !raw.isEmpty, let url = URL(string: raw) else {
+            fatalError("API_BASE_URL is missing or invalid; set the API_BASE_URL build setting (https for Release)")
+        }
+        #if DEBUG
+        let allowed = url.scheme == "https" || ["localhost", "127.0.0.1", "::1"].contains(url.host)
+        #else
+        let allowed = url.scheme == "https"
+        #endif
+        guard allowed else {
+            fatalError("API_BASE_URL must be https outside local development")
+        }
+        return url
     }
 
     deinit {

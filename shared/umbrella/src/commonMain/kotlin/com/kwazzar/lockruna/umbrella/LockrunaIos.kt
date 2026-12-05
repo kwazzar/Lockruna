@@ -36,7 +36,7 @@ object LockrunaIos {
     private var syncNowRef: SyncNow? = null
     private var hasStoredSessionRef: HasStoredSession? = null
 
-    fun start(baseUrl: String = "http://localhost:8080") {
+    fun start(baseUrl: String) {
         if (started) return
         val http = platformHttpClient()
         val koin = startKoin {

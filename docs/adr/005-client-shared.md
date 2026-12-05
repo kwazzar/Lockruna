@@ -99,6 +99,8 @@ SQLCipher відкинуто з двох причин:
 
 Crash-звіти: Sentry з opt-in (користувач вмикає явно), без PII, без секретів і шифротексту; прив'язка до випадкового install id, не до акаунта.
 
+Адреса API не захардкоджена: Android бере `BuildConfig.BASE_URL` (release — лише зі змінної середовища `LOCKRUNA_API_BASE_URL` і лише `https`), iOS — build setting `API_BASE_URL` через Info.plist (Debug дозволяє `http` лише для localhost; Release вимагає `https`, інакше застосунок падає на старті).
+
 ### 10. Тестування
 
 Domain і application у `commonTest` з фейками (`InMemory<X>Repository`). Еталонні вектори Argon2id, AES-GCM, HKDF, нормалізації пароля, кодування BIP39 для recovery key і zxcvbn для оцінки стійкості. BIP39-кодування recovery key винесено за межі етапу крипто-ядра: вектори Argon2id, AES-GCM, HKDF і NFKC уже спільні для JVM та iOS. Тест sync-рушія проти фейкового сервера (конфлікти, rollback, повтор з тим самим `Idempotency-Key`), пізніше проти реального. Konsist для перевірки залежностей.

@@ -22,6 +22,11 @@ class LockrunaApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        if (!BuildConfig.DEBUG) {
+            require(BuildConfig.BASE_URL.startsWith("https://")) {
+                "BASE_URL must be https in release builds; set LOCKRUNA_API_BASE_URL at build time"
+            }
+        }
         val http = platformHttpClient()
         startKoin {
             androidContext(this@LockrunaApplication)

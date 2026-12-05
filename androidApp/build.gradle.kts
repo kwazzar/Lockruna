@@ -16,6 +16,15 @@ android {
         buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:8080\"")
     }
 
+    buildTypes {
+        release {
+            // The endpoint comes from the environment; the app refuses to start
+            // unless it is https (cleartext is blocked in release anyway).
+            val releaseBaseUrl = System.getenv("LOCKRUNA_API_BASE_URL") ?: ""
+            buildConfigField("String", "BASE_URL", "\"$releaseBaseUrl\"")
+        }
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true
