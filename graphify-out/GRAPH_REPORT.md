@@ -1,16 +1,16 @@
-# Graph Report - Lockruna  (2026-12-03)
+# Graph Report - Lockruna  (2026-12-05)
 
 ## Corpus Check
-- 364 files · ~125,821 words
+- 364 files · ~126,016 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 3046 nodes · 5389 edges · 234 communities (165 shown, 69 thin omitted)
+- 3048 nodes · 5392 edges · 233 communities (163 shown, 70 thin omitted)
 - Extraction: 85% EXTRACTED · 15% INFERRED · 0% AMBIGUOUS · INFERRED: 791 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7a6737de`
+- Built from commit: `1209a618`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -230,7 +230,6 @@
 - DeleteAccount
 - make-app-icon.swift
 - .aSavedSessionMeansAStoredSession
-- KdfParamsDtoTest
 
 ## God Nodes (most connected - your core abstractions)
 1. `AppError` - 149 edges
@@ -240,30 +239,30 @@
 5. `AuthenticatedUser` - 55 edges
 6. `VaultItem` - 44 edges
 7. `InMemoryDeviceDenylist` - 41 edges
-8. `AppModel` - 37 edges
+8. `AppModel` - 38 edges
 9. `ItemId` - 33 edges
 10. `AuthTokens` - 31 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `AppRoot()` --calls--> `startScreen()`  [INFERRED]
+  androidApp/src/main/kotlin/com/kwazzar/lockruna/ui/AppRoot.kt → shared/presentation/src/commonMain/kotlin/com/kwazzar/lockruna/presentation/app/AppScreen.kt
 - `identityRoutes()` --calls--> `PreloginResponse`  [INFERRED]
   server/src/main/kotlin/com/kwazzar/lockruna/server/identity/api/IdentityRoutes.kt → api-contract/src/commonMain/kotlin/com/kwazzar/lockruna/contract/AuthDtos.kt
 - `identityRoutes()` --calls--> `TokenPairDto`  [INFERRED]
   server/src/main/kotlin/com/kwazzar/lockruna/server/identity/api/IdentityRoutes.kt → api-contract/src/commonMain/kotlin/com/kwazzar/lockruna/contract/AuthDtos.kt
-- `AppRoot()` --calls--> `startScreen()`  [INFERRED]
-  androidApp/src/main/kotlin/com/kwazzar/lockruna/ui/AppRoot.kt → shared/presentation/src/commonMain/kotlin/com/kwazzar/lockruna/presentation/app/AppScreen.kt
-- `toDto()` --calls--> `DeviceInfoDto`  [INFERRED]
-  shared/data/src/commonMain/kotlin/com/kwazzar/lockruna/data/auth/KtorAuthApi.kt → api-contract/src/commonMain/kotlin/com/kwazzar/lockruna/contract/AuthDtos.kt
-- `toResponse()` --calls--> `AuthResponseDto`  [INFERRED]
-  server/src/main/kotlin/com/kwazzar/lockruna/server/identity/api/IdentityRoutes.kt → api-contract/src/commonMain/kotlin/com/kwazzar/lockruna/contract/AuthDtos.kt
+- `toDto()` --calls--> `EncryptedItemDto`  [INFERRED]
+  server/src/main/kotlin/com/kwazzar/lockruna/server/sync/api/SyncRoutes.kt → api-contract/src/commonMain/kotlin/com/kwazzar/lockruna/contract/SyncDtos.kt
+- `toDto()` --calls--> `ChangeDto`  [INFERRED]
+  shared/data/src/commonMain/kotlin/com/kwazzar/lockruna/data/sync/SyncMapper.kt → api-contract/src/commonMain/kotlin/com/kwazzar/lockruna/contract/SyncDtos.kt
 
 ## Import Cycles
 - None detected.
 
-## Communities (234 total, 69 thin omitted)
+## Communities (233 total, 70 thin omitted)
 
 ### Community 0 - "AppError"
 Cohesion: 0.17
-Nodes (3): DeviceRecord, DeviceRepository, ExposedDeviceRepository
+Nodes (7): CompleteRecovery, CompleteRecovery, ByteArray, RecoverCommand, RotatedKeys, CompleteRecoveryTest, canonicalEmail()
 
 ### Community 1 - "Рішення"
 Cohesion: 0.09
@@ -302,19 +301,19 @@ Cohesion: 0.20
 Nodes (9): Adding an aggregate — Lockruna, Common mistakes, Step 0 — Plan before code, Step 1 — Domain (`shared/domain`), Step 2 — Port (`shared/domain`), Step 3 — Data (`shared/data`), Step 4 — Application (`shared/application`), Step 5 — Presentation and DI (+1 more)
 
 ### Community 11 - "ContentView.swift"
-Cohesion: 0.07
-Nodes (21): Date, AppModel, Bool, Error, Never, PresentationDevicesStore, PresentationRecoveryStore, PresentationRegisterStore (+13 more)
+Cohesion: 0.10
+Nodes (18): Date, AppModel, Bool, Error, Never, PresentationDevicesStore, PresentationRecoveryStore, PresentationRegisterStore (+10 more)
 
 ### Community 12 - "ItemTypeDto"
 Cohesion: 0.33
 Nodes (5): ItemTypeDto, CARD, FOLDER, LOGIN, NOTE
 
 ### Community 13 - "KdfParamsDtoTest"
-Cohesion: 0.15
-Nodes (12): Any, App, BackgroundTasks, DomainDeviceInfo, describe(), DevicesView, PresentationDevicesStore, LockrunaApp (+4 more)
+Cohesion: 0.14
+Nodes (13): Any, App, BackgroundTasks, DomainDeviceInfo, describe(), DevicesView, PresentationDevicesStore, LockrunaApp (+5 more)
 
 ### Community 15 - "DatabaseDriverFactory"
-Cohesion: 0.18
+Cohesion: 0.22
 Nodes (4): SecureAuthStateStore, FakeClock, ByteArray, SecureAuthStateStoreTest
 
 ### Community 16 - "ADR-001: KMP-ядро + нативний UI"
@@ -342,24 +341,24 @@ Cohesion: 0.23
 Nodes (3): Cipher, AndroidBiometricVault, SecretKey
 
 ### Community 23 - "DatabaseDriverFactory"
-Cohesion: 0.17
-Nodes (11): handleException(), ByteArray, HttpClient, T, KtorAuthApi, toDomain(), toDto(), toFailure() (+3 more)
+Cohesion: 0.13
+Nodes (14): LoginRequest, PreloginRequest, RefreshRequest, RegisterRequest, handleException(), ByteArray, HttpClient, T (+6 more)
 
 ### Community 27 - "ServerConfig.kt"
 Cohesion: 0.06
 Nodes (31): 10. Поведінка, яка не змінюється, 11. Доступність і платформні деталі, 12. Межі реалізації, 13. Перевірка та критерії приймання, 14. Рішення, залишені виконавцю, 15. Референси, 1. Намір і контекст, 2. Рішення, які вже прийнято (+23 more)
 
 ### Community 29 - "Application.kt"
-Cohesion: 0.19
-Nodes (9): InMemoryDeviceDenylist, HttpResponse, SyncClient, change(), ByteArray, record(), registerUser(), registerUserId() (+1 more)
+Cohesion: 0.17
+Nodes (12): InMemoryDeviceDenylist, Counter, InMemoryRateLimiter, SyncClient, change(), ByteArray, JsonObject, record() (+4 more)
 
 ### Community 30 - "ItemUi.kt"
-Cohesion: 0.16
-Nodes (5): ByteArray, TokenFlowTest, Counter, InMemoryRateLimiter, Timestamp
+Cohesion: 0.21
+Nodes (3): ByteArray, TokenFlowTest, Timestamp
 
 ### Community 43 - "KdfParams"
-Cohesion: 0.07
-Nodes (18): LockrunaApplication, Application, io, LockVault, DeleteItem, createAuthApi(), authModule(), HttpClient (+10 more)
+Cohesion: 0.11
+Nodes (11): LockrunaApplication, Application, io, createAuthApi(), authModule(), HttpClient, Module, HttpClient (+3 more)
 
 ### Community 44 - "PasswordNormalizer"
 Cohesion: 0.14
@@ -386,43 +385,43 @@ Cohesion: 0.06
 Nodes (12): Algorithm, DecodedJWT, JWTVerifier, ByteArray, RefreshTokenRecord, RefreshTokenRepository, AccessTokenClaims, TokenService (+4 more)
 
 ### Community 58 - "ExposedRefreshTokenRepository"
-Cohesion: 0.13
-Nodes (12): SyncWorker, Conflict, CoroutineWorker, KoinComponent, Batch, ConflictOutcome, Continue, Failed (+4 more)
+Cohesion: 0.15
+Nodes (10): SyncWorker, CoroutineWorker, KoinComponent, Batch, Continue, Failed, Finished, com (+2 more)
 
 ### Community 59 - "JwtTokenService"
-Cohesion: 0.31
+Cohesion: 0.27
 Nodes (3): CredentialsCommand, Login, LoginTest
 
 ### Community 60 - "ServerSettings.kt"
-Cohesion: 0.27
-Nodes (5): HikariConfig, DatabaseFactory, Database, DataSource, HikariDataSource
+Cohesion: 0.17
+Nodes (12): HikariConfig, fromEnv(), ByteArray, required(), ServerSettings, toFakeSecret(), toJwtKey(), toPepper() (+4 more)
 
 ### Community 61 - "Result"
-Cohesion: 0.12
-Nodes (8): HttpClient, platformHttpClient(), platformIdGenerator(), HttpClient, platformHttpClient(), platformIdGenerator(), IdGenerator, FixedItemIdGenerator
+Cohesion: 0.13
+Nodes (6): HttpClient, platformHttpClient(), platformIdGenerator(), TestIdGenerator, IdGenerator, FixedIdGenerator
 
 ### Community 62 - "FakeCryptoService"
-Cohesion: 0.07
-Nodes (16): DomainKdfParams, FakeAuthApi, createAuthApi(), HttpClient, createAuthApi(), HttpClient, createAuthApi(), HttpClient (+8 more)
+Cohesion: 0.12
+Nodes (9): DomainKdfParams, createAuthApi(), HttpClient, createAuthApi(), HttpClient, createAuthApi(), HttpClient, AuthApi (+1 more)
 
 ### Community 63 - "InMemoryVaultItemRepository"
 Cohesion: 0.13
-Nodes (6): SupportFakesTest, FakeBiometricGate, FakeIdGenerator, FakePasswordNormalizer, InMemoryVaultItemRepository, VaultItemRepository
+Nodes (4): SupportFakesTest, FakeClock, FakeIdGenerator, Clock
 
 ### Community 65 - "PostgresTest"
 Cohesion: 0.15
 Nodes (7): PostgreSQLContainer, ExposedTransactionRunner, T, TransactionRunner, Database, HikariDataSource, PostgresTest
 
 ### Community 66 - "VaultItem"
-Cohesion: 0.16
-Nodes (8): DeviceInfoDto, DataSource, main(), module(), IdentityApiTest, ByteArray, HttpResponse, JsonObject
+Cohesion: 0.17
+Nodes (7): DataSource, main(), module(), IdentityApiTest, ByteArray, HttpResponse, JsonObject
 
 ### Community 67 - "create"
 Cohesion: 0.18
 Nodes (12): daysFromCivil(), daysInMonth(), fromBase64(), invalidInstant(), isLeapYear(), ByteArray, parseInstantMillis(), toBase64() (+4 more)
 
 ### Community 68 - "SqlDelightVaultItemRepository"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (14): DomainAutoLockPolicy, RecoveryView, RegisterView, SettingsView, Bool, Error, Never, PresentationRecoveryStore (+6 more)
 
 ### Community 69 - "Клієнтське ядро vault (Client Vault Core) — Implementation Plan"
@@ -434,8 +433,8 @@ Cohesion: 0.17
 Nodes (11): Global Constraints, Task 1: Каркас сервера: шари, Ktor, Koin, конфіг, помилки, Task 2: Схема БД, Exposed-таблиці та репозиторії, Task 3: Identity API — prelogin, register, login, Task 4: Токени, refresh-ротація та керування пристроями, Task 5: Sync API — курсор, push, ідемпотентність, конфлікти, Власність файлів (паралельна робота), Не в обсязі цього плану (+3 more)
 
 ### Community 71 - "StoredResponse"
-Cohesion: 0.35
-Nodes (3): CopySecret, CopySecretTest, FailingClipboard
+Cohesion: 0.21
+Nodes (4): CopySecret, CopySecretTest, FailingClipboard, RecordingClipboard
 
 ### Community 72 - "RedisDeviceDenylist"
 Cohesion: 0.22
@@ -447,7 +446,7 @@ Nodes (5): KeyDerivation, ByteArray, com, CryptoService, ByteArray
 
 ### Community 75 - "RateLimitDecision"
 Cohesion: 0.07
-Nodes (5): FakeSyncStore, LocalRecord, Outbox, SyncStore, PendingChange
+Nodes (4): FakeSyncStore, LocalRecord, Outbox, SyncStore
 
 ### Community 79 - "Tables.kt"
 Cohesion: 0.43
@@ -462,16 +461,12 @@ Cohesion: 0.24
 Nodes (3): ByteArray, PlatformCrypto, GcmCiphertext
 
 ### Community 85 - "VaultItemContent"
-Cohesion: 0.20
-Nodes (9): ClipboardCredentials, hostOf(), Labelled, parseClipboardCredentials(), readLabelled(), readPlain(), titleOf(), withScheme() (+1 more)
+Cohesion: 0.19
+Nodes (10): ClipboardCredentials, hostOf(), Labelled, parseClipboardCredentials(), ReadClipboardCredentials, readLabelled(), readPlain(), titleOf() (+2 more)
 
 ### Community 86 - "ItemId.kt"
-Cohesion: 0.11
-Nodes (14): UnlockScreen(), BiometricsEnabled, EmailChanged, EnableBiometrics, ErrorDismissed, Flow, PasswordChanged, SubmitBiometrics (+6 more)
-
-### Community 87 - "installSafeCallLogging"
-Cohesion: 0.17
-Nodes (4): SecureBiometricPolicyStore, InMemorySecureStorage, ByteArray, SecureBiometricPolicyStoreTest
+Cohesion: 0.12
+Nodes (13): BiometricsEnabled, EmailChanged, EnableBiometrics, ErrorDismissed, Flow, PasswordChanged, SubmitBiometrics, SubmitPassword (+5 more)
 
 ### Community 91 - ".invoke"
 Cohesion: 0.20
@@ -482,23 +477,23 @@ Cohesion: 0.14
 Nodes (11): DeviceNameChanged, EmailChanged, ErrorDismissed, Flow, LoggedIn, LoginEffect, LoginIntent, LoginState (+3 more)
 
 ### Community 95 - ".invoke"
-Cohesion: 0.14
-Nodes (7): EmailAlreadyRegisteredException, RuntimeException, ByteArray, UserRecord, UserRepository, ExposedUserRepository, ByteArray
+Cohesion: 0.05
+Nodes (13): ListDevices, DeviceRecord, DeviceRepository, EmailAlreadyRegisteredException, RuntimeException, ByteArray, UserRecord, UserRepository (+5 more)
 
 ### Community 96 - "VaultKey"
-Cohesion: 0.18
-Nodes (5): KeychainSecureStorage, ByteArray, CFDataRef, CFStringRef, KeychainSecureStorageTest
+Cohesion: 0.09
+Nodes (10): KeystoreSecureStorage, ByteArray, SecretKey, ByteArray, SecureStorage, KeychainSecureStorage, ByteArray, CFDataRef (+2 more)
 
 ### Community 97 - ".unlock"
-Cohesion: 0.16
-Nodes (4): EnableBiometrics, UnlockWithBiometrics, EnableBiometricsTest, UnlockWithBiometricsTest
+Cohesion: 0.17
+Nodes (3): UnlockWithBiometrics, EnableBiometricsTest, UnlockWithBiometricsTest
 
 ### Community 98 - ".respond"
-Cohesion: 0.12
-Nodes (7): MockEngine, HttpResponse, T, KtorSyncApi, KtorSyncApiTest, KtorAuthApiHttpTest, KtorRecoveryApiHttpTest
+Cohesion: 0.10
+Nodes (12): PushRequestDto, MockEngine, HttpResponse, T, KtorSyncApi, KtorSyncApiTest, KtorAuthApiHttpTest, KtorRecoveryApiHttpTest (+4 more)
 
 ### Community 99 - ".register"
-Cohesion: 0.19
+Cohesion: 0.18
 Nodes (4): ByteArray, HttpResponse, JsonObject, RecoveryAccountApiTest
 
 ### Community 100 - "SyncNowTest"
@@ -510,44 +505,40 @@ Cohesion: 0.09
 Nodes (19): CardCvvChanged, CardExpiryChanged, CardNumberChanged, ClipboardFilled, FolderSelected, ItemEditEffect, ItemEditIntent, ItemEditState (+11 more)
 
 ### Community 102 - "toDomain"
-Cohesion: 0.16
-Nodes (14): ButtonStyle, CGFloat, DarkZen, DarkZenAuthShell, DarkZenDangerButtonStyle, DarkZenPrimaryButtonStyle, DarkZenSecondaryButtonStyle, DarkZenTabBar (+6 more)
+Cohesion: 0.13
+Nodes (15): ButtonStyle, CGFloat, Configuration, DarkZen, DarkZenAuthShell, DarkZenDangerButtonStyle, DarkZenPrimaryButtonStyle, DarkZenSecondaryButtonStyle (+7 more)
 
 ### Community 103 - "AuthTokens"
-Cohesion: 0.32
-Nodes (11): accountRoutes(), clientIp(), fromBase64(), identityRoutes(), ByteArray, T, receiveJson(), requirePlatform() (+3 more)
+Cohesion: 0.15
+Nodes (17): AuthResponseDto, DeleteAccountRequest, PreloginResponse, RecoveryStartResponseDto, TokenPairDto, AuthDtosTest, accountRoutes(), clientIp() (+9 more)
 
 ### Community 104 - "PendingChange"
 Cohesion: 0.11
-Nodes (13): LoginRequest, RefreshRequest, RegisterRequest, DeviceApiTest, bearer(), IdentityClient, json(), ByteArray (+5 more)
+Nodes (13): DeviceInfoDto, RecoveryCompleteRequest, KdfParamsDto, KdfParamsDtoTest, DeviceApiTest, bearer(), IdentityClient, json() (+5 more)
 
 ### Community 105 - ".invoke"
-Cohesion: 0.06
-Nodes (27): Flow, VaultItemRepository, LockedAwareInMemoryRepository, ByteArray, Flow, T, VaultItemRepository, SqlDelightVaultItemRepository (+19 more)
+Cohesion: 0.07
+Nodes (25): InMemoryVaultItemRepository, VaultItemRepository, ByteArray, Flow, T, VaultItemRepository, SqlDelightVaultItemRepository, VaultItemContent (+17 more)
 
 ### Community 106 - ".weakPasswordReturnsWeakMasterPassword"
-Cohesion: 0.18
-Nodes (5): ByteArray, Register, RegisterCommand, RegisterOutcome, RegisterTest
+Cohesion: 0.16
+Nodes (6): ByteArray, Register, RegisterCommand, RegisterOutcome, RegisterTest, FakePasswordNormalizer
 
 ### Community 107 - "KdfParams"
-Cohesion: 0.04
-Nodes (43): ClipboardManager, CreateItem, T, RevealSecret, Fields, T, UpdateItem, FakeSyncApi (+35 more)
+Cohesion: 0.05
+Nodes (30): DisableBiometrics, EnableBiometrics, Logout, UnlockWithPassword, FakeAuthApi, PreLoginData, AppError, BiometricsUnavailable (+22 more)
 
 ### Community 108 - "Review Focus"
 Cohesion: 0.15
 Nodes (12): Global Constraints, Review Focus, Task 0: Оновлення docs (ADR-003, погроза), Task 1: Domain-типи auth і порти, Task 2: Login, Logout, Unlock (use cases), Task 3: Register, Task 4: Біометрия: EnableBiometrics, UnlockWithBiometrics, Task 5: KtorAuthApi і SessionAccessTokenProvider (+4 more)
 
-### Community 109 - "FakeBiometricPolicyStore"
-Cohesion: 0.17
-Nodes (3): FakeBiometricPolicyStore, FakePasswordNormalizer, FixedIdGenerator
-
 ### Community 111 - "serverModule"
 Cohesion: 0.10
-Nodes (12): ListDevices, LogoutSession, PreloginResult, PreloginUser, RecoveryStartResult, StartRecovery, DataSource, Module (+4 more)
+Nodes (12): LogoutSession, PreloginResult, PreloginUser, RevokeDevice, RecoveryStartResult, StartRecovery, DataSource, Module (+4 more)
 
 ### Community 112 - "SyncRoutes.kt"
-Cohesion: 0.20
-Nodes (17): RevokeDevice, RuntimeException, Problem, ProblemException, unauthorized(), receiveTextLimited(), asUuid(), bodyHash() (+9 more)
+Cohesion: 0.25
+Nodes (16): RuntimeException, Problem, ProblemException, unauthorized(), receiveTextLimited(), asUuid(), bodyHash(), fromBase64() (+8 more)
 
 ### Community 113 - "PushChanges"
 Cohesion: 0.15
@@ -558,16 +549,16 @@ Cohesion: 0.18
 Nodes (10): Global Constraints, Review Focus, Task 1: Domain-типи sync і порти, Task 2: SQLDelight-запити + SqlDelightSyncStore, Task 3: KtorSyncApi, Task 4: SyncNow — use case sync-алгоритму, Task 5: Koin-модуль + архітектурний тест + повна верифікація, Не в обсязі цієї хвилі (+2 more)
 
 ### Community 116 - "identityRoutes"
-Cohesion: 0.11
-Nodes (9): Argon2VectorsTest, Argon2DispatchTest, ByteArray, isAcceptable(), KdfParams, KdfParamsTest, FakeRecoveryApiForStore, ByteArray (+1 more)
+Cohesion: 0.18
+Nodes (5): Argon2VectorsTest, Argon2DispatchTest, isAcceptable(), KdfParams, KdfParamsTest
 
 ### Community 117 - "PasswordNormalizer"
 Cohesion: 0.29
 Nodes (3): BiometricGate, FakeBiometricGate, CompletableDeferred
 
 ### Community 118 - ".login"
-Cohesion: 0.06
-Nodes (19): Logout, FakeAuthStateStore, AuthSessionCodec, from(), KdfParamsRecord, ByteArray, SessionRecord, InMemoryAuthStateStore (+11 more)
+Cohesion: 0.13
+Nodes (5): FakeAuthStateStore, InMemoryAuthStateStore, AuthStateStore, AuthenticatedUser, FakeAuthStateStore
 
 ### Community 120 - ".spendAndRotate"
 Cohesion: 0.39
@@ -577,32 +568,28 @@ Nodes (6): Issued, RefreshSession, Rejected, Reused, Rotation, TokenPair
 Cohesion: 0.18
 Nodes (3): contentEqualsOrNull(), ByteArray, RemoteItem
 
-### Community 122 - "AuthDtos.kt"
-Cohesion: 0.16
-Nodes (4): BlockingVaultItemRepository, ItemEditStoreTest, Flow, VaultItemRepository
-
 ### Community 123 - "SyncDtos.kt"
 Cohesion: 0.32
 Nodes (5): AppliedChange, Conflict, ByteArray, PushChanges, PushOutcome
 
 ### Community 124 - ".invoke"
 Cohesion: 0.21
-Nodes (6): RegisterCommand, AuthSession, LoginCommand, LoginUser, RegisterCommand, RegisterUser
+Nodes (6): RegisterCommand, AuthSession, CompleteRecovery, CompleteRecoveryCommand, RegisterCommand, RegisterUser
 
 ### Community 125 - "installStatusPages"
 Cohesion: 0.29
 Nodes (3): installStatusPages(), respondProblem(), StatusPagesTest
 
 ### Community 126 - ".logoutClearsSessionAndLocks"
-Cohesion: 0.14
-Nodes (8): Flow, ObserveVaultState, Locked, State, Unlocked, VaultSession, VaultSessionTest, StateFlow
+Cohesion: 0.19
+Nodes (6): Locked, State, Unlocked, VaultSession, VaultSessionTest, StateFlow
 
 ### Community 129 - ".get"
 Cohesion: 0.43
 Nodes (7): ItemEditScreen(), com, saveFailedMessage(), secretLabel(), titleLabel(), typeLabel(), usernameLabel()
 
 ### Community 130 - ".resolveDevice"
-Cohesion: 0.08
+Cohesion: 0.07
 Nodes (16): ConfirmationChanged, ConfirmRecoveryWords, DeviceNameChanged, EmailChanged, ErrorDismissed, Flow, PasswordChanged, PasswordConfirmationChanged (+8 more)
 
 ### Community 132 - "PreloginUser"
@@ -610,8 +597,8 @@ Cohesion: 0.18
 Nodes (10): Global Constraints, Review Focus, Task 0: Платформа пристрою в `CredentialsCommand`, Task 1: LoginStore, Task 2: UnlockStore, Task 3: SessionStore, Task 4: AppGate — стартовий екран, Task 5: Koin + Konsist + повна верифікація (+2 more)
 
 ### Community 133 - "DevicePlatform"
-Cohesion: 0.13
-Nodes (15): Configuration, previewShell(), Content, DarkZenBackground, PrivacyOverlay, PrivacyShield, PrivacyShieldModifier, ScreenshotWarningBanner (+7 more)
+Cohesion: 0.16
+Nodes (13): previewShell(), Content, DarkZenBackground, PrivacyOverlay, PrivacyShield, PrivacyShieldModifier, ScreenshotWarningBanner, Bool (+5 more)
 
 ### Community 134 - "createAuthApi"
 Cohesion: 0.17
@@ -626,8 +613,8 @@ Cohesion: 0.14
 Nodes (13): 1. Генератор — у Swift для iOS, у Kotlin для Android, 2. Точка входу — лише debug, 3. Крок з 12 словами залишається справжнім, 4. Розглянуті ризики рев'ю, Анти-цілі (провал, навіть якщо технічно "працює"), Дев-режим: швидкий акаунт (скіпнути набір форми реєстрації), Намір і чому, Не-цілі (+5 more)
 
 ### Community 137 - "RateLimitDecision"
-Cohesion: 0.20
-Nodes (5): KeystoreSecureStorage, ByteArray, SecretKey, ByteArray, SecureStorage
+Cohesion: 0.14
+Nodes (5): String, URL, Flow, RecoveryStore, LockrunaIos
 
 ### Community 139 - "InMemoryVaultItemRepository"
 Cohesion: 0.18
@@ -643,15 +630,15 @@ Nodes (6): DatabaseDriverFactory, SqlDriver, iosPlatformModule(), Module, Module
 
 ### Community 144 - ".invoke"
 Cohesion: 0.20
-Nodes (4): FragmentActivity, MainActivity, Theme(), Bundle
+Nodes (5): FakeAuthStateStore, ByteArray, com, SettingsStoreTest, user()
 
 ### Community 145 - "ItemUiMappingTest"
 Cohesion: 0.29
 Nodes (3): requireSession(), AuthenticateSession, bearerToken()
 
 ### Community 147 - "AuthDtos.kt"
-Cohesion: 0.08
-Nodes (19): AccountDeleted, BiometricsChanged, BiometricsToggled, DeleteAccount, DeletionPasswordChanged, ErrorDismissed, Flow, Load (+11 more)
+Cohesion: 0.12
+Nodes (14): AccountDeleted, BiometricsChanged, BiometricsToggled, DeleteAccount, DeletionPasswordChanged, ErrorDismissed, Flow, Load (+6 more)
 
 ### Community 148 - "AuthTokens"
 Cohesion: 0.20
@@ -669,33 +656,33 @@ Nodes (8): requireAllowed(), Allowed, Blocked, RateLimitDecision, RateLimiter, A
 Cohesion: 0.22
 Nodes (8): Global Constraints, Review Focus, Task 1: Спільне сховище сесії, Task 2: Android Keystore + біометрія + буфер, Task 3: iOS Keychain + біометрія + буфер, Task 4: Фабрики платформи та coreModule, Нативний platform-шар клієнта (Native Platform Layer) — Implementation Plan, Порядок злиття
 
-### Community 153 - ".invoke"
-Cohesion: 0.17
-Nodes (3): CreateItemCommand, VaultCycleTest, VaultUseCasesTest
-
 ### Community 154 - "DevicePlatform"
 Cohesion: 0.60
 Nodes (4): R, flatMap(), E, map()
 
 ### Community 156 - ".push"
-Cohesion: 0.08
-Nodes (14): DeleteAccount, ListDevices, RevokeDevice, DeleteAccountTest, DeviceUseCasesTest, FakeRecoveryApi, ByteArray, AccountApi (+6 more)
+Cohesion: 0.11
+Nodes (15): FakeRecoveryApi, ByteArray, AccountApi, DeviceApi, DeviceInfo, ByteArray, RecoveryApi, RecoveryStartData (+7 more)
 
 ### Community 157 - "Argon2"
-Cohesion: 0.08
-Nodes (13): Argon2Factory, PlatformNormalizer, Argon2Factory, Argon2Libsodium, ByteArray, PlatformNormalizer, Argon2BouncyCastle, Argon2Factory (+5 more)
+Cohesion: 0.17
+Nodes (8): Argon2Factory, Argon2Libsodium, ByteArray, Argon2BouncyCastle, Argon2Factory, ByteArray, Argon2, ByteArray
 
 ### Community 158 - "WeakPasswordReason"
 Cohesion: 0.17
 Nodes (6): FakeClock, ApplyAutoLockPolicy, AutoLockPolicyTest, FakeAutoLockSettingsStore, FakeCryptoService, ByteArray
+
+### Community 160 - "AccessTokenClaims"
+Cohesion: 0.22
+Nodes (5): FakeRecoveryApiForStore, ByteArray, com, CompletableDeferred, RecoveryStoreTest
 
 ### Community 161 - "StoredResponse"
 Cohesion: 0.27
 Nodes (5): IdempotencyRepository, ByteArray, StoredResponse, ExposedIdempotencyRepository, ByteArray
 
 ### Community 162 - "JwtTokenService"
-Cohesion: 0.20
-Nodes (4): FixedAutoLockSettingsStore, AutoLockPolicy, AutoLockSettingsStore, InMemoryAutoLockSettingsStore
+Cohesion: 0.13
+Nodes (6): FixedAutoLockSettingsStore, CoreModuleTest, KoinApplication, AutoLockPolicy, AutoLockSettingsStore, InMemoryAutoLockSettingsStore
 
 ### Community 163 - ".graph"
 Cohesion: 0.27
@@ -705,25 +692,21 @@ Nodes (3): AuthModuleTest, HttpClient, KoinApplication
 Cohesion: 0.18
 Nodes (10): 1. Принципи, 2. Android, 3. iOS, 4. Спільний код, 5. Фази, ADR-006: Системне автозаповнення (autofill), Альтернативи, Контекст (+2 more)
 
-### Community 165 - "InMemoryVaultItemRepository"
-Cohesion: 0.27
-Nodes (3): UnlockWithPassword, LogoutTest, UnlockWithPasswordTest
-
 ### Community 166 - "authModule"
-Cohesion: 0.20
-Nodes (7): Closed, ItemDetailEffect, ItemDetailState, ItemDetailStore, NavigateToEdit, SecretCopied, SecretRevealed
+Cohesion: 0.15
+Nodes (13): Closed, Copy, DeleteConfirmed, Edit, Hide, ItemDetailEffect, ItemDetailIntent, ItemDetailState (+5 more)
 
 ### Community 167 - "BiometricGate"
-Cohesion: 0.24
-Nodes (3): MongoAuditEventRepositoryTest, HealthRouteTest, testSettings()
+Cohesion: 0.09
+Nodes (12): Document, MongoCollection, AuditEvent, AuditEventRepository, MongoClient, MongoAuditEventRepository, provisionIndexes(), AuditEventTest (+4 more)
 
 ### Community 168 - "RegisterStoreTest"
 Cohesion: 0.20
 Nodes (9): Dark Zen UI для Lockruna — iOS Implementation Plan, File Map, Global Constraints, Review Focus, Task 1: Dark Zen design layer та root shell, Task 2: Темизація authentication screens, Task 3: Темизація vault list, detail та edit, Task 4: Темизація Devices та Settings (+1 more)
 
 ### Community 169 - "from"
-Cohesion: 0.09
-Nodes (15): CompleteRecovery, RecoverCommand, CompleteRecoveryTest, DeviceNameChanged, EmailChanged, ErrorDismissed, Flow, NewPasswordChanged (+7 more)
+Cohesion: 0.15
+Nodes (10): DeviceNameChanged, EmailChanged, ErrorDismissed, NewPasswordChanged, Recovered, RecoveryEffect, RecoveryIntent, RecoveryState (+2 more)
 
 ### Community 174 - "ItemDetailStore"
 Cohesion: 0.22
@@ -734,16 +717,16 @@ Cohesion: 0.22
 Nodes (3): Bip39Test, ByteArray, Sha256Crypto
 
 ### Community 176 - "LockedAwareInMemoryRepository"
-Cohesion: 0.15
-Nodes (8): CompleteRecovery, ByteArray, RotatedKeys, DeleteAccount, ByteArray, ValidateMasterPassword, MasterPassword, of()
+Cohesion: 0.16
+Nodes (9): DeleteAccount, ByteArray, ValidateMasterPassword, isCommonPattern(), isSequential(), MasterPassword, of(), strength() (+1 more)
 
 ### Community 177 - "MongoAuditEventRepository"
-Cohesion: 0.13
-Nodes (23): DarkZenBackground(), DarkZenCard(), DarkZenDangerButton(), DarkZenPalette, DarkZenPanel(), DarkZenPrimaryButton(), DarkZenSecondaryButton(), DarkZenTextField() (+15 more)
+Cohesion: 0.19
+Nodes (13): DarkZenBackground(), DarkZenCard(), DarkZenDangerButton(), DarkZenPalette, DarkZenPanel(), DarkZenSecondaryButton(), DarkZenType, Modifier (+5 more)
 
 ### Community 178 - "MongoAuditEventRepository"
-Cohesion: 0.32
-Nodes (5): Document, MongoCollection, MongoClient, MongoAuditEventRepository, provisionIndexes()
+Cohesion: 0.16
+Nodes (14): DarkZenPrimaryButton(), DarkZenTextField(), LoginScreen(), DarkZenBackHandler(), DarkZenBackRow(), Modifier, RecoveryScreen(), RegisterScreen() (+6 more)
 
 ### Community 179 - "Застосунки: акаунт, налаштування та тригери синку (App Account UI) — Implementation Plan"
 Cohesion: 0.15
@@ -758,24 +741,24 @@ Cohesion: 0.15
 Nodes (12): File Structure, Global Constraints, Review Focus, Spec coverage, Task 1: Contract DTOs, Task 2: Репозиторії — delete / revoke all, Task 3: StartRecovery, Task 4: CompleteRecovery (+4 more)
 
 ### Community 182 - "TokenFlowTest"
-Cohesion: 0.22
-Nodes (3): AuditEvent, AuditEventRepository, InMemoryAuditEventRepository
+Cohesion: 0.18
+Nodes (5): DeleteAccount, ListDevices, RevokeDevice, DeleteAccountTest, DeviceUseCasesTest
 
 ### Community 183 - "DevicesStore"
-Cohesion: 0.22
+Cohesion: 0.20
 Nodes (9): DeviceRevoked, DevicesEffect, DevicesIntent, DevicesState, DevicesStore, ErrorDismissed, Flow, Load (+1 more)
 
 ### Community 184 - "UserRepositoryTest"
-Cohesion: 0.50
-Nodes (3): WeakPasswordReason, TOO_SHORT, TOO_WEAK
-
-### Community 185 - "ItemRow"
-Cohesion: 0.33
-Nodes (4): ItemRow(), VaultListScreen(), ItemUi, toItemUi()
+Cohesion: 0.15
+Nodes (7): CreateItem, CreateItemCommand, T, Flow, VaultItemRepository, LockedAwareInMemoryRepository, VaultCycleTest
 
 ### Community 186 - "ServerSettings.kt"
-Cohesion: 0.46
-Nodes (7): fromEnv(), ByteArray, required(), ServerSettings, toFakeSecret(), toJwtKey(), toPepper()
+Cohesion: 0.23
+Nodes (4): SessionAccessTokenProvider, InMemoryAuthStateStoreTest, SessionAccessTokenProviderTest, AuthTokens
+
+### Community 187 - "UserRepositoryTest"
+Cohesion: 0.19
+Nodes (6): Conflict, ConflictOutcome, FakeSyncApi, PushCall, SyncApi, PendingChange
 
 ### Community 188 - "androidPlatformModule"
 Cohesion: 0.24
@@ -790,78 +773,86 @@ Cohesion: 0.42
 Nodes (3): IntArray, Bip39, ByteArray
 
 ### Community 194 - "RefreshTokenRepositoryTest"
-Cohesion: 0.60
-Nodes (5): hasValidDashes(), hasValidHexChars(), hasValidVariant(), hasValidVersion(), isValidUuidV4()
+Cohesion: 0.12
+Nodes (12): DeleteItem, RevealSecret, Fields, T, UpdateItem, hasValidDashes(), hasValidHexChars(), hasValidVariant() (+4 more)
 
 ### Community 197 - "VaultListStore"
-Cohesion: 0.38
-Nodes (4): FakeArgon2Test, FakeArgon2, ByteArray, toHexString()
+Cohesion: 0.16
+Nodes (6): BiometricPolicyStoreTest, FakeArgon2Test, FakeArgon2, FakeBiometricGate, ByteArray, toHexString()
 
 ### Community 199 - "InMemoryVaultItemRepository"
-Cohesion: 0.31
-Nodes (7): ChangeDto, ApplicationTestBuilder, change(), historyVersions(), ItemHistoryTest, RegisteredUser, registerUser()
+Cohesion: 0.22
+Nodes (8): ChangeDto, ApplicationTestBuilder, HttpResponse, change(), historyVersions(), ItemHistoryTest, RegisteredUser, registerUser()
+
+### Community 200 - ".invoke"
+Cohesion: 0.14
+Nodes (5): Argon2Factory, PlatformNormalizer, PlatformNormalizer, PlatformNormalizer, PasswordNormalizer
 
 ### Community 201 - "PresentationModuleTest"
-Cohesion: 0.19
-Nodes (4): GetItem, ReadClipboardCredentials, FakeClock, FixedIdGenerator
+Cohesion: 0.14
+Nodes (6): GetItem, FakeClock, BlockingVaultItemRepository, FixedIdGenerator, Flow, VaultItemRepository
 
-### Community 206 - "BiometricSettings.kt"
-Cohesion: 0.50
-Nodes (3): BiometricUnlockState, DisableBiometrics, ObserveBiometricUnlock
+### Community 203 - "ExposedDeviceRepositoryTest"
+Cohesion: 0.36
+Nodes (5): AuthSessionCodec, from(), KdfParamsRecord, ByteArray, SessionRecord
+
+### Community 204 - ".graph"
+Cohesion: 0.09
+Nodes (7): ClipboardManager, EmptyClipboard, AndroidClipboard, Job, IosClipboard, FakeClipboard, Clipboard
+
+### Community 207 - "SecureAutoLockSettingsStore"
+Cohesion: 0.24
+Nodes (4): SecureAutoLockSettingsStore, InMemorySecureStorage, ByteArray, SecureAutoLockSettingsStoreTest
 
 ### Community 210 - "iosMain/kotlin/com/kwazzar/lockruna/data/platform/PlatformFactories.kt"
-Cohesion: 0.22
+Cohesion: 0.20
 Nodes (9): AuditAction, ACCOUNT_DELETE, DEVICE_REVOKE, LOGIN, LOGIN_FAILED, RECOVERY, REGISTER, SYNC_PUSH (+1 more)
 
-### Community 211 - "ItemDetailIntent"
-Cohesion: 0.33
-Nodes (6): Copy, DeleteConfirmed, Edit, Hide, ItemDetailIntent, Reveal
-
 ### Community 212 - "ItemUi"
-Cohesion: 0.10
-Nodes (14): CopySecret, ItemClicked, Job, Lock, OpenItem, RevealSecret, Search, SecretCopied (+6 more)
+Cohesion: 0.13
+Nodes (13): CopySecret, ItemClicked, Job, Lock, OpenItem, RevealSecret, Search, SecretCopied (+5 more)
 
-### Community 213 - "MasterPassword.kt"
-Cohesion: 0.47
-Nodes (4): isCommonPattern(), isSequential(), strength(), PasswordStrength
+### Community 217 - "TestIdGenerator"
+Cohesion: 0.40
+Nodes (3): HttpClient, platformHttpClient(), platformIdGenerator()
 
 ### Community 218 - "iosMain/kotlin/com/kwazzar/lockruna/data/platform/PlatformFactories.kt"
 Cohesion: 0.40
 Nodes (3): HttpClient, platformHttpClient(), platformIdGenerator()
 
+### Community 219 - "jvmMain/kotlin/com/kwazzar/lockruna/data/platform/PlatformFactories.kt"
+Cohesion: 0.60
+Nodes (4): ByteArray, pack(), SealedBlob, unpack()
+
 ### Community 220 - "FakeCryptoService"
-Cohesion: 0.36
-Nodes (9): AppLifecycleEffects(), AppNetworkSync(), AppRoot(), AppScreens(), DarkZenTabBar(), TabCell(), TabSpec, VaultRoutes() (+1 more)
+Cohesion: 0.16
+Nodes (12): FragmentActivity, MainActivity, AppLifecycleEffects(), AppNetworkSync(), AppRoot(), AppScreens(), DarkZenTabBar(), TabCell() (+4 more)
+
+### Community 221 - "ObserveItems"
+Cohesion: 0.12
+Nodes (10): LockVault, Flow, ObserveVaultState, Flow, ObserveItems, coreModule(), HttpClient, platformClock() (+2 more)
 
 ### Community 222 - "SyncDtos.kt"
-Cohesion: 0.39
-Nodes (7): AppliedChangeDto, ConflictDto, EncryptedItemDto, PushRequestDto, PushResultDto, SyncPageDto, toDto()
-
-### Community 223 - "DevicePlatform"
-Cohesion: 0.50
-Nodes (3): DevicePlatform, ANDROID, IOS
+Cohesion: 0.48
+Nodes (6): AppliedChangeDto, ConflictDto, EncryptedItemDto, PushResultDto, SyncPageDto, toDto()
 
 ### Community 234 - "make-app-icon.swift"
 Cohesion: 0.40
 Nodes (4): CoreGraphics, Foundation, ImageIO, UniformTypeIdentifiers
 
-### Community 237 - "KdfParamsDtoTest"
-Cohesion: 0.12
-Nodes (10): AuthResponseDto, DeleteAccountRequest, PreloginRequest, PreloginResponse, RecoveryCompleteRequest, RecoveryStartResponseDto, TokenPairDto, KdfParamsDto (+2 more)
-
 ## Knowledge Gaps
 - **439 isolated node(s):** `DarkZenPalette`, `DarkZenType`, `LOGIN`, `CARD`, `NOTE` (+434 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **69 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **70 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `module()` connect `VaultItem` to `deviceRoutes`, `DeviceDto.kt`, `requireSession`, `.resolveDevice`, `Application.kt`, `ItemUi.kt`, `.graph`, `BiometricGate`, `KdfParams`, `ServerSettings.kt`, `androidPlatformModule`, `InMemoryVaultItemRepository`, `RedisDeviceDenylist`, `.graph`, `.`the sync graph resolves``, `.register`, `AuthTokens`, `PendingChange`, `serverModule`, `SyncRoutes.kt`, `installStatusPages`?**
-  _High betweenness centrality (0.225) - this node is a cross-community bridge._
-- **Why does `serverModule()` connect `serverModule` to `AppError`, `PostgresTest`, `VaultItem`, `StoredResponse`, `DeleteAccount`, `.invoke`, `RedisDeviceDenylist`, `PasswordNormalizer`, `SyncRoutes.kt`, `ItemUiMappingTest`, `MongoAuditEventRepository`, `.resolveDevice`, `.spendAndRotate`, `UserRecord`, `ServerSettings.kt`, `SyncDtos.kt`, `.invoke`, `.invoke`?**
-  _High betweenness centrality (0.121) - this node is a cross-community bridge._
-- **Why does `Result` connect `KdfParams` to `.decode`, `.respond`, `AuthDtos.kt`, `DevicePlatform`, `StoredResponse`, `.invoke`, `ItemDetailStore`, `LockedAwareInMemoryRepository`, `identityRoutes`, `VaultItemContent`, `.login`, `DatabaseDriverFactory`, `ExposedRefreshTokenRepository`, `JwtTokenService`, `.push`, `FakeCryptoService`?**
+- **Why does `module()` connect `VaultItem` to `deviceRoutes`, `DeviceDto.kt`, `requireSession`, `.resolveDevice`, `Application.kt`, `ItemUi.kt`, `JwtTokenService`, `.graph`, `BiometricGate`, `KdfParams`, `androidPlatformModule`, `ServerSettings.kt`, `InMemoryVaultItemRepository`, `RedisDeviceDenylist`, `.`the sync graph resolves``, `ObserveItems`, `.register`, `AuthTokens`, `PendingChange`, `serverModule`, `SyncRoutes.kt`, `installStatusPages`?**
+  _High betweenness centrality (0.232) - this node is a cross-community bridge._
+- **Why does `serverModule()` connect `serverModule` to `PostgresTest`, `VaultItem`, `StoredResponse`, `BiometricGate`, `DeleteAccount`, `RedisDeviceDenylist`, `PasswordNormalizer`, `ServerSettings.kt`, `ItemUiMappingTest`, `MasterPassword.kt`, `.resolveDevice`, `.spendAndRotate`, `UserRecord`, `SyncDtos.kt`, `.invoke`, `.invoke`?**
+  _High betweenness centrality (0.132) - this node is a cross-community bridge._
+- **Why does `Result` connect `.push` to `AppError`, `DatabaseDriverFactory`, `DevicePlatform`, `AccessTokenClaims`, `ItemDetailStore`, `LockedAwareInMemoryRepository`, `TokenFlowTest`, `UserRepositoryTest`, `ExposedRefreshTokenRepository`, `UserRepositoryTest`, `JwtTokenService`, `ServerSettings.kt`, `FakeCryptoService`, `.decode`, `RefreshTokenRepositoryTest`, `StoredResponse`, `PresentationModuleTest`, `.graph`, `ItemDetailIntent`, `VaultItemContent`, `.unlock`, `.respond`, `AuthenticatedUser`, `.invoke`, `.weakPasswordReturnsWeakMasterPassword`, `KdfParams`, `AuthDtos.kt`?**
   _High betweenness centrality (0.096) - this node is a cross-community bridge._
 - **Are the 71 inferred relationships involving `module()` (e.g. with `deviceRoutes()` and `accountRoutes()`) actually correct?**
   _`module()` has 71 INFERRED edges - model-reasoned connections that need verification._
